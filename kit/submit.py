@@ -238,6 +238,8 @@ def submit(n, out_root=None, machine=None, warm_machine=None):
     os.makedirs(os.path.join(d, "key")); os.makedirs(os.path.join(d, "blind"))
     w = lambda *p: os.path.join(KP.WORK, *p)
     spec = KP.spec(n)
+    if KP.assignment().get("module"):                         # 28 Nov: hub step 1 checks the hand-in's module against the hub's
+        spec = dict(spec, module=KP.assignment()["module"])
     json.dump(spec, open(os.path.join(d, "assignment.json"), "w"), indent=1, ensure_ascii=False)
     plan = json.load(open(w("plans", f"{n}.plan.json")))
     shutil.copy(w("plans", f"{n}.plan.json"), os.path.join(d, "plan.json"))
@@ -373,14 +375,13 @@ def _counts(st):
     return sum(v.get("tokens") or 0 for v in st["steps"].values()), vals.count("done"), vals.count("skipped")
 
 
-def warmup_status(W):
+def warmup_status(W, repo=None):
     import steps as ST
-    if os.path.exists(ST.GATE()):
-        g = json.load(open(ST.GATE()))
-        return f"PASS recorded by the hub (score {g.get('score')})"
+    if ST.warmup_submitted(repo):
+        return "submitted for the hub's score"
     ws = W.load(WARM)
     done = not W.pending(WARM, ws) and ws["status"] != "HALT"
-    return ("finished; " if done else "not finished; ") + ("no hub PASS recorded" if ST.warmup_gate_on() else "hub gate off")
+    return ("finished; " if done else "not finished; ") + ("not submitted" if ST.warmup_gate_on() else "warm-up gate off")
 
 
 def handin(n, machine=None, warm_machine=None, repo=None):
@@ -425,7 +426,7 @@ def handin(n, machine=None, warm_machine=None, repo=None):
     tok, done, skip = _counts(st)
     entries = [(r, os.path.join(d, r)) for r in H.listing(d)]
     return _package(H, person, n, f"{n}/", entries, zdir, mp, catalog_view=KP.view(n), spend_tokens=tok, steps_passed=done,
-                    steps_skipped=skip, warmup=warmup_status(W), **common)
+                    steps_skipped=skip, warmup=warmup_status(W, repo), **common)
 
 
 def _package(H, person, n, root, entries, zdir, mp, **fields):

@@ -15,11 +15,16 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "generator"))
-import kitpaths as KP  # noqa: E402
+try:
+    import kitpaths as KP  # noqa: E402
+    KP_ERROR = None
+except RuntimeError as _e:          # 28 Nov: the module comes from work/assignment.json; with no source, or a disagreement, only lock / verify
+    KP, KP_ERROR = None, str(_e)    # run (they need no module); every other command stops with this one line (main)
 
 LOCK = os.path.join(REPO, "KIT.lock")
 LOCKED_DIRS = ("generator", "generator/prompts", "catalogs", "config", "kit", "hub", "hub/rag", "conventions")
-LOCKED_FILES = ("requirements.txt", "endpoints.toml", "README.md", ".env.example", ".gitignore", ".claude/settings.json", ".claude/skills/prefill-datagen/SKILL.md")
+LOCKED_FILES = ("requirements.txt", "endpoints.toml", "README.md", ".env.example", ".gitignore", ".claude/settings.json", ".claude/skills/prefill-datagen/SKILL.md",
+                "hub.local.toml.example")
 SKIP = (".pyc",)
 
 
@@ -243,13 +248,13 @@ def main(argv=None):
     x.add_argument("--authorised-by", default="hub", help="logged in the file's state (reviewer ruling 27 Nov)"); x.set_defaults(fn=cmd_step)
     x = sp.add_parser("raise-budget", help="HUB ONLY: lift a spend stop (run only the exact command the hub sends)"); x.add_argument("nnn"); x.add_argument("--by", required=True)
     x.add_argument("--authorised-by", default="hub", help="logged in the file's state (reviewer ruling 27 Nov)"); x.set_defaults(fn=cmd_step)
-    x = sp.add_parser("warmup-pass", help="HUB ONLY: record the hub's warm-up PASS; file 1 starts only after it"); x.add_argument("--score", required=True)
-    x.add_argument("--by", required=True); x.add_argument("--authorised-by", default="hub")
-    x.set_defaults(fn=lambda a: (__import__("steps").warmup_pass(a.score, a.by, a.authorised_by), print("WARMUP PASS recorded (authorised_by: hub)")))
     x = sp.add_parser("submit", help="hand in a finished file (NNN) or the warm-up (W00): folder, zip, metadata; pushes ONLY the metadata")
     x.add_argument("nnn"); x.add_argument("--push-only", action="store_true", help="retry only the metadata push of an earlier submit")
     x.set_defaults(fn=cmd_submit)
-    a = ap.parse_args(argv); a.fn(a)
+    a = ap.parse_args(argv)
+    if KP is None and a.cmd not in ("lock", "verify"):
+        print(f"REFUSED  {KP_ERROR}"); sys.exit(2)
+    a.fn(a)
 
 
 if __name__ == "__main__":

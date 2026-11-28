@@ -7,6 +7,8 @@ __pycache__/
 .pytest_cache/
 *.PLAIN.*
 kit.toml
+# the owner's hub map (hub/hub): machine paths, never committed; hub.local.toml.example is the shipped template
+hub.local.toml
 # the 27B endpoint values: never committed (the kit ships .env.example with the names only)
 .env
 .env.*

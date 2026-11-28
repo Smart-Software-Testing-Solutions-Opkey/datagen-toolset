@@ -215,7 +215,7 @@ def assign(person, n, pool, batch="b2", argus_share=0.0, tester_share=0.5, adir=
     per = lambda f: (sum(est[s]["estimate"] for s in ("plan", "complete", "pass2", "review", "sweep", "judge_review")) if f["catalog_view"] == "full"
                      else g("plan_intent", "plan") + g("pass2a", "pass2") + sum(est[s]["estimate"] for s in ("pass2", "review", "sweep", "judge_review"))) + \
         (est["write"]["estimate"] if f["writer"] == "claude" else 0)
-    a = {"corpus_id": f"teamgen-{batch}-{person}", "person": person, "batch": batch, "files": files,
+    a = {"corpus_id": f"teamgen-{batch}-{person}", "person": person, "batch": batch, "module": KP.MODULE, "files": files,   # 28 Nov: the module travels with the assignment
          "budget_tokens": sum(per(f) for f in files) + est["pass2"]["estimate"],
          "budget_basis": "batch-1 p90 per AGENT stage (config/stage_estimates.json) x files + one warm-up; conditional reviews included"}
     json.dump(a, open(out, "w"), indent=1, ensure_ascii=False)

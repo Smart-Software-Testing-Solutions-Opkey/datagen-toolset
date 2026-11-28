@@ -26,8 +26,7 @@ git clone https://github.com/ayush0x01/datagen-toolset.git prefill-datagen-kit &
 python3.12 -m venv .venv          # or, with uv: uv venv --python 3.12 .venv
 .venv/bin/pip install -r requirements.txt    # or: uv pip install --python .venv/bin/python -r requirements.txt
 cp .env.example .env              # fill in PREFILL_27B_URL, PREFILL_27B_KEY, PREFILL_27B_MODEL; leave the cap lines commented
-mkdir -p work && cp <your assignment file> work/assignment.json
-printf '[kit]\nmodule = "General Ledger"\n' > kit.toml   # only if your module is not Core HR (see Modules)
+mkdir -p work && cp <your assignment file> work/assignment.json   # it names your module (see Modules)
 kit/kit doctor                    # every line must be "ok" and the last line "doctor: OK"
 ```
 
@@ -35,15 +34,15 @@ kit/kit doctor                    # every line must be "ok" and the last line "d
 
 ## Modules
 
-The kit is one code base for three modules. Your owner tells you which module you run; each assignment is for one module.
+The kit is one code base for three modules. **The module comes from your assignment**: `work/assignment.json` names it (`"module"`), so you need no `kit.toml`. Each assignment is for one module.
 
-| Module | `kit.toml` `[kit] module =` | Warm-up (`W00`) | Conventions | Prompts | Alias forms |
+| Module | `"module"` in the assignment | Warm-up (`W00`) | Conventions | Prompts | Alias forms |
 |---|---|---|---|---|---|
-| Core HR (default) | `"Core HR"` or no `kit.toml` | `config/warmup/` | `conventions/CONVENTIONS.md` | `generator/prompts/` | ON (`config/alias_lexicon_corehr.json`) |
+| Core HR | `"Core HR"` | `config/warmup/` | `conventions/CONVENTIONS.md` | `generator/prompts/` | ON (`config/alias_lexicon_corehr.json`) |
 | General Ledger | `"General Ledger"` | `config/warmup_general_ledger/` | `CONVENTIONS.md` + `conventions/CONVENTIONS_GL.md` | `generator/prompts_general_ledger/` | OFF until a GL lexicon exists |
 | Absence Management | `"Absence Management"` | `config/warmup_absence_management/` | `CONVENTIONS.md` + `conventions/CONVENTIONS_AB.md` | `generator/prompts_absence_management/` | OFF until an Absence lexicon exists |
 
-- **Selecting the module.** Put `[kit]` / `module = "<name>"` in `kit.toml` at the kit root (not a locked file). The environment variable `KIT_MODULE="<name>"` overrides `kit.toml` (`generator/kitpaths.py`). `KIT_TOML=<path>` points the kit at another `kit.toml`. An unknown name stops the kit with the list of valid ones. Keep one module per kit folder and per `work/`: do not switch the module while any file is part-way through.
+- **Selecting the module.** The assignment decides (`generator/kitpaths.py`). `kit.toml` (`[kit]` / `module = "<name>"`, not a locked file) and `KIT_MODULE="<name>"` are optional local overrides that must AGREE with the assignment: if they disagree, every kit command stops with `assignment says X, kit.toml says Y`. With no source at all (no assignment module, no `kit.toml`, no `KIT_MODULE`) the kit stops and asks for the assignment; there is no default module. An older assignment without `"module"` still works through `kit.toml`. An unknown name stops the kit with the list of valid ones. Keep one module per kit folder and per `work/`: do not switch the module while any file is part-way through.
 - **Warm-up per module.** `W00` uses the module's warm-up folder above, and the owner scores it once per person and module. A PASS for one module does not open another.
 - **Module config.** The catalog (`catalogs/<Module>.json`) and the config files with the module suffix (for example `config/fields_in_use_general_ledger.json`) are picked automatically. Never copy or rename them.
 - **Alias forms.** Core HR plans include alias/synonym forms from `config/alias_lexicon_corehr.json`. General Ledger and Absence Management have no lexicon yet, so alias forms are OFF there. That is expected, not a fault.
@@ -65,7 +64,7 @@ Always type `kit/kit`. The kit prints `kit ...` but there is no `kit` on PATH. `
 | `DONE  {...}` | Run `kit/kit next NNN`. |
 | `AGENT` + `label ...: launch ONE sub-agent whose prompt is the full text of <file>` | Launch one fresh **general-purpose** sub-agent per label (not a fork). Its prompt is the whole file, verbatim, with nothing added. Then run `kit/kit done NNN <step> --agent-id <id> --tokens <total_tokens>`. |
 | The agent refused, hit a safety classifier, or stopped partway | Run `kit/kit done NNN <step> --agent-id <id> --tokens <n> --stopped "<what happened>"`. This HALTs the file. Never relaunch the agent. |
-| `WAIT  {"reason": "all steps done: ready to submit"}` | Run `kit/kit submit NNN` (for the warm-up: `kit/kit submit W00`, then wait for the owner's go). See Hand-in. |
+| `WAIT  {"reason": "all steps done: ready to submit"}` | Run `kit/kit submit NNN` (for the warm-up: `kit/kit submit W00`; file 1 opens once it is submitted). See Hand-in. |
 | `WAIT` after `kit run`, with "the endpoint did not answer" | Run the same `kit run` command again later. |
 | `WAIT` with "spend stop" | Report it to the owner and go to the next file. |
 | `HALT  {...}`, or `REFUSED  HALT: ...` | Stop this file. Send the owner the line word for word. Only the owner clears a HALT. |
@@ -85,7 +84,7 @@ The repo is **public**, so your documents and answer keys never go into git. A h
 3. Writes `submissions/<person>/<NNN>.json` at the kit root. This is the public metadata: person, file number, batch, assignment id and the sha256 of your `assignment.json`, module, catalog view, kit version, UTC time, total token spend, steps passed, warm-up status, the zip's sha256, and the sha256 of every file in the zip. File names carrying the document title or the client's name are replaced by roles (`doc/document.docx`, `key/<NNN>__core_hr.json`, `blind/review/review_verdicts.json`, ...). It holds no document text, no values, no title and no client name.
 4. Runs git for that ONE file only. It commits `submissions/<person>/<NNN>.json` in a temporary worktree and pushes it to the branch `datagen/<person>` (`git push origin HEAD:refs/heads/datagen/<person>`). It never stages anything else (never `work/`, never `.env`), never uses `git add -A`, and never touches `main` or your checkout.
 
-For the warm-up, `kit/kit submit W00` works the same way: a zip of `work/warmup/pass2_values.csv` (`work/handin/<person>_W00.zip`) plus `submissions/<person>/W00.json`. Send the zip; the owner scores it and sends you `kit/kit warmup-pass ...`.
+For the warm-up, `kit/kit submit W00` works the same way: a zip of `work/warmup/pass2_values.csv` (`work/handin/<person>_W00.zip`) plus `submissions/<person>/W00.json`. Send the zip. `kit next` opens file 1 as soon as both exist; the owner scores the warm-up and tells you to continue or to stop, and no file of yours is accepted at the hub until your W00 has passed there.
 
 **Then send the zip** (`work/handin/<person>_<NNN>.zip`) to the owner by any channel the owner names (chat, mail, shared drive). The owner checks it against the pushed metadata; a zip that differs from its metadata in any byte is REFUSED.
 

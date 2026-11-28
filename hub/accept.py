@@ -81,6 +81,8 @@ def s1_structure(d, rep, person):
     if len(docs) != 1:
         rep.add(1, "REJECT", f"expected one rendered document (.docx/.xlsx/.pdf/.eml), found {len(docs)}")
     a = json.load(open(os.path.join(d, "assignment.json"))) if os.path.exists(os.path.join(d, "assignment.json")) else {}
+    if a.get("module") and a["module"] != KP.MODULE:          # 28 Nov: the module comes from the assignment; another module's hand-in is REJECTed
+        rep.add(1, "REJECT", f"module mismatch: the hand-in's assignment says {a['module']!r}, this hub is {KP.MODULE!r} (accept it at that module's hub)")
     hub_asg = os.path.join(KP.HUB.get("assignments_dir", os.path.join(KP.WORK, "assignments")), f"{person}.json")
     if os.path.exists(hub_asg):
         ent = next((x for x in json.load(open(hub_asg))["files"] if x["file_no"] == a.get("file_no")), None)
@@ -597,8 +599,6 @@ def warmup_handin(folder, person, facts):
         rep.facts["warmup_score"] = {k: res[k] for k in ("result", "precision", "recall", "planted")}
         if res["result"] != "PASS":
             rep.add(4, "REJECT", f"warm-up FAIL (precision {res['precision']}, recall {res['recall']})")
-        else:
-            rep.facts["send"] = f"kit/kit warmup-pass --score {res['precision']}/{res['recall']} --by <your name>"
     else:
         rep.add(4, "HOLD", "hub warm-up key not configured ([hub] warmup_key_dir, warmup_catalog_slice): score it with hub/warmup_score.py")
     return finish(rep, person, "W00")

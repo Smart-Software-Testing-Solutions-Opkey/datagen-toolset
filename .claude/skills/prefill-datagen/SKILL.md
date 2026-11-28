@@ -11,7 +11,7 @@ The kit holds the method. Your job is to run its loop exactly. You never decide 
 
 1. `kit/kit doctor`: every line must be ok. If a line fails, stop and report the failing line.
 2. `WORK/assignment.json` comes from the hub. Never write or change it.
-3. **Warm-up first:** run the loop below for the file `W00`. It is the same labelling the pass-2 reader does, on a fixed warm-up document, and the hub scores it. Your first file is accepted only if the warm-up passes.
+3. **Warm-up first:** run the loop below for the file `W00`. It is the same labelling the pass-2 reader does, on a fixed warm-up document, and the hub scores it. Run `kit/kit submit W00` when it is done; `kit next` opens file 1 once W00 is submitted. Your files are accepted only if the warm-up passes at the hub; if the owner says the warm-up failed, stop.
 
 ## The loop (per file NNN, in the assignment's order)
 
@@ -31,7 +31,7 @@ It prints exactly one of these.
 3. If the agent **stopped**: refused, was blocked by a safety classifier, or stopped partway. Run `kit/kit done NNN <step> --agent-id <id> --tokens <n> --stopped "<what happened>"`. Do not relaunch it; the file halts for the hub.
 
 **`WAIT <reason>`:** (an endpoint wait after `kit run` means the 27B endpoint did not answer; run the same command again later)
-- If the reason is "all steps done": run `kit/kit submit NNN` (also for `W00`), then move on to the next file. It writes the zip `WORK/handin/<person>_<NNN>.zip` and pushes only a metadata file of hashes. If it prints `NOT PUSHED`, give the person the retry lines it printed, word for word; the zip is still valid. After `W00`, wait for the owner's `kit/kit warmup-pass ...` command.
+- If the reason is "all steps done": run `kit/kit submit NNN` (also for `W00`), then move on to the next file. It writes the zip `WORK/handin/<person>_<NNN>.zip` and pushes only a metadata file of hashes. If it prints `NOT PUSHED`, give the person the retry lines it printed, word for word; the zip is still valid. After `W00`, go on to the first file; if the owner says the warm-up failed, stop.
 - Otherwise, report the reason (endpoint released, spend stop) and go to the next file, or stop if none is left. Never work around a WAIT.
 
 **`HALT <reason>`:** stop work on this file and report the reason word for word. Only the hub clears a HALT.

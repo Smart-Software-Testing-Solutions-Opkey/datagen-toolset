@@ -146,7 +146,7 @@ class Machine:
         return []
 
     def next(self, n) -> Dict[str, Any]:
-        warmup_gate_check(n)                                   # reviewer ruling 27 Nov (G7): file 1 starts only after the hub's warm-up PASS
+        warmup_gate_check(n)                                   # 28 Nov (user): file 1 starts once W00 is submitted (the hub gates on its score)
         st = self.load(n)
         self._guards(n, st, self._active_allow(st))
         if st.get("wait"):
@@ -422,25 +422,23 @@ def hub_ruled(st, name, res):
     return None
 
 
-GATE = lambda: os.path.join(KP.WORK, "state", "warmup_gate.json")
-
-
 def warmup_gate_on():
     return str(os.environ.get("KIT_WARMUP_GATE") or (KP._CFG.get("kit") or {}).get("warmup_gate", "on")).lower() != "off"
 
 
+def warmup_submitted(repo=None):
+    """28 Nov (user): W00 counts as SUBMITTED when its zip (WORK/handin/<person>_W00.zip) and its metadata (submissions/<person>/W00.json
+    at the kit root) both exist. The hub's score gates acceptance at the hub (hub/hub accept), not here."""
+    person = KP.assignment().get("person")
+    return (os.path.exists(os.path.join(KP.WORK, "handin", f"{person}_W00.zip"))
+            and os.path.exists(os.path.join(repo or REPO, "submissions", str(person), "W00.json")))
+
+
 def warmup_gate_check(n):
-    if n == "W00" or not warmup_gate_on() or os.path.exists(GATE()):
+    if n == "W00" or not warmup_gate_on() or warmup_submitted():
         return
-    raise Refused("the warm-up has not been passed by the hub yet: run kit/kit submit W00 and send its zip to the owner, wait for the hub's "
-                  "score, then run the exact `kit/kit warmup-pass ...` command the hub sends you")
-
-
-def warmup_pass(score, by, authorised_by="hub"):
-    os.makedirs(os.path.dirname(GATE()), exist_ok=True)
-    import time as _t
-    json.dump({"t": _t.strftime("%Y-%m-%d %H:%M:%S"), "verdict": "PASS", "score": score, "by": by, "authorised_by": authorised_by},
-              open(GATE(), "w"), indent=1)
+    raise Refused("the warm-up W00 is not submitted yet: finish it (kit/kit next W00), run kit/kit submit W00 and send its zip to the "
+                  "owner; file 1 starts once it is submitted")
 
 
 def removed_conflicts(n):

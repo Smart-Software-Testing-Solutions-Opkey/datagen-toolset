@@ -520,16 +520,22 @@ def test_hashed_shingle_bank_catches_overlap_without_plain_text(tmp_path):
     assert hits["s3_139"] > 0.9 and hits["other"] == 0.0
 
 
-def test_warmup_gate_blocks_file_one_until_the_hub_pass(tmp_path, monkeypatch):
-    import kitpaths as KP, steps as ST
-    monkeypatch.setattr(KP, "WORK", str(tmp_path)); monkeypatch.setattr(KP, "_CFG", {"kit": {"warmup_gate": "on"}}); monkeypatch.delenv("KIT_WARMUP_GATE", raising=False)
+def test_warmup_gate_blocks_file_one_until_w00_is_submitted(tmp_path, monkeypatch):
+    """28 Nov (user): no warmup-pass round-trip; kit next opens file 1 once W00's zip and metadata exist locally."""
+    import json, kitpaths as KP, steps as ST
+    monkeypatch.setattr(KP, "WORK", str(tmp_path / "work")); monkeypatch.setattr(KP, "_CFG", {"kit": {"warmup_gate": "on"}})
+    monkeypatch.delenv("KIT_WARMUP_GATE", raising=False); monkeypatch.setattr(ST, "REPO", str(tmp_path / "repo"))
+    (tmp_path / "work").mkdir(); (tmp_path / "work" / "assignment.json").write_text(json.dumps({"person": "tm-q", "files": []}))
     import pytest
-    with pytest.raises(ST.Refused):
+    with pytest.raises(ST.Refused, match="not submitted"):
         ST.warmup_gate_check("201")
     ST.warmup_gate_check("W00")                                 # the warm-up itself is never gated
-    ST.warmup_pass("0.94", "hub-reviewer")
+    (tmp_path / "work" / "handin").mkdir(); (tmp_path / "work" / "handin" / "tm-q_W00.zip").write_bytes(b"zip")
+    with pytest.raises(ST.Refused):                             # the zip alone is not a submission: the metadata must exist too
+        ST.warmup_gate_check("201")
+    (tmp_path / "repo" / "submissions" / "tm-q").mkdir(parents=True); (tmp_path / "repo" / "submissions" / "tm-q" / "W00.json").write_text("{}")
     ST.warmup_gate_check("201")
-    import json
-    assert json.load(open(ST.GATE()))["authorised_by"] == "hub"
-    monkeypatch.setattr(KP, "_CFG", {"kit": {"warmup_gate": "off"}}); (tmp_path / "state" / "warmup_gate.json").unlink()
+    assert not hasattr(ST, "warmup_pass") and not hasattr(ST, "GATE")
+    (tmp_path / "work" / "handin" / "tm-q_W00.zip").unlink()
+    monkeypatch.setattr(KP, "_CFG", {"kit": {"warmup_gate": "off"}})
     ST.warmup_gate_check("201")

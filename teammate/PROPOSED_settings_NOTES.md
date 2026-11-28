@@ -6,7 +6,7 @@ in this folder is the earlier BROAD proposal; it is superseded, kept for referen
 Narrow allow list as shipped:
 - `Read(...)` / `Edit(~/.cache/prefill-datagen-kit/sandboxes/**)`, plus `additionalDirectories` for that folder.
 - `Bash(kit/kit doctor)`, `Bash(kit/kit verify)` and `Bash(kit/kit status|next|run|done|submit *)`. The same 7 again as `Bash(.venv/bin/python kit/kitcli.py ...)`.
-  Hub-sent commands (`clear`, `raise-budget`, `warmup-pass`) are deliberately NOT allowed: they still prompt, so the teammate sees each one.
+  Hub-sent commands (`clear`, `raise-budget`) are deliberately NOT allowed: they still prompt, so the teammate sees each one.
 - Helper scripts the step tasks print: `Bash(.venv/bin/python run_pass2.py *)` and `Bash(.venv/bin/python intent_check.py *)`.
 - The exact `-c` one-liners from `generator/batch_tasks.py` / `batch_prep.py`: two `writers_v2` extract forms, the writer's render self-test
   and the planner's `planner.validate` loop, with `*` only where the task text has a file number, doc name, format or seed.

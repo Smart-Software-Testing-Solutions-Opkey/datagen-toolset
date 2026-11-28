@@ -47,9 +47,44 @@ def _work_marker_module():
         return None
 
 
-MODULE = os.environ.get("KIT_MODULE") or (_CFG.get("kit") or {}).get("module") or _work_marker_module() or "Core HR"
+class ModuleError(RuntimeError):
+    """The module cannot be resolved (no source, or two sources disagree): one clear line, raised at import (kit/kit prints it)."""
+
+
+def _assignment_module():
+    """28 Nov (user): the module named at the top of WORK/assignment.json ("module"), or None (no assignment, or an old one without it)."""
+    w = os.environ.get("KIT_WORK") or (_CFG.get("paths") or {}).get("work") or os.path.join(REPO, "work")
+    try:
+        import json as _json
+        with open(os.path.join(os.path.abspath(os.path.expanduser(str(w))), "assignment.json")) as fh:
+            v = _json.load(fh).get("module")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return str(v).strip() or None if v else None
+
+
+def _resolve_module():
+    """28 Nov (user): the module comes from the assignment. Teammate side (no KIT_TOML): WORK/assignment.json "module" > KIT_MODULE / kit.toml
+    > the WORK marker; no source -> refuse; the assignment and KIT_MODULE / kit.toml disagree -> refuse. An old assignment without "module"
+    falls back to KIT_MODULE / kit.toml. Hub runs (KIT_TOML set) resolve as before: KIT_MODULE > that kit.toml > marker > Core HR."""
+    env_m = os.environ.get("KIT_MODULE")
+    cfg_m = env_m or (_CFG.get("kit") or {}).get("module")
+    if os.environ.get("KIT_TOML"):
+        return cfg_m or _work_marker_module() or "Core HR"
+    asg_m = _assignment_module()
+    if asg_m and cfg_m and asg_m != cfg_m:
+        raise ModuleError(f"assignment says {asg_m!r}, {'KIT_MODULE' if env_m else 'kit.toml'} says {cfg_m!r}: remove the local override "
+                          "(kit.toml [kit] module / KIT_MODULE) or ask the owner which module is right")
+    m = asg_m or cfg_m or _work_marker_module()
+    if not m:
+        raise ModuleError("no module: copy the assignment the owner sent you to work/assignment.json (it names the module); "
+                          "an old assignment without \"module\" needs [kit] module = \"<module>\" in kit.toml")
+    return m
+
+
+MODULE = _resolve_module()
 if MODULE not in MODULES:
-    raise RuntimeError(f"unknown module {MODULE!r}: one of {sorted(MODULES)}")
+    raise ModuleError(f"unknown module {MODULE!r}: one of {sorted(MODULES)}")
 CAT_FILE = MODULES[MODULE]["catalog"]
 SUFFIX = MODULES[MODULE]["suffix"]
 SHORT = MODULES[MODULE]["short"]

@@ -2,6 +2,37 @@
 
 `<HUB>` is your hub folder, the one holding `kit.toml`, `assignments/`, `accepted/` and `reports/`. Run hub commands from a kit checkout, using the same environment as your s1-s3 hub runs. That environment is presumably `KIT_TOML=<HUB>/kit.toml KIT_WORK=<HUB>`: reports, `accepted/` and the ledger are written under `KP.WORK`, and they live in `<HUB>` today. Check this against your own notes. Below, that pair is written as `HUBENV`.
 
+## Owner in 4 commands (28 Nov): `hub/hub`
+
+`hub/hub` (the twin of `kit/kit`; code in `hub/hubcli.py`) wraps the steps below: it picks the hub from a local map, sets `KIT_TOML` / `KIT_WORK` itself, fetches the metadata from git and prints one plain line per result. It adds no acceptance rule except the W00 gate below. It is owner-only: the teammate kit's `.claude/settings.json` does not allow it.
+
+**Setup once.** Copy `hub.local.toml.example` to `hub.local.toml` at the kit root (git-ignored, never in `KIT.lock`) and fill it in:
+
+```toml
+owner = "<your name>"
+remote = "origin"          # the remote holding the datagen/<person> branches
+
+[modules]                  # alias = path of that module's hub kit.toml; several aliases may name one hub
+corehr = "/path/to/CoreHR hub/kit.toml"
+core_hr = "/path/to/CoreHR hub/kit.toml"
+gl = "/path/to/GL hub/kit.toml"
+absence = "/path/to/Absence hub/kit.toml"
+```
+
+A missing file or an unknown alias prints one line saying what to add (exit 2). Each hub folder is the folder holding its `kit.toml`; its WORK is `[paths] work` (else the hub folder).
+
+1. **`hub/hub assign <module> <person> <files> [--view V] [--batch B] [--start N]`** runs `hub/assign.py` with that hub's `pool.json` (`[hub] pool`, default `<hub>/pool.json`) and assignments folder. Defaults: batch `<person>-<YYYYMMDD>`; start = the next block of 100 (200-299, 300-399, ...) that no assignment and no accepted-ledger entry touches. It prints the assignment path; send that file and tell the teammate: save as `work/assignment.json`. The assignment names its module (`"module"`), so the teammate needs no `kit.toml`.
+2. **`hub/hub accept <person>_<NNN>.zip [--module M] [--meta PATH]`** finds the module from the hub whose assignment of `<person>` covers NNN (for W00: the hub holding their assignment; `--module` when that is ambiguous), runs `git fetch <remote> datagen/<person>` and `git show FETCH_HEAD:submissions/<person>/<NNN>.json` in the kit folder (saved to `<hub>/inbox_meta/<person>_<NNN>.json`; skipped with `--meta`), then `accept_handin`. It prints:
+   - `W00 PASS p/r - tell <person> to continue` or `W00 FAIL p/r - tell <person> to stop; planted cases wrong: ...`, and records the result in `<hub>/warmup_results/<person>.json`;
+   - for a file: `REFUSED (reason)`, `REJECT (reasons)`, `HOLD (reasons)` or `READY_FOR_AUDIT -> needs audit: hub/hub audit <person> <NNN>`;
+   - always `report: <path>`.
+   **W00 gate.** A file is `REFUSED: no W00 PASS on record for <person> (<module>)`, before step 0 and with nothing unpacked, unless that module's hub has their W00 PASS (`warmup_results/<person>.json`; without that record, a PASS in `reports/<person>_W00.json` counts). `hub/hub warmup-record <person> --module M` writes the record from an existing W00 report.
+   **Module check (step 1).** A hand-in whose `assignment.json` names another module than the hub's is REJECTed at step 1 (`module mismatch: ...`); accept it at its own module's hub. REJECT, not REFUSED: REFUSED stays reserved for a zip that does not match its pushed metadata.
+3. **`hub/hub audit <person> <NNN>`** is a step machine like `kit next`. It prints the precision and coverage agent tasks (the `TASK.md` path and its text, verbatim) for your Claude; after each agent, `hub/hub done <person> <NNN> precision|coverage [--agent-id ID]` (the id feeds the audit leak scan). With both done, the next `hub/hub audit` applies the audit (same bar as `--apply-audit`; pass `--holds-cleared-by NAME` when steps 1-12 HOLD). If audit errors need root causes, it lists them and asks for them (or tells you to write `<hub WORK>/audit/<person>_<NNN>/root_causes.json`). When coverage candidates exist, it asks for your classification at `<hub>/coverage_classes/<person>_<NNN>.json` if it is missing, and with class-1 items it prints the coverage-review task (`hub/hub done ... review`) and applies the verdicts. It ends with `ACCEPTED (...)` or `REJECTED (n errors in N, rate x%)`.
+4. **`hub/hub status [<person>]`** lists, per person, the W00 state and every assigned file: not submitted, submitted (metadata or inbox present, or the report's state), accepted, rejected or refused.
+
+**Old assignments without `"module"`.** `hub/backfill_module.py <hub kit.toml> [--dry-run]` adds the hub's module to every assignment copy in that hub that lacks it, keeping `<name>.json.bak`. A teammate's old copy keeps working through their `kit.toml`; the hub's `assignment_sha_matches_hub` fact is False until they use the new copy (a fact, not a finding).
+
 ## 0. Publish a locked kit (before anyone starts)
 
 1. Cut a snapshot that passes `kit/kit verify` and the tests. The dev kit fails verify today (GAPS.md G1).
@@ -43,7 +74,7 @@ The flags are verified at `hub/assign.py:179-185`. `--earlier` is needed only if
 
 ## 3. Warm-up (once per person and module)
 
-After `W00`, the teammate runs `kit/kit submit W00`, sends you `<person>_W00.zip`, and the kit pushes `submissions/<person>/W00.json` to `datagen/<person>`. Accept it like any hand-in (§5): step 0 checks it against the metadata, unpacks it to `<inbox>/<person>/warmup/` (where step 4 of every later hand-in reads it), and scores it when `[hub] warmup_key_dir` and `warmup_catalog_slice` are set. On a PASS the report's `send` fact holds the `kit/kit warmup-pass ...` line. Score it before they start file 1. You can also score the unpacked labels by hand:
+After `W00`, the teammate runs `kit/kit submit W00`, sends you `<person>_W00.zip`, and the kit pushes `submissions/<person>/W00.json` to `datagen/<person>`. Accept it like any hand-in (§5): step 0 checks it against the metadata, unpacks it to `<inbox>/<person>/warmup/` (where step 4 of every later hand-in reads it), and scores it when `[hub] warmup_key_dir` and `warmup_catalog_slice` are set. With `hub/hub accept` (below) the result is also recorded in `<hub>/warmup_results/<person>.json`; tell the teammate to continue (PASS) or stop (FAIL). Their `kit next` opens file 1 once W00 is submitted, but `hub/hub accept` REFUSES every file of theirs until that module's hub has their W00 PASS. You can also score the unpacked labels by hand:
 
 ```sh
 HUBENV .venv/bin/python hub/warmup_score.py <inbox>/<person>/warmup/blind/pass2/pass2_values.csv <[hub] warmup_key_dir> <[hub] warmup_catalog_slice>
@@ -78,16 +109,14 @@ Without `--meta`, `hub accept` looks for `submissions/<person>/<NNN>.json` in th
 
 These replace the caveats above where they differ.
 
-- **Warm-up gate (G7, ruling 27 Nov).** `kit/kit next` refuses every file except `W00` until the hub's PASS is recorded. Score the pushed `work/warmup/pass2_values.csv` with `hub/warmup_score.py` (above). On a PASS, send the teammate exactly:
-  `kit/kit warmup-pass --score <score> --by <your name>`
-  It writes `work/state/warmup_gate.json` with `authorised_by: hub`. Hub-run persons set `[kit] warmup_gate = "off"` in their kit.toml; teammates keep the default (on).
+- **Warm-up gate (superseded 28 Nov, user).** There is no `kit/kit warmup-pass` any more. `kit/kit next` refuses every file except `W00` until W00 is SUBMITTED (`work/handin/<person>_W00.zip` and `submissions/<person>/W00.json` exist). The score gates at the hub: `hub/hub accept` REFUSES a file with `REFUSED: no W00 PASS on record for <person> (<module>)` unless `<hub>/warmup_results/<person>.json` says PASS (or, without that record, `reports/<person>_W00.json` holds a PASS). Hub-run persons set `[kit] warmup_gate = "off"` in their kit.toml; teammates keep the default (on).
 - **HALT clearing and budget raises (G8).** Send the exact command; the kit logs `authorised_by: hub` in the file's state:
   `kit/kit clear NNN --by <your name> [--reopen <step>]` and `kit/kit raise-budget NNN --by <your name>`.
 - **`--apply-audit` (G20) is fixed:** `hub/accept.py --apply-audit <folder> --person P [--root-causes rc.json] [--holds-cleared-by NAME]`.
 - **Stage version check (G9):** hub step 2 now uses each stage's version stamp for every person; `person_snapshot` only fills unstamped stages.
 - **Hand-in size (G3):** blind stage folders no longer carry the catalog copy. Measured on block-1 hand-ins: 7.4 MB → 0.8 MB (136), 8.3 → 1.6 MB (135), 10 → 1.6 MB (142).
 - **Overlap before spend (G10):** each snapshot ships `config/accepted_shingles.json`, hashed 8-gram shingles (no plain text, no document names: opaque ids A0001.., H0001..) of the accepted texts of all three modules plus the held-out texts. Rebuild it inside the snapshot, before `kit lock`, at every snapshot (it is a locked config file):
-  `.venv/bin/python hub/shingle_bank.py --accepted <CoreHR hub>/accepted_texts <GL hub>/work/accepted_texts <Absence hub>/work/accepted_texts [<CoreHR hub>/prior_texts] --heldout <[hub] eval_texts files the check step compares against> --out config/accepted_shingles.json`
+  `.venv/bin/python hub/shingle_bank.py --accepted <CoreHR hub>/accepted_texts <CoreHR corpus>/s1/work/accepted_texts <GL hub>/work/accepted_texts <Absence hub>/work/accepted_texts [<CoreHR hub>/prior_texts] --heldout <[hub] eval_texts files the check step compares against> --out config/accepted_shingles.json`
   Never copy plain texts, `lexicon_work/`, `hub/skill_versions/` or the plain banned list into a snapshot.
 - **Numbering (G15):** `hub/assign.py --start` must be in 101-899. `--end` defaults to the end of the start's block of 100. Teammates get blocks of 100 from 200 (200-299, 300-399, ...), at most 7.
 - **Hand-ins in git (G2): superseded 28 Nov.** The repo is public, so `.gitignore` ignores all of `work/`; hand-ins come as zips and only `submissions/<person>/<NNN>.json` is pushed (§5).

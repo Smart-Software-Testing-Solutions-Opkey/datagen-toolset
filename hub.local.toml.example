@@ -1,0 +1,11 @@
+# hub.local.toml: the OWNER's local hub map (hub/hub reads it). Copy this file to hub.local.toml at the kit root and fill it in.
+# hub.local.toml is git-ignored and never in KIT.lock; never commit it (it holds your machine's paths).
+owner = ""               # your name, logged with hub actions
+remote = "origin"        # the git remote that holds the teammates' datagen/<person> branches
+
+[modules]
+# alias = "<absolute path of that module's hub kit.toml>"; several aliases may point to one hub
+corehr = ""
+core_hr = ""
+gl = ""
+absence = ""

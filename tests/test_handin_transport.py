@@ -83,7 +83,7 @@ def test_submit_writes_zip_and_metadata_without_title_client_or_values(env):
            (PERSON, N, "b3", f"teamgen-b3-{PERSON}", KP.MODULE, "names_only")
     assert meta["assignment_sha256"] == sha(os.path.join(env["work"], "assignment.json"))
     assert meta["kit_version"].startswith("kit-") and meta["submitted_utc"].endswith("Z")
-    assert (meta["spend_tokens"], meta["steps_passed"], meta["steps_skipped"]) == (4000, 2, 1) and "hub gate off" in meta["warmup"]
+    assert (meta["spend_tokens"], meta["steps_passed"], meta["steps_skipped"]) == (4000, 2, 1) and "gate off" in meta["warmup"]
     # deterministic zip: sorted entries, fixed timestamps; the same files give the same bytes
     with zipfile.ZipFile(zp) as z:
         names = z.namelist()

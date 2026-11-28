@@ -1,0 +1,4 @@
+#!/bin/sh
+# hub launcher (owner only; the twin of kit/kit): always the repo's own venv
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+exec "$HERE/.venv/bin/python" "$HERE/hub/hubcli.py" "$@"
