@@ -1,0 +1,22 @@
+{
+ "schema": "prefill-datagen-handin-meta/1",
+ "person": "tm-ayush",
+ "nnn": "W00",
+ "batch": "trial1",
+ "assignment_id": "teamgen-trial1-tm-ayush",
+ "assignment_sha256": "bc8d60fe835d58509a774964a4ab83dc087e28f58e4531d78c565a3b5b17a74c",
+ "module": "General Ledger",
+ "catalog_view": "full",
+ "kit_version": "kit-fdc5582139d0",
+ "submitted_utc": "2026-11-28T14:21:44Z",
+ "spend_tokens": 82746,
+ "steps_passed": 3,
+ "steps_skipped": 0,
+ "warmup": "submitted for the hub's score",
+ "zip": "tm-ayush_W00.zip",
+ "zip_sha256": "fb213062ed26637c3e8bc25eb19f7345af4059026a4a688793c7706f78abe671",
+ "root": "warmup/",
+ "files": {
+  "blind/pass2/pass2_values.csv": "c5684f27c586505332d7503c83e45f992156a8efbd99dedc3a1a7bed31d3d308"
+ }
+}
