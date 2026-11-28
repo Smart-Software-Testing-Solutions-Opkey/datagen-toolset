@@ -1,7 +1,6 @@
-# hand-ins (work/datagen/) and the warm-up (work/warmup/) are committed; everything else in work/ stays local (reviewer ruling 27 Nov)
-work/*
-!work/datagen/
-!work/warmup/
+# all of work/ stays local (28 Nov, public repo): hand-ins go to the owner as work/handin/<person>_<NNN>.zip by any channel; only
+# submissions/<person>/<NNN>.json (hashes, no content) is pushed, by `kit submit`, to datagen/<person>. submissions/ is NOT ignored.
+work/
 .venv/
 __pycache__/
 *.pyc

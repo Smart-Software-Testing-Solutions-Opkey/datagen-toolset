@@ -95,6 +95,26 @@ def hub_path(key: str, env: str = "") -> str:
     return os.path.abspath(os.path.expanduser(str(v)))
 
 
+def studio_url() -> str:
+    """The Studio profile documents URL the hub's upload helpers print (hub only, 28 Nov). Never in the public repo: the environment
+    variable STUDIO_URL, else kit.toml [hub] studio_url; empty by default, and an error when a helper needs it."""
+    v = os.environ.get("STUDIO_URL") or HUB.get("studio_url") or ""
+    if not str(v).strip():
+        raise RuntimeError("STUDIO_URL is not set: put the Studio profile documents URL in kit.toml [hub] studio_url "
+                           "or in the STUDIO_URL environment variable (hub only; never commit it)")
+    return str(v).strip()
+
+
+def rag_profile() -> str:
+    """The RAG profile id hub upload/registration helpers name (hub only, 28 Nov). Never in the public repo: the environment variable
+    RAG_PROFILE, else kit.toml [hub] rag_profile; empty by default, and an error when a helper needs it."""
+    v = os.environ.get("RAG_PROFILE") or HUB.get("rag_profile") or ""
+    if not str(v).strip():
+        raise RuntimeError("RAG_PROFILE is not set: put the RAG profile id in kit.toml [hub] rag_profile "
+                           "or in the RAG_PROFILE environment variable (hub only; never commit it)")
+    return str(v).strip()
+
+
 def ensure_work() -> None:
     for d in ("plans", "docs", "written", "checks", "pass2", "reconcile", "ground_truth", "audit", "audit/sweep_option_choice", "datacards", "ledger", "state"):
         os.makedirs(os.path.join(WORK, d), exist_ok=True)

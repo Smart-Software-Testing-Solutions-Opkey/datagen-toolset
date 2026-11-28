@@ -432,7 +432,7 @@ def warmup_gate_on():
 def warmup_gate_check(n):
     if n == "W00" or not warmup_gate_on() or os.path.exists(GATE()):
         return
-    raise Refused("the warm-up has not been passed by the hub yet: push work/warmup/ (kit/kit submit W00 output), wait for the hub's "
+    raise Refused("the warm-up has not been passed by the hub yet: run kit/kit submit W00 and send its zip to the owner, wait for the hub's "
                   "score, then run the exact `kit/kit warmup-pass ...` command the hub sends you")
 
 

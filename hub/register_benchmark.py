@@ -6,7 +6,7 @@ import kitpaths as _KP  # noqa: E402  (kit: machine paths come from config)
 import glob, json, os, shutil, sys
 B = _KP.HUB.get("benchmark_root", "")   # hub-only
 ROOT = _KP.WORK
-PROFILE = "a5aa18de-c49f-47ff-b3a2-4253f40862af"
+PROFILE = _KP.rag_profile()   # hub only: kit.toml [hub] rag_profile or RAG_PROFILE
 from generic_extractor_agent.benchmark.run import chunked_from_rag
 from generic_extractor_agent.gl_prefill.chunks import JOIN
 ids = json.load(open(sys.argv[1]))

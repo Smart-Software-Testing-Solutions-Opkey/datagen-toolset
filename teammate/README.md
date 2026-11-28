@@ -12,7 +12,9 @@ This kit generates training documents for one of three modules (Core HR, General
 - **Python 3.12 exactly** (`kit doctor` checks this), plus git.
 - **LibreOffice is REQUIRED** (the kit renders each docx to pages with it). Install it with `brew install --cask libreoffice`, or from the download at https://www.libreoffice.org/download/. `kit doctor` FAILs if `soffice` is neither on PATH nor at `/Applications/LibreOffice.app/Contents/MacOS/soffice`, and prints its version when present (`KIT_SOFFICE=<path>` overrides the search).
 - Claude Code, signed in on an Ultra-class plan, using the model your owner names.
-- From the project owner: the repo URL (`https://github.com/ayush0x01/datagen-toolset.git`), your **module**, your **person id**, your **assignment file**, and the three `.env` values. The `.env` values come over a private channel. Never put them in git or in chat.
+- From the project owner: the repo URL (`https://github.com/ayush0x01/datagen-toolset.git`), your **module**, your **person id**, your **assignment file** (`assignment.json`), and the three `.env` values. The `.env` values come over a private channel. Never put them in git or in chat.
+- **Assignments come only from the owner.** The owner runs `hub/assign.py` and sends you `assignment.json`; you copy it to `work/assignment.json`, where the kit reads it (`generator/kitpaths.py` `assignment()`). Never create or edit an assignment yourself.
+- **Push access:** the owner adds your GitHub account as a collaborator on the repo. `kit submit` pushes a small metadata file to your branch `datagen/<person-id>`; without access it still finishes (see Hand-in).
 - Network access to the 27B endpoint in your `.env`. The writer and judge steps call it.
 
 ## Setup (once)
@@ -63,7 +65,7 @@ Always type `kit/kit`. The kit prints `kit ...` but there is no `kit` on PATH. `
 | `DONE  {...}` | Run `kit/kit next NNN`. |
 | `AGENT` + `label ...: launch ONE sub-agent whose prompt is the full text of <file>` | Launch one fresh **general-purpose** sub-agent per label (not a fork). Its prompt is the whole file, verbatim, with nothing added. Then run `kit/kit done NNN <step> --agent-id <id> --tokens <total_tokens>`. |
 | The agent refused, hit a safety classifier, or stopped partway | Run `kit/kit done NNN <step> --agent-id <id> --tokens <n> --stopped "<what happened>"`. This HALTs the file. Never relaunch the agent. |
-| `WAIT  {"reason": "all steps done: ready to submit"}` | Run `kit/kit submit NNN`. For `W00` there is nothing to submit: push the warm-up instead (below) and wait for the owner's go. |
+| `WAIT  {"reason": "all steps done: ready to submit"}` | Run `kit/kit submit NNN` (for the warm-up: `kit/kit submit W00`, then wait for the owner's go). See Hand-in. |
 | `WAIT` after `kit run`, with "the endpoint did not answer" | Run the same `kit run` command again later. |
 | `WAIT` with "spend stop" | Report it to the owner and go to the next file. |
 | `HALT  {...}`, or `REFUSED  HALT: ...` | Stop this file. Send the owner the line word for word. Only the owner clears a HALT. |
@@ -74,15 +76,26 @@ Always type `kit/kit`. The kit prints `kit ...` but there is no `kit` on PATH. `
 
 ## Hand-in
 
-`kit/kit submit NNN` writes `work/datagen/NNN/`. It refuses if that folder already exists. On the first submit it also writes `work/datagen/warmup/`. The `work/` folder is git-ignored, which is why the commands below use `add -f`. You run git yourself. Claude never does.
+The repo is **public**, so your documents and answer keys never go into git. A hand-in travels as a zip, to the owner, by any channel. Only a small metadata file of hashes is pushed.
+
+`kit/kit submit NNN` does all of it:
+
+1. Writes the hand-in folder `work/datagen/NNN/`, as before. It refuses if that folder already exists.
+2. Zips it to `work/handin/<person>_<NNN>.zip`. The zip is deterministic: sorted entries, fixed timestamps.
+3. Writes `submissions/<person>/<NNN>.json` at the kit root. This is the public metadata: person, file number, batch, assignment id and the sha256 of your `assignment.json`, module, catalog view, kit version, UTC time, total token spend, steps passed, warm-up status, the zip's sha256, and the sha256 of every file in the zip. File names carrying the document title or the client's name are replaced by roles (`doc/document.docx`, `key/<NNN>__core_hr.json`, `blind/review/review_verdicts.json`, ...). It holds no document text, no values, no title and no client name.
+4. Runs git for that ONE file only. It commits `submissions/<person>/<NNN>.json` in a temporary worktree and pushes it to the branch `datagen/<person>` (`git push origin HEAD:refs/heads/datagen/<person>`). It never stages anything else (never `work/`, never `.env`), never uses `git add -A`, and never touches `main` or your checkout.
+
+For the warm-up, `kit/kit submit W00` works the same way: a zip of `work/warmup/pass2_values.csv` (`work/handin/<person>_W00.zip`) plus `submissions/<person>/W00.json`. Send the zip; the owner scores it and sends you `kit/kit warmup-pass ...`.
+
+**Then send the zip** (`work/handin/<person>_<NNN>.zip`) to the owner by any channel the owner names (chat, mail, shared drive). The owner checks it against the pushed metadata; a zip that differs from its metadata in any byte is REFUSED.
+
+**If the push fails** (no network, no access, no remote, or the Claude Code sandbox blocks it), `kit submit` prints `NOT PUSHED`, the reason, and the exact retry commands, and still exits 0 with `zip is valid; send it to the owner`. The zip and the metadata stay valid. Send the zip anyway, and run the printed retry from your own terminal when you can, normally:
 
 ```sh
-git checkout -b datagen/<person-id>            # once
-git add -f work/warmup/pass2_values.csv        # after W00 only: lets the owner score your warm-up early
-git add -f work/datagen                        # after each submit; never `git add work` or .env
-git commit -m "<person-id>: hand-in NNN"
-git push -u origin datagen/<person-id>
+kit/kit submit NNN --push-only
 ```
+
+You need push access: ask the owner to add you as a collaborator on the repo. Never push anything else, and never `git add` `work/` or `.env`. Leave `submissions/` untracked in your checkout; `kit submit` handles it.
 
 Kit updates: merge `origin/main` only when the owner says so, and only when none of your files is part-way through.
 
@@ -90,6 +103,7 @@ Kit updates: merge `origin/main` only when the owner says so, and only when none
 
 - Never edit, move or delete locked files: `generator/`, `kit/`, `hub/`, `catalogs/`, `config/`, `conventions/`, `KIT.lock`, `.gitignore`, `.env.example`, `endpoints.toml`, `requirements.txt`, `.claude/settings.json` and `.claude/skills/`. Put personal Claude settings in `.claude/settings.local.json`.
 - Never commit, print or paste `.env`. Do not raise the in-flight cap. The per-person cap is 2 calls.
+- Only `kit submit` runs git (it commits and pushes only `submissions/<person>/<NNN>.json`). Claude never runs any other git command.
 - Never hand-edit plans, documents, answer keys, verdicts or `work/assignment.json`. The kit snapshots them and HALTs on any change it did not make.
 - Blind steps run as separate sub-agents, with the task text passed unchanged. Never give an agent extra context, and never open a sandbox yourself.
 

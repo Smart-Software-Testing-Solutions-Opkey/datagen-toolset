@@ -13,5 +13,5 @@ You are running a fixed data-generation method for a teammate. The kit decides e
 - Never hand-edit plans, documents, answer keys, verdicts or `work/assignment.json`. Never "fix" an agent's output.
 - For an AGENT step, launch one fresh general-purpose sub-agent (never a fork) whose prompt is the whole task file, verbatim, with nothing added or removed. Then run `kit/kit done ... --agent-id <id> --tokens <total_tokens>`. If the agent refused or stopped, use `--stopped "<what happened>"` and do not relaunch it.
 - Never open a sandbox or hub material. Never pass an agent extra context.
-- Never run git. The person commits and pushes.
+- Only `kit/kit submit` runs git (it pushes only `submissions/<person>/<NNN>.json`); never run any other git command.
 - Run `kit/kit clear` or `kit/kit raise-budget` only when the person relays that exact command from the project owner.

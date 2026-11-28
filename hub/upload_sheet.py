@@ -6,7 +6,6 @@ import kitpaths as _KP  # noqa: E402  (kit: machine paths come from config)
 import glob, hashlib, html, json, os, shutil, sys
 SP = _KP.HUB.get("upload_sheet_dir", "")   # hub-only
 ROOT = _KP.WORK
-PROFILE = "https://qa1.perf-eks.opkeyone.com/studio/profile/a5aa18de-c49f-47ff-b3a2-4253f40862af/documents/all"
 
 
 def mark_ready(n):
@@ -25,7 +24,7 @@ def mark_ready(n):
 def build():
     st = json.load(open(f"{SP}/state.json"))
     data = json.dumps(st).replace("<", "\\u003c")
-    page = TEMPLATE.replace("__DATA__", data).replace("__PROFILE__", html.escape(PROFILE))
+    page = TEMPLATE.replace("__DATA__", data).replace("__PROFILE__", html.escape(_KP.studio_url()))   # STUDIO_URL / [hub] studio_url (28 Nov)
     open(f"{SP}/index.html", "w").write(page)
     return {r["name"] for r in st["rows"] if r["status"] == "ready" and r["name"]}
 

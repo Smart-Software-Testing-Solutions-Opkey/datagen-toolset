@@ -1,4 +1,11 @@
-"""hub accept <hand-in folder> [--person P] [--skill-version v1.1]: acceptance of ONE skill hand-in (datagen/<NNN>/) with the batch-1 code.
+"""hub accept <hand-in zip | folder> --person P [--meta <metadata.json>] [--skill-version v1.1]: acceptance of ONE skill hand-in
+(datagen/<NNN>/) with the batch-1 code.
+
+Step 0 (28 Nov, public repo): the hand-in arrives as <person>_<NNN>.zip by any channel; its metadata submissions/<person>/<NNN>.json is
+on the branch datagen/<person>. The zip's sha256 and every file's sha256 must match the metadata (role paths mapped back to the real
+names by kit/handin.py); any mismatch, or no metadata, gives the verdict REFUSED ("REFUSED: hand-in does not match its pushed
+metadata") and nothing is unpacked. Otherwise the zip is unpacked into [hub] inbox (default <hub WORK>/inbox)/<person>/ and steps 1-13
+run unchanged. W00 (the warm-up) is checked and unpacked the same way, then scored when the hub's warm-up key is configured.
 
 Steps 1-12 run mechanically (design: docs/M3_hub_accept_design.md); step 13 writes the audit and coverage packets for the hub to launch
 (no model calls here). Every finding is tagged REJECT or HOLD. Verdict: REJECT if any REJECT; HOLD if any HOLD; otherwise READY_FOR_AUDIT
@@ -20,7 +27,7 @@ import sys
 import time
 
 HUB = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HUB)
-sys.path.insert(0, os.path.join(REPO, "generator")); sys.path.insert(0, HUB)
+sys.path.insert(0, os.path.join(REPO, "generator")); sys.path.insert(0, HUB); sys.path.append(os.path.join(REPO, "kit"))
 import kitpaths as KP  # noqa: E402
 import forms as F  # noqa: E402
 import writers_v2 as W  # noqa: E402
@@ -29,6 +36,7 @@ import overlap as O  # noqa: E402
 import rows as RB  # noqa: E402
 import skill_key as SK  # noqa: E402
 import warmup_score as WS  # noqa: E402
+import handin as H  # noqa: E402  (kit/handin.py: the role mapping and the metadata check, shared with `kit submit`)
 
 STAGES = ["plan", "plan_checks", "brief", "write", "render", "completeness", "pass2", "reconcile", "review", "emit", "sweep", "datacard"]
 BLIND = {"plan": "plan.md", "write": "write.md", "complete": "complete.md", "pass2": "pass2.md", "review": "review.md", "review2": "review.md", "sweep": "sweep.md"}
@@ -45,7 +53,7 @@ class Report:
 
     def verdict(self):
         tags = {f["tag"] for f in self.findings}
-        return "REJECT" if "REJECT" in tags else "HOLD" if "HOLD" in tags else "READY_FOR_AUDIT"
+        return "REFUSED" if "REFUSED" in tags else "REJECT" if "REJECT" in tags else "HOLD" if "HOLD" in tags else "READY_FOR_AUDIT"
 
 
 def sha(p):
@@ -136,8 +144,17 @@ def stage_versions(d, snapshot, log_path):
     return out
 
 
+def _revoked(vroot, version):
+    """Reviewer 28 Nov: a revoked kit/skill version lives in skill_versions/_revoked/<version>/ (record kept, with REVOKED.json)."""
+    p = os.path.join(vroot, "_revoked", str(version), "REVOKED.json")
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
 def s2_prompt_shas(d, rep, version, person=None):
     vdir = os.path.join(os.path.expanduser(KP.HUB.get("skill_versions_dir") or os.path.join(HUB, "skill_versions")), version)
+    _rv = _revoked(os.path.dirname(vdir), version)
+    if _rv:
+        rep.add(2, "REJECT", f"skill version {version!r} is REVOKED ({_rv.get('date')}: {_rv.get('reason')}): regenerate with the current kit"); return
     if not os.path.exists(os.path.join(vdir, "SKILL.lock")):
         rep.add(2, "HOLD", f"unknown skill version {version!r} (no {vdir}/SKILL.lock; for a kit hand-in run hub/kit_version.py)"); return
     lock = json.load(open(os.path.join(vdir, "SKILL.lock")))["files"]
@@ -162,6 +179,9 @@ def s2_prompt_shas(d, rep, version, person=None):
         sv = version
         if stage in per_stage:
             sv = per_stage[stage][0]
+            _rv = _revoked(vroot, sv)
+            if _rv:
+                rep.add(2, "REJECT", f"blind/{stage}/: its kit version {sv} is REVOKED ({_rv.get('date')}: {_rv.get('reason')})"); continue
             lp = os.path.join(vroot, sv, "SKILL.lock")
             if not os.path.exists(lp):
                 rep.add(2, "HOLD", f"blind/{stage}/: its kit version {sv} ({per_stage[stage][1]}) is not registered"); continue
@@ -507,6 +527,83 @@ def accept(folder, person, version=None, contributor_accepted=0, audit_n=None):
     return finish(rep, person, nnn)
 
 
+# ------------------------------------------------------------------------------------------------ step 0: the pushed metadata (28 Nov)
+def inbox():
+    return os.path.abspath(os.path.expanduser(str(KP.HUB.get("inbox") or os.path.join(KP.WORK, "inbox"))))
+
+
+def _find_meta(path, person, nnn):
+    for p in (os.path.join(REPO, "submissions", person, f"{nnn}.json"),
+              os.path.join(os.path.dirname(os.path.abspath(path)), f"{person}_{nnn}.json"),
+              os.path.join(os.path.dirname(os.path.abspath(path)), "submissions", person, f"{nnn}.json")):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def refused(person, nnn, problems, **facts):
+    rep = Report(); rep.facts.update(person=person, file=nnn, **facts)
+    rep.add(0, "REFUSED", H.REFUSED, problems=problems[:50])
+    return finish(rep, person, nnn)
+
+
+def accept_handin(path, person, meta=None, version=None, contributor_accepted=0, audit_n=None):
+    """Step 0, then accept() unchanged. path: <person>_<NNN>.zip or an unpacked hand-in folder (<NNN>/ or warmup/)."""
+    path = os.path.abspath(path); is_zip = path.lower().endswith(".zip") and os.path.isfile(path)
+    base = os.path.basename(path)[:-4] if is_zip else os.path.basename(os.path.normpath(path))
+    nnn = base[len(person) + 1:] if is_zip and base.startswith(person + "_") else ("W00" if base == "warmup" else base)
+    mp = meta or _find_meta(path, person, nnn)
+    if not mp or not os.path.exists(mp):
+        return refused(person, nnn, ["no pushed metadata found (pass --meta <submissions/<person>/<NNN>.json from datagen/<person>>)"])
+    try:
+        m = json.load(open(mp))
+    except ValueError:
+        return refused(person, nnn, [f"metadata {mp} is not JSON"], metadata=mp)
+    probs = []
+    if m.get("person") != person:
+        probs.append(f"metadata person {m.get('person')!r} is not {person!r}")
+    if str(m.get("nnn")) != nnn:
+        probs.append(f"metadata file {m.get('nnn')!r} is not {nnn!r}")
+    probs += H.verify(m, zip_path=path if is_zip else None, folder=None if is_zip else path)
+    facts = {"metadata": mp, "handin": path, "kit_version_meta": m.get("kit_version"), "submitted_utc": m.get("submitted_utc")}
+    hub_asg = os.path.join(KP.HUB.get("assignments_dir", os.path.join(KP.WORK, "assignments")), f"{person}.json")
+    if os.path.exists(hub_asg):
+        facts["assignment_sha_matches_hub"] = H.sha_file(hub_asg) == m.get("assignment_sha256")
+    if probs:
+        return refused(person, nnn, probs, **facts)
+    folder = path
+    if is_zip:
+        dest = os.path.join(inbox(), person); folder = os.path.join(dest, m["root"].rstrip("/"))
+        if os.path.exists(folder):
+            if H.verify(m, folder=folder):
+                raise SystemExit(f"{folder} exists and differs from this zip: move it away first (an inbox hand-in is never overwritten)")
+        else:
+            H.extract(path, m["root"], dest)
+    if nnn == "W00":
+        return warmup_handin(folder, person, facts)
+    r = accept(folder, person, version, contributor_accepted, audit_n=audit_n)
+    r["facts"].update(step0_metadata="matched", **facts)
+    os.makedirs(os.path.join(KP.WORK, "reports"), exist_ok=True)
+    json.dump(r, open(os.path.join(KP.WORK, "reports", f"{person}_{nnn}.json"), "w"), indent=1, ensure_ascii=False, default=str)
+    return r
+
+
+def warmup_handin(folder, person, facts):
+    """W00: verified and unpacked to <inbox>/<person>/warmup/ (where step 4 of every later hand-in reads it); scored when configured."""
+    rep = Report(); rep.facts.update(person=person, file="W00", folder=folder, step0_metadata="matched", **facts)
+    kd, sl = KP.HUB.get("warmup_key_dir"), KP.HUB.get("warmup_catalog_slice")
+    if kd and sl:
+        res = WS.score(os.path.join(folder, "blind", "pass2", "pass2_values.csv"), os.path.expanduser(kd), os.path.expanduser(sl))
+        rep.facts["warmup_score"] = {k: res[k] for k in ("result", "precision", "recall", "planted")}
+        if res["result"] != "PASS":
+            rep.add(4, "REJECT", f"warm-up FAIL (precision {res['precision']}, recall {res['recall']})")
+        else:
+            rep.facts["send"] = f"kit/kit warmup-pass --score {res['precision']}/{res['recall']} --by <your name>"
+    else:
+        rep.add(4, "HOLD", "hub warm-up key not configured ([hub] warmup_key_dir, warmup_catalog_slice): score it with hub/warmup_score.py")
+    return finish(rep, person, "W00")
+
+
 def finish(rep, person, nnn):
     out = os.path.join(KP.WORK, "reports"); os.makedirs(out, exist_ok=True)
     r = {"verdict": rep.verdict(), "facts": rep.facts, "findings": rep.findings}
@@ -533,11 +630,13 @@ if __name__ == "__main__":
         b = sys.argv[2] if len(sys.argv) > 2 else "batch2"
         print(json.dumps(AA.batch_bars(b), indent=1)); sys.exit(0)
     ap = argparse.ArgumentParser(prog="hub accept")
-    ap.add_argument("folder"); ap.add_argument("--person", required=True); ap.add_argument("--skill-version", help="default: the hand-in datacard's skill_version")
+    ap.add_argument("folder", help="<person>_<NNN>.zip (or an unpacked hand-in folder)"); ap.add_argument("--person", required=True)
+    ap.add_argument("--meta", help="the pushed metadata (submissions/<person>/<NNN>.json from datagen/<person>); default: looked up")
+    ap.add_argument("--skill-version", help="default: the hand-in datacard's skill_version")
     ap.add_argument("--accepted-before", type=int, default=0, help="how many of this contributor's files were already accepted cleanly")
     ap.add_argument("--audit-n", type=int, choices=(40, 80), help="reviewer-set precision sample size (logged as the reason)")
     a = ap.parse_args()
-    r = accept(a.folder, a.person, a.skill_version, a.accepted_before, audit_n=a.audit_n)
+    r = accept_handin(a.folder, a.person, a.meta, a.skill_version, a.accepted_before, audit_n=a.audit_n)
     print(r["verdict"]); [print(f" - step {f['step']} {f['tag']}: {f['msg']}") for f in r["findings"]]
     for kind, L in (r["facts"].get("launch") or {}).items() if isinstance(r["facts"].get("launch"), dict) else []:
         print(f"LAUNCH {kind} (est. {L['est_tokens']:,} tokens, {L['est_basis']}; check against the approved spend first): {L['launch_prompt']}")

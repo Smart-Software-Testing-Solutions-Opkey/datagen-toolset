@@ -1,0 +1,276 @@
+{
+ "rejected": [
+  {
+   "id": "OBJ-0003",
+   "alias": "financial institution",
+   "reason": "too generic"
+  },
+  {
+   "id": "OBJ-0005",
+   "alias": "Enterprise",
+   "reason": "keep/reject disagreement between reviewers: the conservative side wins"
+  },
+  {
+   "id": "OBJ-0010",
+   "alias": "extra information type",
+   "reason": "keep/reject disagreement between reviewers: the conservative side wins"
+  },
+  {
+   "id": "OBJ-0011",
+   "alias": "EIT",
+   "reason": "keep/reject disagreement between reviewers: the conservative side wins"
+  },
+  {
+   "id": "OBJ-0023",
+   "alias": "job grade",
+   "reason": "collides with Manage Job's Job Grade section; reads as the job's grade link"
+  },
+  {
+   "id": "OBJ-0025",
+   "alias": "job code",
+   "reason": "keep/reject disagreement between reviewers: the conservative side wins"
+  },
+  {
+   "id": "OBJ-0034",
+   "alias": "TableSet",
+   "reason": "PeopleSoft TableSet is the sharing mechanism (TableSet Control maps BUs to SetIDs), which matches Business Unit Set Assignment as much as the set"
+  },
+  {
+   "id": "OBJ-0040",
+   "alias": "organizational unit",
+   "reason": "SAP org units model every org level (divisions, departments, teams); ambiguous between Department, Division and generic Organization"
+  },
+  {
+   "id": "OBJ-0041",
+   "alias": "org unit",
+   "reason": "Same as 'organizational unit': ambiguous between Department, Division and Organization"
+  },
+  {
+   "id": "OBJ-0062",
+   "alias": "pay basis",
+   "reason": "EBS pay basis is the Annual/Hourly/Monthly attribute of a salary basis; collides with the Frequency field"
+  },
+  {
+   "id": "FLD-0019",
+   "alias": "Mode of Payment",
+   "reason": "'Mode of Payment' in Indian docs names the client's payment methods as much as the payment type; ambiguous between Organization Payment Method and Payment Type (distinct pair)"
+  },
+  {
+   "id": "FLD-0074",
+   "alias": "Country",
+   "reason": "Fusion labels the Legal Jurisdiction field 'Territory'; 'Country' is not an attested Fusion label here (wrong source_class), and options include non-country territories"
+  },
+  {
+   "id": "FLD-0120",
+   "alias": "OU",
+   "reason": "'OU' is just as often Organization Unit (department/org) as Operating Unit; ambiguous with Department/Organization, distinct from Business Unit"
+  },
+  {
+   "id": "FLD-0122",
+   "alias": "Reference Group",
+   "reason": "A reference group is a grouping that contains reference data objects, not the reference data object itself; different Fusion concept"
+  },
+  {
+   "id": "OPTA-0022",
+   "alias": "Unchecked",
+   "reason": "List OPT-0011 has a blank option ('' / Yes / No); an unchecked/unticked box reads as not set as easily as No"
+  },
+  {
+   "id": "OPTA-0024",
+   "alias": "Unticked",
+   "reason": "List OPT-0011 has a blank option ('' / Yes / No); an unchecked/unticked box reads as not set as easily as No"
+  },
+  {
+   "id": "OPTA-0484",
+   "alias": "Live",
+   "reason": "\"Live\" reads as go-live/production state, not attested as a Status value across the 21 Status fields (locations, grades, trees...)"
+  },
+  {
+   "id": "OPTA-0489",
+   "alias": "Not in use",
+   "reason": "\"Not in use\" is ambiguous between Inactive and Draft in this list (a draft template is also not in use)"
+  },
+  {
+   "id": "OPTA-0503",
+   "alias": "Live",
+   "reason": "\"Live\" not attested for a Job Family status; reads as go-live state"
+  },
+  {
+   "id": "OPTA-0799",
+   "alias": "Union",
+   "reason": "\"Union\" is ambiguous between Union ID and Bargaining Unit, both options of this list"
+  },
+  {
+   "id": "OBJ-0065",
+   "alias": "site",
+   "reason": "distinct_objects says to keep 'site'/'work site' out of the Location aliases; also ambiguous with supplier and bank sites"
+  },
+  {
+   "id": "OBJ-0066",
+   "alias": "salary range",
+   "reason": "Collides with Salary Basis's 'Salary Ranges' section; salary ranges live under both Grade Rate and Salary Basis"
+  },
+  {
+   "id": "OBJ-0067",
+   "alias": "pay range",
+   "reason": "Same collision as 'salary range' (Salary Basis 'Salary Ranges'); a grade rate can also be a point value, not a range"
+  },
+  {
+   "id": "OBJ-0068",
+   "alias": "position hierarchy",
+   "reason": "distinct_objects separates Position Tree from Position Hierarchy (Enterprise 'Position Hierarchy Configuration' section)"
+  },
+  {
+   "id": "OBJ-0069",
+   "alias": "journey",
+   "reason": "distinct_objects says 'journey' is ambiguous between the Classic and Redwood checklist templates and must not be aliased to either"
+  }
+ ],
+ "no_verdict": [],
+ "distinct_auto_reject": [
+  "FLD-0045: field alias 'Reference Data Set' names another task's object ['Manage Reference Data Sets']",
+  "FLD-0125: field alias 'Reference Data Set' names another task's object ['Manage Reference Data Sets']",
+  "FLD-0143: field alias 'Trade Union' names another task's object ['Manage Worker Unions']",
+  "FLD-0144: field alias 'Worker Union' names another task's object ['Manage Worker Unions']",
+  "FLD-0147: field alias 'Action Reason' names another task's object ['Manage Action Reasons']",
+  "FLD-0148: field alias 'Reason for Action' names another task's object ['Manage Action Reasons']"
+ ],
+ "disagreements": [
+  {
+   "id": "OBJ-0005",
+   "reviewer": "reject",
+   "blind": "narrow",
+   "blind_reason": "Held: inside this scope it names exactly the object the task edits (Enterprise Name/Description fields); the scope excludes the broad prose use that worries the other reviewer"
+  },
+  {
+   "id": "OBJ-0010",
+   "reviewer": "keep",
+   "blind": "reject",
+   "blind_reason": "Held: an EBS EIT is one context (an EBS DFF context), not the flexfield object, and the term collides with Manage Locations' 'Location Extra Information' section where EIT values are entered"
+  },
+  {
+   "id": "OBJ-0011",
+   "reviewer": "keep",
+   "blind": "reject",
+   "blind_reason": "Held: same as 'extra information type'; the EIT-to-EFF link is a match at context level and the Location Extra Information collision is in the catalog"
+  },
+  {
+   "id": "OBJ-0024",
+   "reviewer": "keep",
+   "blind": "narrow",
+   "blind_reason": "Workday Job Profile = job, but in Oracle terms a job profile is a different talent-profile object"
+  },
+  {
+   "id": "OBJ-0025",
+   "reviewer": "keep",
+   "blind": "reject",
+   "blind_reason": "Held: even in PeopleSoft documents 'job code' usually carries the identifier value, which Fusion keeps in the Job's Code attribute; the alias would blur record and field"
+  }
+ ],
+ "distinct_exempt_reference_fields": [
+  {
+   "id": "FLD-0057",
+   "field": "Manage Grade Rates / Grade Name",
+   "alias": "Grade",
+   "references": [
+    "Manage Grades"
+   ]
+  },
+  {
+   "id": "FLD-0066",
+   "field": "Manage Job / Grade",
+   "alias": "Pay Grade",
+   "references": [
+    "Manage Grades"
+   ]
+  },
+  {
+   "id": "FLD-0067",
+   "field": "Manage Job / Grade",
+   "alias": "Salary Grade",
+   "references": [
+    "Manage Grades"
+   ]
+  },
+  {
+   "id": "FLD-0077",
+   "field": "Manage Legal Entity / Legal Address",
+   "alias": "Registered Address",
+   "references": [
+    "Manage Legal Addresses"
+   ]
+  },
+  {
+   "id": "FLD-0078",
+   "field": "Manage Legal Entity / Legal Address",
+   "alias": "Registered Office Address",
+   "references": [
+    "Manage Legal Addresses"
+   ]
+  },
+  {
+   "id": "FLD-0079",
+   "field": "Manage Legal Entity HCM Information / Legal Entity",
+   "alias": "LE",
+   "references": [
+    "Manage Legal Entity"
+   ]
+  },
+  {
+   "id": "FLD-0086",
+   "field": "Manage Legal Entity HCM Information / Associated Legislative Data Group",
+   "alias": "LDG",
+   "references": [
+    "Manage Legislative Data Groups"
+   ]
+  },
+  {
+   "id": "FLD-0087",
+   "field": "Manage Legal Reporting Unit / Legal Entity",
+   "alias": "LE",
+   "references": [
+    "Manage Legal Entity"
+   ]
+  },
+  {
+   "id": "FLD-0098",
+   "field": "Manage Legal Reporting Unit HCM Information / Legal Entity",
+   "alias": "LE",
+   "references": [
+    "Manage Legal Entity"
+   ]
+  },
+  {
+   "id": "FLD-0099",
+   "field": "Manage Legal Reporting Unit HCM Information / Legal Reporting Unit",
+   "alias": "LRU",
+   "references": [
+    "Manage Legal Reporting Unit"
+   ]
+  },
+  {
+   "id": "FLD-0119",
+   "field": "Manage Business Unit Set Assignment / Business Unit",
+   "alias": "BU",
+   "references": [
+    "Manage Business Unit"
+   ]
+  },
+  {
+   "id": "FLD-0121",
+   "field": "Manage Business Unit Set Assignment / Business Unit",
+   "alias": "Operating Unit",
+   "references": [
+    "Manage Business Unit"
+   ]
+  },
+  {
+   "id": "FLD-0158",
+   "field": "Salary Basis / Legislative Data Group",
+   "alias": "LDG",
+   "references": [
+    "Manage Legislative Data Groups"
+   ]
+  }
+ ]
+}

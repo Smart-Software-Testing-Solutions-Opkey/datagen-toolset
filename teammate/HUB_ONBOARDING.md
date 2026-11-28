@@ -33,8 +33,9 @@ The flags are verified at `hub/assign.py:179-185`. `--earlier` is needed only if
 
 ## 2. Send the teammate
 
-- `<HUB>/assignments/<person>.json`, which they copy to `work/assignment.json`.
-- Their person id and branch name, `datagen/<person>`.
+- `<HUB>/assignments/<person>.json`, which they copy to `work/assignment.json` (the kit reads it only there, `generator/kitpaths.py` `assignment()`). Only you create assignments.
+- Their person id and branch name, `datagen/<person>`. Add their GitHub account as a **collaborator** on the repo so `kit submit` can push their metadata to that branch.
+- The channel they send hand-in zips on (chat, mail, shared drive).
 - The `.env` values (`PREFILL_27B_URL` is the full chat-completions URL, because the client posts to it as given, `generator/argus_client.py:81-87`). Send them only over a private channel.
 - The model to run Claude Code with.
 
@@ -42,13 +43,13 @@ The flags are verified at `hub/assign.py:179-185`. `--earlier` is needed only if
 
 ## 3. Warm-up (once per person and module)
 
-After `W00`, the teammate pushes `work/warmup/pass2_values.csv`. Score it before they start file 1. Otherwise hub step 4 only finds out at the first `hub accept` (`hub/accept.py:214-228`).
+After `W00`, the teammate runs `kit/kit submit W00`, sends you `<person>_W00.zip`, and the kit pushes `submissions/<person>/W00.json` to `datagen/<person>`. Accept it like any hand-in (§5): step 0 checks it against the metadata, unpacks it to `<inbox>/<person>/warmup/` (where step 4 of every later hand-in reads it), and scores it when `[hub] warmup_key_dir` and `warmup_catalog_slice` are set. On a PASS the report's `send` fact holds the `kit/kit warmup-pass ...` line. Score it before they start file 1. You can also score the unpacked labels by hand:
 
 ```sh
-HUBENV .venv/bin/python hub/warmup_score.py <their clone>/work/warmup/pass2_values.csv <[hub] warmup_key_dir> <[hub] warmup_catalog_slice>
+HUBENV .venv/bin/python hub/warmup_score.py <inbox>/<person>/warmup/blind/pass2/pass2_values.csv <[hub] warmup_key_dir> <[hub] warmup_catalog_slice>
 ```
 
-The CLI takes `labels_csv key_dir catalog_slice` (`hub/warmup_score.py:1-2, 79`). Tell the teammate go or no-go.
+The CLI takes `labels_csv key_dir catalog_slice`. Tell the teammate go or no-go.
 
 ## 4. HALTs and spend stops
 
@@ -56,14 +57,19 @@ The file state lives on the teammate's machine (`work/state/NNN.json`, `kit/step
 
 ## 5. Accepting a hand-in
 
+The repo is public (28 Nov): hand-ins never go into git. The teammate sends you `<person>_<NNN>.zip` by any channel; `kit submit` pushes only `submissions/<person>/<NNN>.json` (hashes, no content) to `datagen/<person>`. Take the metadata from the branch, never from the teammate's message:
+
 ```sh
-git clone --branch datagen/<person> https://github.com/ayush0x01/datagen-toolset.git <HUB>/handins/<person>      # later: git -C <HUB>/handins/<person> pull
-HUBENV .venv/bin/python hub/accept.py <HUB>/handins/<person>/work/datagen/<NNN> --person <person> [--accepted-before N] [--audit-n 40|80]
+git fetch origin datagen/<person>
+git show FETCH_HEAD:submissions/<person>/<NNN>.json > <HUB>/meta/<person>_<NNN>.json
+HUBENV .venv/bin/python hub/accept.py <path>/<person>_<NNN>.zip --person <person> --meta <HUB>/meta/<person>_<NNN>.json [--accepted-before N] [--audit-n 40|80]
 ```
 
-The flags are verified at `hub/accept.py:509-512`. The folder's parent must also hold `warmup/`, and `kit submit` writes it there. Keep the clone where it is: the ledger stores the hand-in path (`hub/accept_audit.py:387-391`).
+Without `--meta`, `hub accept` looks for `submissions/<person>/<NNN>.json` in the kit checkout, then `<person>_<NNN>.json` or `submissions/<person>/<NNN>.json` next to the zip. Never merge `datagen/*` branches into `main`.
 
-- Verdicts are `REJECT`, `HOLD` or `READY_FOR_AUDIT` (`hub/accept.py:45-47`). The report goes to `<HUB>/reports/<person>_<NNN>.json` and `.md`.
+- **Step 0 (metadata check)** runs first. It checks the zip's sha256 and every file's sha256 against the metadata, mapping the role paths (`doc/document.<ext>`, `..._document...`, `redactedNNN...`) back to the real names with the same code the kit used (`kit/handin.py`), and checks entry names, the person and the file number. Any mismatch, or no metadata, gives the verdict **`REFUSED`** with the finding `step 0 REFUSED: REFUSED: hand-in does not match its pushed metadata` and the list of problems; nothing is unpacked, no later step runs, and `--apply-audit` also returns `REFUSED`. Ask the teammate to re-send the zip that `kit submit` wrote; never accept a zip that does not match.
+- **Inbox.** A matching zip is unpacked into `[hub] inbox` from `kit.toml` (default `<HUB WORK>/inbox`), as `<inbox>/<person>/<NNN>/`, and steps 1-13 run unchanged on that folder. Its parent `<inbox>/<person>/` must hold `warmup/` from the W00 zip (§3). An inbox folder is never overwritten: if it exists and differs from the zip, move it away first. Keep the inbox where it is: the ledger stores the hand-in path (`hub/accept_audit.py`). An unpacked folder plus `--meta` is accepted the same way (the zip sha256 is then not checked).
+- Verdicts are `REFUSED` (step 0), `REJECT`, `HOLD` or `READY_FOR_AUDIT`. The report goes to `<HUB>/reports/<person>_<NNN>.json` and `.md`.
 - On `READY_FOR_AUDIT`, the command prints `LAUNCH precision|coverage ...` lines (`hub/accept.py:514-517`). Launch those audit agents yourself, against the approved spend.
 - Step 14 (`--apply-audit`) produces ACCEPT. Accepted files go to `<HUB>/accepted/<person>_<NNN>/` (`hub/accept_audit.py:354`), the text goes to `<HUB>/accepted_texts/<person>_<NNN>.txt` (`hub/accept_audit.py:374-375`), and the ledger is `<HUB>/accepted_ledger.json` (`hub/accept_audit.py:381-382`).
 - **Caution:** in my reproduction of the parser, the documented CLI form `hub/accept.py --apply-audit <folder> --person P` does not parse (GAPS.md G20). Run step 14 the way you did for s2, for example by calling `accept_audit.apply(folder, person, root_causes, holds_cleared_by, batch)` directly.
@@ -84,7 +90,9 @@ These replace the caveats above where they differ.
   `.venv/bin/python hub/shingle_bank.py --accepted <CoreHR hub>/accepted_texts <GL hub>/work/accepted_texts <Absence hub>/work/accepted_texts [<CoreHR hub>/prior_texts] --heldout <[hub] eval_texts files the check step compares against> --out config/accepted_shingles.json`
   Never copy plain texts, `lexicon_work/`, `hub/skill_versions/` or the plain banned list into a snapshot.
 - **Numbering (G15):** `hub/assign.py --start` must be in 101-899. `--end` defaults to the end of the start's block of 100. Teammates get blocks of 100 from 200 (200-299, 300-399, ...), at most 7.
-- **Hand-ins in git (G2):** `.gitignore` keeps `work/datagen/` and `work/warmup/` and ignores the rest of `work/`, so no `git add -f` is needed.
+- **Hand-ins in git (G2): superseded 28 Nov.** The repo is public, so `.gitignore` ignores all of `work/`; hand-ins come as zips and only `submissions/<person>/<NNN>.json` is pushed (§5).
+- **Studio URL (28 Nov).** `hub/stage_upload.py` and `hub/upload_sheet.py` read the Studio profile URL from `STUDIO_URL` or `kit.toml` `[hub] studio_url` (empty default; they stop with an error when it is unset). Never commit it.
+- **RAG profile (28 Nov).** `hub/upload_batch.py` and `hub/register_benchmark.py` read the RAG profile id from `RAG_PROFILE` or `kit.toml` `[hub] rag_profile` (empty default; they stop with an error when it is unset). Never commit it.
 
 ## Open items
 

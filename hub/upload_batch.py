@@ -1,5 +1,5 @@
 """hub upload_batch --out <corpus>/upload --batch NN [--date YYYYMMDD] [--files 101,102 ...]: one RAG upload batch folder (user + reviewer,
-27 Nov). The user uploads every file under the batch folder in one go, by hand, to RAG profile a5aa18de.
+27 Nov). The user uploads every file under the batch folder in one go, by hand, to the hub's RAG profile (kit.toml [hub] rag_profile).
 
   <out>/batch_NN_YYYYMMDD_corehr/
      names/ full/ mix/            the documents, by catalog-view arm; file names stay neutral and realistic: <file_no4>_<Title>.<ext>
@@ -27,7 +27,6 @@ sys.path.insert(0, os.path.join(REPO, "generator")); sys.path.insert(0, HUB)
 import kitpaths as KP  # noqa: E402
 
 ARM = {"names_only": "names", "full": "full", "mix": "mix"}
-PROFILE = "a5aa18de-c49f-47ff-b3a2-4253f40862af"
 COLS = ["batch", "file_no", "upload_name", "arm", "mix_tasks", "source_type", "genre", "format", "tester_style", "writer", "size_chars",
         "density", "client_industry", "countries", "session", "skill_version", "accepted_date", "audit", "sha256", "key_sha256", "sidecar_sha256"]
 DOC_EXT = ("docx", "xlsx", "pdf", "eml", "pptx", "txt")
@@ -141,7 +140,7 @@ def build(out, batch_no, date=None, files=None, ledger=None, handins=None):
     per = {a: sum(r["arm"] == a for r in rows) for a in ARM.values()}
     open(os.path.join(stage, "meta", "README.txt"), "w").write(
         f"Upload batch {name}: {len(rows)} {KP.MODULE} documents (names {per['names']}, full {per['full']}, mix {per['mix']}).\n"
-        f"Target RAG profile: {PROFILE}.\n"
+        f"Target RAG profile: {KP.rag_profile()}.\n"
         "Upload ALL files under names/, full/ and mix/. Do NOT upload anything in meta/ (manifest.csv and this README are not documents).\n"
         "File names are neutral on purpose; the arm, writer and other categories are only in meta/manifest.csv.\n" + PAGE_NOTE)
     verify(stage)

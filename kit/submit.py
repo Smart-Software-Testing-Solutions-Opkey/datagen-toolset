@@ -11,7 +11,9 @@ datagen/<NNN>/
   stage_log.jsonl  one line per skill stage, from the kit's state (steps, agents, tokens, the guarantees the kit enforced)
 datagen/warmup/blind/pass2/pass2_values.csv (+ the warm-up sandbox)        no warmup_result.json: the kit never sees the warm-up key
 The skill version of a kit hand-in is "kit-<sha12 of KIT.lock>"; the hub builds hub/skill_versions/kit-<sha12>/ from the same kit commit
-(hub/kit_version.py)."""
+(hub/kit_version.py).
+28 Nov (public repo): handin() adds the deterministic zip WORK/handin/<person>_<NNN>.zip (to the owner by any channel) and the public
+metadata submissions/<person>/<NNN>.json; `kit submit` then pushes ONLY that JSON (kit/handin.py)."""
 from __future__ import annotations
 
 import csv
@@ -355,3 +357,81 @@ def submit(n, out_root=None, machine=None, warm_machine=None):
         open(os.path.join(b, "report.md"), "w").write(final_reply(wst["transcript"]) + "\n")
     M.log(st, "submitted", to=d, version=version()); M.save(n, st)
     return d
+
+
+# ------------------------------------------------------------------------------------------------ hand-in transport (user-approved, 28 Nov)
+# The repo is public: the hand-in goes to the owner as work/handin/<person>_<NNN>.zip by any channel, and only
+# submissions/<person>/<NNN>.json (hashes and counts, kit/handin.py) is pushed, to datagen/<person>, by kit/handin.publish.
+def _H():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import handin as H
+    return H
+
+
+def _counts(st):
+    vals = [v.get("status") for v in st["steps"].values()]
+    return sum(v.get("tokens") or 0 for v in st["steps"].values()), vals.count("done"), vals.count("skipped")
+
+
+def warmup_status(W):
+    import steps as ST
+    if os.path.exists(ST.GATE()):
+        g = json.load(open(ST.GATE()))
+        return f"PASS recorded by the hub (score {g.get('score')})"
+    ws = W.load(WARM)
+    done = not W.pending(WARM, ws) and ws["status"] != "HALT"
+    return ("finished; " if done else "not finished; ") + ("no hub PASS recorded" if ST.warmup_gate_on() else "hub gate off")
+
+
+def handin(n, machine=None, warm_machine=None, repo=None):
+    """`kit submit NNN|W00`: the hand-in folder (NNN, as before), then its deterministic zip and its public metadata.
+    Returns (zip path, metadata path, metadata). Nothing is ever overwritten."""
+    import steps as ST
+    H = _H()
+    repo = repo or REPO
+    a = KP.assignment(); person = a.get("person")
+    try:
+        H.check_ids(person, n)
+    except H.HandinError as e:
+        raise SubmitRefused(str(e))
+    zdir = os.path.join(KP.WORK, "handin"); mp = os.path.join(repo, H.meta_rel(person, n))
+    for p in (os.path.join(zdir, H.zip_name(person, n)), mp):
+        if os.path.exists(p):
+            raise SubmitRefused(f"{p} exists; a hand-in is never overwritten (after a failed push run only: kit/kit submit {n} --push-only)")
+    W = warm_machine or ST.Machine(warmup_steps())
+    common = dict(batch=a.get("batch"), assignment_id=a.get("corpus_id"), module=KP.MODULE, kit_version=version(),
+                  assignment_sha256=H.sha_file(os.path.join(KP.WORK, "assignment.json")))
+    if n == WARM:
+        ws = W.load(WARM)
+        if ws["status"] == "HALT" or W.pending(WARM, ws):
+            raise SubmitRefused("the warm-up (kit next W00) is not finished")
+        W._guards(WARM, ws)
+        csvp = os.path.join(KP.WORK, "warmup", "pass2_values.csv")
+        if not os.path.exists(csvp):
+            raise SubmitRefused(f"no warm-up labels at {csvp}")
+        tok, done, skip = _counts(ws)
+        entries = [("blind/pass2/pass2_values.csv", csvp)]
+        res = _package(H, person, n, "warmup/", entries, zdir, mp, catalog_view="full", spend_tokens=tok, steps_passed=done,
+                       steps_skipped=skip, warmup="submitted for the hub's score", **common)
+        W.log(ws, "submitted", zip=res[0], version=version()); W.save(WARM, ws)
+        return res
+    M = machine or ST.Machine(ST.default_steps())
+    d = os.path.join(KP.WORK, "datagen", n)
+    st = M.load(n)
+    if not (os.path.isdir(d) and st["log"] and st["log"][-1].get("event") == "submitted"):
+        d = submit(n, machine=M, warm_machine=W)         # the folder exactly as before (refuses if it exists)
+        st = M.load(n)
+    # else: the folder was written by this kit's last submit and never packaged (an interrupted submit): package it now
+    tok, done, skip = _counts(st)
+    entries = [(r, os.path.join(d, r)) for r in H.listing(d)]
+    return _package(H, person, n, f"{n}/", entries, zdir, mp, catalog_view=KP.view(n), spend_tokens=tok, steps_passed=done,
+                    steps_skipped=skip, warmup=warmup_status(W), **common)
+
+
+def _package(H, person, n, root, entries, zdir, mp, **fields):
+    src = dict(entries)
+    try:
+        return H.package(person=person, nnn=n, root=root, entries=entries, read=lambda r: open(src[r], "rb").read(), zip_dir=zdir,
+                         meta_path=mp, **fields)
+    except H.HandinError as e:
+        raise SubmitRefused(str(e))

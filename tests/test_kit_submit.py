@@ -187,3 +187,26 @@ def test_assign_prefers_country_sets_under_the_10pct_cap(tmp_path):
     earlier = [{"industry": f"e{i}", "countries": ["Ireland"]} for i in range(3)] + [{"industry": f"x{i}", "countries": [f"C{i}"]} for i in range(17)]
     r = AS.assign("tst", 1, pool, adir=str(tmp_path), earlier_cells=earlier, view="full", start=900)
     assert r["files"][0]["countries"] == ["Kenya"]            # Ireland would be 4/21 > 10%
+
+
+def test_zip_hand_ins_pass_hub_step0_then_the_unchanged_steps(run, monkeypatch):
+    """28 Nov: kit submit W00 + NNN -> zips + metadata; hub accept on the ZIPS (step 0, inbox) gives the same verdict as on the folder."""
+    import importlib, kit_version as KV, handin as H
+    M, Wm, n, tmp = run
+    ws = Wm.load("W00"); Wm.snapshot("W00", ws); Wm.save("W00", ws)
+    wz, wm, wmeta = SU.handin("W00", machine=M, warm_machine=Wm, repo=str(tmp / "repo"))
+    z, mp, meta = SU.handin(n, machine=M, warm_machine=Wm, repo=str(tmp / "repo"))
+    txt = open(mp).read().lower()
+    assert "marrowby" not in txt and "workshop" not in txt and "doc/document.docx" in meta["files"]
+    vdir = tmp / "versions"; KV.build(str(vdir))
+    monkeypatch.setattr(KP, "HUB", {"warmup_key_dir": KD, "warmup_catalog_slice": os.path.join(SKILL, "reference", "warmup", "catalog_slice.json"),
+                                    "skill_versions_dir": str(vdir), "assignments_dir": str(tmp / "assign"), "inbox": str(tmp / "inbox")})
+    os.makedirs(tmp / "assign"); shutil.copy(os.path.join(WE, "01_assignment.json"), tmp / "assign" / "demo.json")
+    monkeypatch.setattr(KP, "WORK", str(tmp / "hubwork"))
+    import accept as A
+    importlib.reload(A)
+    w = A.accept_handin(wz, "demo", wm)
+    assert w["verdict"] == "READY_FOR_AUDIT" and w["facts"]["warmup_score"]["result"] == "PASS"
+    r = A.accept_handin(z, "demo", mp)
+    assert r["facts"]["folder"] == str(tmp / "inbox" / "demo" / n) and r["facts"]["step0_metadata"] == "matched"
+    assert [x for x in r["findings"] if x["step"] != 11] == [] and r["facts"]["warmup_rescore"]["result"] == "PASS"

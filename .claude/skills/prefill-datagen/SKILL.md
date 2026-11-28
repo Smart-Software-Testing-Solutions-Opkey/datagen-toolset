@@ -31,7 +31,7 @@ It prints exactly one of these.
 3. If the agent **stopped**: refused, was blocked by a safety classifier, or stopped partway. Run `kit/kit done NNN <step> --agent-id <id> --tokens <n> --stopped "<what happened>"`. Do not relaunch it; the file halts for the hub.
 
 **`WAIT <reason>`:** (an endpoint wait after `kit run` means the 27B endpoint did not answer; run the same command again later)
-- If the reason is "all steps done": run `kit/kit submit NNN`, then move on to the next file. For `W00` there is nothing to submit; it goes in with your first file.
+- If the reason is "all steps done": run `kit/kit submit NNN` (also for `W00`), then move on to the next file. It writes the zip `WORK/handin/<person>_<NNN>.zip` and pushes only a metadata file of hashes. If it prints `NOT PUSHED`, give the person the retry lines it printed, word for word; the zip is still valid. After `W00`, wait for the owner's `kit/kit warmup-pass ...` command.
 - Otherwise, report the reason (endpoint released, spend stop) and go to the next file, or stop if none is left. Never work around a WAIT.
 
 **`HALT <reason>`:** stop work on this file and report the reason word for word. Only the hub clears a HALT.
@@ -45,8 +45,8 @@ It prints exactly one of these.
 - Edit, move or delete anything in the kit repo, `WORK/plans`, `docs`, `written`, `checks`, `pass2`, `reconcile` or `ground_truth`. The kit snapshots them and halts on any change it did not make.
 - Write a key value, verdict or plan fact yourself, or "fix" an agent's output. A wrong output is fixed by the kit's own steps.
 - Open a sandbox's files or the hub's material, or pass any agent extra context.
-- Run git commands. The person commits.
+- Run git commands yourself. Only `kit/kit submit` runs git, and it commits and pushes only `submissions/<person>/<NNN>.json`.
 
 ## Report (when every file has stopped)
 
-One line per file: NNN, its last `kit next` line, and the tokens spent (`kit status NNN`). Name the hand-in folders (`WORK/datagen/NNN`): the person commits them. You never commit.
+One line per file: NNN, its last `kit next` line, and the tokens spent (`kit status NNN`). Name the hand-in zips (`WORK/handin/<person>_<NNN>.zip`): the person sends them to the owner. You never commit or push anything yourself.

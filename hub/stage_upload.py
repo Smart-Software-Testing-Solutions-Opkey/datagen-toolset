@@ -1,16 +1,15 @@
-"""Stage a finished batch file for the user's manual RAG upload (profile a5aa18de only): UPLOAD_STAGING.md + .json, plus a human-read
-note for any file whose judge trap sensitivity is below 0.8."""
+"""Stage a finished batch file for the user's manual RAG upload (the Studio profile in STUDIO_URL / kit.toml [hub] studio_url only):
+UPLOAD_STAGING.md + .json, plus a human-read note for any file whose judge trap sensitivity is below 0.8."""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'generator'))
 import kitpaths as _KP  # noqa: E402  (kit: machine paths come from config)
 import glob, json, os, sys
 ROOT = _KP.WORK
-PROFILE = "https://qa1.perf-eks.opkeyone.com/studio/profile/a5aa18de-c49f-47ff-b3a2-4253f40862af/documents/all"
 
 
 def stage(n):
     path = os.path.join(ROOT, "UPLOAD_STAGING.json")
-    st = json.load(open(path)) if os.path.exists(path) else {"profile": PROFILE, "files": {}}
+    st = json.load(open(path)) if os.path.exists(path) else {"profile": _KP.studio_url(), "files": {}}
     doc = glob.glob(os.path.join(ROOT, "docs", f"{n}_*"))[0]
     sm = json.load(open(os.path.join(ROOT, "reconcile", n, "summary.json")))
     j = json.load(open(os.path.join(ROOT, "checks", n, "judge.json")))
@@ -32,7 +31,7 @@ def stage(n):
         st["files"][n]["masked_note"] = {"masked_share": sm["masked_share"], "masks_by_class": dict(by),
                                          "rows_lost": "counted after the teacher run (rows touching a masked cell are excluded)"}
     json.dump(st, open(path, "w"), indent=1)
-    lines = ["# Batch 1: files staged for RAG upload", "", f"Upload ONLY to profile: {PROFILE}", "", "| file | format | chars | path |", "|---|---|---|---|"]
+    lines = ["# Batch 1: files staged for RAG upload", "", f"Upload ONLY to profile: {_KP.studio_url()}", "", "| file | format | chars | path |", "|---|---|---|---|"]
     for k, v in sorted(st["files"].items()):
         lines.append(f'| {k} | {v["format"]} | {v["chars"]:,} | `{v["path"]}` |')
     lines += ["", "## Quality per file", ""]

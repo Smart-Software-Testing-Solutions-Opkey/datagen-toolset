@@ -153,14 +153,37 @@ def _machine(nnn=None):
 
 
 def cmd_submit(a):
+    """28 Nov (public repo): the hand-in folder, its zip (work/handin/<person>_<NNN>.zip, to the owner by any channel) and its metadata
+    (submissions/<person>/<NNN>.json); then ONLY that JSON is committed and pushed to datagen/<person> (kit/handin.py). No network,
+    no access, no remote: the retry commands are printed and the exit is 0 (the zip and the metadata stay valid)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import steps as ST, submit as SU
+    import steps as ST, submit as SU, handin as H
     KP.ensure_work()
     try:
-        d = SU.submit(a.nnn)
-    except (SU.SubmitRefused, ST.Refused) as e:
+        person = KP.assignment().get("person")
+        if a.push_only:
+            H.check_ids(person, a.nnn)
+            mp = os.path.join(REPO, H.meta_rel(person, a.nnn))
+            if not os.path.exists(mp):
+                raise SU.SubmitRefused(f"no metadata at {mp}: run kit/kit submit {a.nnn} first")
+            zp = os.path.join(KP.WORK, "handin", H.zip_name(person, a.nnn))
+        else:
+            zp, mp, meta = SU.handin(a.nnn)
+            print(f"SUBMITTED  {a.nnn}  (skill version {SU.version()})")
+            print(f"  zip       {zp}  (sha256 {meta['zip_sha256']})")
+            print(f"  metadata  {mp}  ({len(meta['files'])} files; hashes only)")
+    except (SU.SubmitRefused, ST.Refused, H.HandinError, RuntimeError) as e:
         print(f"REFUSED  {e}"); sys.exit(2)
-    print(f"SUBMITTED  {d}  (skill version {SU.version()}); the person commits it, the hub runs `hub accept`")
+    ok, msg = H.publish(REPO, person, a.nnn, KP.WORK)
+    if ok:
+        print(f"PUSHED  {H.meta_rel(person, a.nnn)} -> {H.branch(person)} ({msg}). Send the zip to the owner: {zp}")
+    else:
+        print(f"NOT PUSHED  {msg}")
+        print("  retry (in your own terminal, once the network / access is fixed):")
+        for c in H.retry_commands(REPO, KP.WORK, person, a.nnn):
+            print("    " + c)
+        print(f"zip is valid; send it to the owner: {zp}")
+    sys.exit(0)
 
 
 def _show(r):
@@ -223,7 +246,9 @@ def main(argv=None):
     x = sp.add_parser("warmup-pass", help="HUB ONLY: record the hub's warm-up PASS; file 1 starts only after it"); x.add_argument("--score", required=True)
     x.add_argument("--by", required=True); x.add_argument("--authorised-by", default="hub")
     x.set_defaults(fn=lambda a: (__import__("steps").warmup_pass(a.score, a.by, a.authorised_by), print("WARMUP PASS recorded (authorised_by: hub)")))
-    x = sp.add_parser("submit", help="write the hand-in folder datagen/NNN (the skill layout) for a finished file"); x.add_argument("nnn"); x.set_defaults(fn=cmd_submit)
+    x = sp.add_parser("submit", help="hand in a finished file (NNN) or the warm-up (W00): folder, zip, metadata; pushes ONLY the metadata")
+    x.add_argument("nnn"); x.add_argument("--push-only", action="store_true", help="retry only the metadata push of an earlier submit")
+    x.set_defaults(fn=cmd_submit)
     a = ap.parse_args(argv); a.fn(a)
 
 

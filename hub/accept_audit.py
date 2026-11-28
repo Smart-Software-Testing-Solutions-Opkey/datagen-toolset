@@ -316,6 +316,8 @@ def apply(folder, person, root_causes=None, holds_cleared_by=None, batch="batch2
     rep_p = os.path.join(KP.WORK, "reports", f"{person}_{nnn}.json")
     pre = json.load(open(rep_p))
     findings = []
+    if pre["verdict"] == "REFUSED":                       # step 0 (28 Nov): the hand-in did not match its pushed metadata
+        return _final(person, nnn, "REFUSED", ["step 0 refused the hand-in: it does not match its pushed metadata"], {})
     if pre["verdict"] == "REJECT":
         return _final(person, nnn, "REJECT", ["steps 1-12 rejected the hand-in; see its report"], {})
     if pre["verdict"] == "HOLD" and not holds_cleared_by:
