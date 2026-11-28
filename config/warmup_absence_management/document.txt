@@ -1,0 +1,42 @@
+Brackenridge Joinery Ltd - Absence Set-up Notes (v1.1, 20/11/2026)
+Prepared by the HR Systems team for the Fusion Absence Management build.
+
+1. Scope
+All types, reasons, the category and the plan below use United Kingdom legislation and are active.
+Types and the plan use legislative data group Brackenridge UK, are recorded in days and take effect on 1 January 2027.
+
+2. Absence types
+Type | Code | Description
+Annual Leave | AL | Paid holiday
+Sick Leave | SL | Time off when an employee is ill or injured
+Compassionate Leave | CL | Paid time off after a bereavement
+Sick Leave uses the Illness or injury pattern; Annual Leave and Compassionate Leave use Generic absence.
+Annual Leave is linked to the Annual Holiday Plan.
+
+3. Absence reasons
+Reason | Used with | Default for type
+Cold or Flu | SL | Yes
+Back Pain | SL | No
+Bereavement | CL | Yes
+Page 1 of 2
+Absence reasons (continued)
+Reason | Used with | Default for type
+Bereavement (continued) | CL | Yes
+Hospital Stay | SL | No
+Type codes: AL = Annual Leave; SL = Sick Leave; CL = Compassionate Leave.
+
+4. Absence category
+One category, Paid Leave, groups AL and CL.
+If we ever add a Study Leave type, for example, it would join Paid Leave too; nothing is planned.
+
+5. Annual Holiday Plan
+An accrual plan on the calendar year. Accrual is defined by a matrix with one row: sequence 1, accrual rate 25 days a year.
+The first draft said 23 days; 25 is the agreed figure.
+Accrual is incremental, credited at the end of each period of the Brackenridge Monthly Accrual repeating period.
+Carryover: a flat limit of 5 days into the next year.
+Rounding: we keep Fusion's delivered default.
+Eligibility: the All UK Employees profile.
+
+6. Repeating time period
+Brackenridge Monthly Accrual: monthly periods, each a calendar month, sample start date 1 January 2027.
+It is used for accrual processing only.

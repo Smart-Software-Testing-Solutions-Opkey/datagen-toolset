@@ -1,0 +1,83 @@
+{
+ "_about": "Pool plausibility (reviewer ruling 27 Nov): geography- and climate-bound industries only. 'any_of': a cell is allowed only if at least one of its countries is listed. 'none_of': a cell is refused if any of its countries is listed. Every other industry is free. Reviewer corrections 27 Nov applied; ANY-of extensions intersected with the pool's country list.",
+ "ski resort": {
+  "any_of": [
+   "Australia",
+   "Canada",
+   "New Zealand",
+   "United States"
+  ]
+ },
+ "vineyard and winery": {
+  "any_of": [
+   "Australia",
+   "Canada",
+   "India",
+   "Mexico",
+   "New Zealand",
+   "South Africa",
+   "United Kingdom",
+   "United States"
+  ]
+ },
+ "tea estate and packing": {
+  "any_of": [
+   "India",
+   "Kenya",
+   "Malaysia",
+   "Tanzania",
+   "Uganda"
+  ]
+ },
+ "wool processing": {
+  "any_of": [
+   "Australia",
+   "India",
+   "Ireland",
+   "New Zealand",
+   "South Africa",
+   "United Kingdom"
+  ]
+ },
+ "offshore wind services": {
+  "any_of": [
+   "Belgium",
+   "Ireland",
+   "Netherlands",
+   "United Kingdom",
+   "United States"
+  ]
+ },
+ "forestry and sawmilling": {
+  "none_of": [
+   "Singapore",
+   "Hong Kong",
+   "United Arab Emirates",
+   "Saudi Arabia"
+  ]
+ },
+ "quarry operator": {
+  "none_of": [
+   "Singapore",
+   "Hong Kong"
+  ]
+ },
+ "dairy cooperative": {
+  "none_of": [
+   "Singapore",
+   "Hong Kong"
+  ]
+ },
+ "livestock auction market": {
+  "none_of": [
+   "Singapore",
+   "Hong Kong"
+  ]
+ },
+ "organic farm cooperative": {
+  "none_of": [
+   "Singapore",
+   "Hong Kong"
+  ]
+ }
+}

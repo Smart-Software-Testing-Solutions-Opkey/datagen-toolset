@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "~/.cache/prefill-datagen-kit/sandboxes"
+    ],
+    "allow": [
+      "Read(~/.cache/prefill-datagen-kit/sandboxes/**)",
+      "Edit(~/.cache/prefill-datagen-kit/sandboxes/**)",
+      "Bash(kit/kit doctor)",
+      "Bash(kit/kit verify)",
+      "Bash(kit/kit status *)",
+      "Bash(kit/kit next *)",
+      "Bash(kit/kit run *)",
+      "Bash(kit/kit done *)",
+      "Bash(kit/kit submit *)",
+      "Bash(.venv/bin/python kit/kitcli.py doctor)",
+      "Bash(.venv/bin/python kit/kitcli.py verify)",
+      "Bash(.venv/bin/python kit/kitcli.py status *)",
+      "Bash(.venv/bin/python kit/kitcli.py next *)",
+      "Bash(.venv/bin/python kit/kitcli.py run *)",
+      "Bash(.venv/bin/python kit/kitcli.py done *)",
+      "Bash(.venv/bin/python kit/kitcli.py submit *)",
+      "Bash(.venv/bin/python run_pass2.py *)",
+      "Bash(.venv/bin/python intent_check.py *)",
+      "Bash(.venv/bin/python -c \"import writers_v2 as W; print(W.extract('../docs/*'))\")",
+      "Bash(.venv/bin/python -c \"import writers_v2 as W, glob; print(W.extract(glob.glob('../docs/*')[0]))\")",
+      "Bash(.venv/bin/python -c \"import json, planner; e=planner.validate(json.load(open('../plans/*.plan.json'))); print(len(e)); print('\\n'.join(e[:80]))\")",
+      "Bash(.venv/bin/python -c \"import json, writers_v2 as W; d=json.load(open('../written/*/blocks.json')); W.render(d, '/tmp/w*_test.*', '*'); print(len(W.extract('/tmp/w*_test.*')))\")"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "filesystem": {
+      "allowWrite": [
+        "~/.cache/prefill-datagen-kit/sandboxes"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "tasks": [
+  "Absence Types",
+  "Absence Reasons",
+  "Absence Categories",
+  "Absence Plans",
+  "Repeating Time Periods",
+  "Eligibility Profiles"
+ ],
+ "about": "the Absence Management warm-up catalog slice (task names); the sandbox catalog is the full Absence_Management.json filtered to these tasks. The warm-up KEY is hub-only."
+}

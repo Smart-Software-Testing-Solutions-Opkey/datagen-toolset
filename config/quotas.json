@@ -1,0 +1,38 @@
+{
+ "_source": "design_prefill_adapter_dataset_generation_20261124.md §4 and §7b; tolerance ±5 points unless stated",
+ "n_files": 50,
+ "file": {
+  "source_type": {"project_artefact": 0.35, "everyday_business": 0.30, "system_export": 0.15, "bundle": 0.20},
+  "format": {"docx": 0.35, "pdf": 0.25, "xlsx": 0.25, "pptx": 0.10, "eml_txt": 0.05},
+  "size": {"lt10k": 0.25, "10k_30k": 0.40, "30k_60k": 0.25, "gt60k": 0.10},
+  "density": {"high": 0.30, "medium": 0.40, "low": 0.30}
+ },
+ "fact": {
+  "form": {"literal": 0.40, "normalised": 0.15, "option_synonym": 0.10, "code_defined": 0.05, "composed": 0.05, "implied": 0.05,
+           "group": 0.08, "parent_population": 0.04, "exception": 0.03, "superseded": 0.03, "negation": 0.02},
+  "form_literal_is_max": true,
+  "distance": {"row": 0.40, "section": 0.20, "other_section": 0.20, "other_source": 0.10, "lookup": 0.10}
+ },
+ "record": {
+  "appearance": {"row": 0.40, "list": 0.15, "prose": 0.25, "referenced": 0.10, "multi_cell": 0.05, "rule": 0.05}
+ },
+ "corpus_minimums": {
+  "files_with_identity_variants": 0.30,
+  "task_min_files": 4,
+  "field_in_use_min_mentions": 3,
+  "wide_register_files": 5,
+  "wide_register_min_records": 80,
+  "lookalike_group_min_files": 5,
+  "negatives_lookalike_tasks_per_file": 2,
+  "catalog_absent_share_min": 0.15,
+  "traps_per_file_target": 10,
+  "files_with_absence_or_gl_negatives": 0.25,
+  "files_with_typos": 0.30,
+  "typo_token_rate": [0.01, 0.03],
+  "files_with_header_footer": 0.50,
+  "files_dayfirst": 0.30,
+  "files_versioned": 0.10
+ },
+ "priority_when_colliding": ["realism", "label_exactness", "distance_and_form_quotas", "schema_coverage", "size_density_mix"],
+ "batch1_must_include_genres": ["email_thread", "decision_log"]
+}

@@ -1,0 +1,12061 @@
+{
+"Configure Absence Batch Parameters": {
+"category": "Absence Processing",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Job Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Job Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Total Threads": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Maximum Errors": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Chunk Size": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Additional Attributes": {
+"multi": false,
+"fields": {
+"Integration to Time Repository": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled"
+]
+},
+"Integration Effective Date": {
+"type": "date",
+"req": false,
+"tier": 3
+},
+"Resubmit affected time cards when absence entries are updated": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Update Compensatory Plan Balance": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"On time card submission"
+]
+},
+"Absence Type Default": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Display Order",
+"Last Absence",
+"Most Used",
+"None"
+]
+},
+"Future Absence Processing": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"All Absences",
+"Only Impacted Absences"
+]
+},
+"Balance Calculation Date": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Current date",
+"Last calculation date"
+]
+},
+"Hours Display Format": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Decimal number",
+"Hours and minutes"
+]
+},
+"Decimal Number Format": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Always show",
+"Show a maximum of"
+]
+},
+"Decimal Number Format|Places": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"0 decimal places",
+"1 decimal places",
+"2 decimal places",
+"3 decimal places"
+]
+},
+"Withdrawn Record Deletion Enable for administrator": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Basis for Accrual Calculation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Primary assignment",
+"Enrolled assignment"
+]
+}
+}
+}
+}
+},
+"Absence Reasons": {
+"category": "Absence Setup Lookups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Session Effective Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"InActive"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Faroe Islands",
+"France",
+"Metropolitan France",
+"Gabon",
+"Grenada",
+"Georgia",
+"French Guiana",
+"Ghana",
+"Gibraltar",
+"Greenland",
+"Gambia",
+"Guinea",
+"Domain used for US government sites",
+"Guadeloupe",
+"Equatorial Guinea",
+"Greece",
+"South Georgia and South Sandwich Islands",
+"Guatemala",
+"Guam",
+"Guinea-Bissau",
+"Guyana",
+"Hong Kong",
+"Madagascar",
+"Marshall Islands",
+"Domain used for US military sites",
+"Macedonia",
+"Mali",
+"Myanmar",
+"Mongolia",
+"Macau",
+"Northern Mariana Islands",
+"Martinique",
+"Mauritania",
+"Montserrat",
+"Malta",
+"Mauritius",
+"Maldives",
+"Malawi",
+"Mexico",
+"Malaysia",
+"... 214 more (any exact catalog option; the validator checks)"
+]
+}
+}
+}
+}
+},
+"Absence Categories": {
+"category": "Absence Setup Lookups",
+"sections": {
+"Create Absence Category": {
+"multi": false,
+"fields": {
+"Session Effective Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Aland Islands",
+"Albania",
+"Algeria",
+"American Samoa",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Aruba",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bermuda",
+"Bhutan",
+"Bolivia",
+"Bosnia and Herzegovina",
+"Botswana",
+"Bouvet Island",
+"Brazil",
+"British Indian Ocean Territory",
+"Brunei Darussalam",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cabo Verde",
+"Cambodia",
+"Cameroon",
+"Canada",
+"... 209 more (any exact catalog option; the validator checks)"
+]
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+}
+}
+},
+"Associated Types": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Absence Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+}
+}
+}
+}
+},
+"Absence Certifications": {
+"category": "Absence Setup Lookups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Session Effective Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Classification": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Documentation",
+"Entitlement"
+]
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+},
+"Trigger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Entitlement|On demand",
+"Entitlement|On absence submit",
+"Entitlement|Managed by entitlement formula",
+"On demand",
+"On absence submit"
+]
+},
+"Mark as confirmed when created": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Confirmation|Entitlement Reevaluation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not Applicable",
+"As of absence start date",
+"As of action date"
+]
+},
+"Confirmation|Entitlement Update Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Override",
+"Recalculate",
+"Retract"
+]
+},
+"Confirmation|Revised Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Creation|Absence Record Update": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Set value to true",
+"Set value to false"
+]
+},
+"Creation|Entitlement Reevaluation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not Applicable",
+"As of absence start date",
+"As of action date"
+]
+},
+"Creation|Entitlement Update Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Override",
+"Recalculate",
+"Retract"
+]
+},
+"Creation|Revised Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Passage of Due Date|Absence Record Update": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Set value to true",
+"Set value to false"
+]
+},
+"Passage of Due Date|Entitlement Reevaluation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not Applicable",
+"As of absence start date",
+"As of action date"
+]
+},
+"Passage of Due Date|Entitlement Update Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Override",
+"Recalculate",
+"Retract"
+]
+},
+"Passage of Due Date|Revised Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Expiration|Absence Record Update": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Set value to true",
+"Set value to false"
+]
+},
+"Expiration|Entitlement Reevaluation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not Applicable",
+"As of absence start date",
+"As of action date"
+]
+},
+"Expiration|Entitlement Update Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Override",
+"Recalculate",
+"Retract"
+]
+},
+"Expiration|Revised Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Absence Record Update": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Set value to true",
+"Set value to false"
+]
+},
+"Expiration|Absence Record Update Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Update authorization status",
+"Update late notice waiver status"
+]
+},
+"Passage of Due Date|Reference Date": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Absence start date",
+"Condition start date"
+]
+},
+"Passage of Due Date|Due Date Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Calculate date",
+"Capture date"
+]
+},
+"Passage of Due Date|Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Passage of Due Date|UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"ALL COUNTRIES",
+"Faroe Islands",
+"France",
+"Metropolitan France",
+"Gabon",
+"Grenada",
+"Georgia",
+"French Guiana",
+"Ghana",
+"Gibraltar",
+"Greenland",
+"Gambia",
+"Guinea",
+"Domain used for US government sites",
+"Guadeloupe",
+"Equatorial Guinea",
+"Greece",
+"South Georgia and South Sandwich Islands",
+"Guatemala",
+"Guam",
+"Guinea-Bissau",
+"Guyana",
+"Hong Kong",
+"Madagascar",
+"Marshall Islands",
+"Domain used for US military sites",
+"Macedonia",
+"Mali",
+"Myanmar",
+"Mongolia",
+"Macau",
+"Northern Mariana Islands",
+"Martinique",
+"Mauritania",
+"Montserrat",
+"Malta",
+"Mauritius",
+"Maldives",
+"Malawi",
+"Mexico",
+"... 215 more (any exact catalog option; the validator checks)"
+]
+},
+"Allow creation on demand": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Mark as confirmed when created on demand": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Confirmation|Reason Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Entry required"
+]
+},
+"Void|Reason Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Entry required"
+]
+},
+"Expiration|Reference Date": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Absence start date",
+"Condition start date"
+]
+},
+"Expiration|Expiration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Calculate date",
+"Capture date"
+]
+},
+"Expiration|UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Void|Reason": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Certification is not valid"
+]
+},
+"Confirmation|Reason": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Certification is valid"
+]
+}
+}
+}
+}
+},
+"Absence Plans": {
+"category": "Absence Types and Plans",
+"sections": {
+"Create Absence Plans": {
+"multi": false,
+"fields": {
+"Effective As-of Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Plan Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Accrual",
+"Agreement",
+"Compensatory",
+"Donation",
+"No entitlement",
+"Qualification"
+]
+},
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Plan Attributes General Attributes": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Plan UOM": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Hours",
+"Days",
+"Calendar Days",
+"Weeks",
+"Months",
+"Years"
+]
+},
+"Alternative Schedule Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Pager",
+"Work"
+]
+},
+"Legislative Grouping Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+},
+"Processing Level": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Assignment",
+"Employment terms",
+"Primary Assignment"
+]
+},
+"Donation Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Pool",
+"Individual"
+]
+},
+"Enable concurrent entitlement": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Conversion Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Plan Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Earned Time Expiration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Acquisition date",
+"End of acquisition pay period",
+"End of acquisition week",
+"No expiration"
+]
+},
+"Expiration Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Expiration Period UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months"
+]
+},
+"On Expiration": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Disburse",
+"Expire in full"
+]
+}
+}
+},
+"Plan Attributes Plan Term": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Anniversary year",
+"Calendar year",
+"Absence duration",
+"Rolling backward",
+"Rolling forward"
+]
+},
+"Calendar": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Anniversary Event Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Hire date",
+"Rehire date",
+"Adjusted service date",
+"Formula"
+]
+},
+"Anniversary Event Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Frequency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Person primary frequency",
+"Repeating period"
+]
+},
+"Repeating Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No limit",
+"Formula",
+"Flat amount"
+]
+},
+"Ceiling": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Ceiling Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Allow negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Negative Balance Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Qualification|Start Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Absence start date",
+"Formula"
+]
+},
+"Qualification|Start Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Qualification|Term Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Qualification|Term Duration UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Days",
+"Hours",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Qualification|Overlap Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Split",
+"Include",
+"Exclude"
+]
+}
+}
+},
+"Plan Attributes Balance Display": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Worker Balance Display": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Always display",
+"Display when eligible",
+"Display when in use",
+"Display only if vested",
+"Do not display"
+]
+},
+"Manager Balance Display": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Always display",
+"Display when eligible",
+"Display when in use",
+"Display only if vested",
+"Do not display"
+]
+}
+}
+},
+"Enrollment Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enrollment Start Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"As of event"
+]
+},
+"Start Date Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Waiting Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enrollment End Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"As of event"
+]
+},
+"End Date Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Qualification Date Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Absence start date",
+"Date of childbirth or placement",
+"Formula"
+]
+},
+"Qualification Date Rule|Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Evaluate remaining entitlement without absence record": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Entitlement End Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"As of event",
+"Formula",
+"After termination"
+]
+},
+"Entitlement End Rule|Entitlement End Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"On Loss of Plan Eligibility Within Same Legal Employer": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Transfer positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Rollover Positive Balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Disburse positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Forfeit positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Recover negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Retain Carryover Balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Transfer Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Limit Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Unlimited",
+"Limited by flat amount",
+"Limited by formula"
+]
+},
+"Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Target Plan Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Rollover Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Rollover Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Unlimited",
+"Limited by flat amount",
+"Limited by formula"
+]
+},
+"Rollover Target Plan": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Factor": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rollover Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"On Transfer to New Legal Employer": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Transfer Balance To": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Same plan only",
+"Same plan or Same plan category"
+]
+},
+"Rollover Positive Balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Disburse positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Forfeit positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Recover negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Retain Carryover Balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Transfer Rules Limit Rule": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Limit Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Unlimited",
+"Limited by flat amount",
+"Limited by formula"
+]
+},
+"Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Target Plan Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Transfer Rules Rollover Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Rollover Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Unlimited",
+"Limited by flat amount",
+"Limited by formula"
+]
+},
+"Rollover Target Plan": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Factor": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rollover Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"On Termination": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Disburse positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Forfeit positive balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Recover negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Enrollment Reinstatement Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Allow Prior Balance Reinstatement": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Eligibility": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Eligibility Profile": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Accrual Attributes": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Accrual Definition": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Matrix",
+"Formula"
+]
+},
+"Accrual Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Partial Accrual Period Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Based on days spent in plan",
+"Formula",
+"Full or no accrual, depending on coverage",
+"No accrual is granted for partial period",
+"No proration, full accrual is granted"
+]
+},
+"Partial Accrual Period Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Vesting Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Elapsed period",
+"Formula",
+"None"
+]
+},
+"Vesting Period Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Accrual Method": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Front-loaded",
+"Incremental"
+]
+},
+"Accrue On": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"End of repeating period",
+"Start of repeating period"
+]
+},
+"Accrual Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Accrual Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Always round down",
+"Always round up",
+"No rounding",
+"Standard rounding"
+]
+},
+"Rounding Decimal Precision": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balance Frequency Source": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Person primary frequency",
+"Repeating period"
+]
+},
+"Repeating Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Entitlement Definition Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Matrix",
+"Formula"
+]
+},
+"Disable payment percentage override": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Entitlement Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Entitlement Start Date": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Qualification date",
+"Absence start date"
+]
+}
+}
+},
+"Plan Limits": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Ceiling Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Formula",
+"Flat amount",
+"Include in matrix"
+]
+},
+"Ceiling": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Ceiling Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Allow negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Negative Balance Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Annual Accrual Limit Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"None",
+"Formula",
+"Flat amount",
+"Include in matrix"
+]
+},
+"Annual Accrual Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Year End Processing": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Rollover Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Unlimited",
+"Limited by flat amount",
+"Limited by formula"
+]
+},
+"Rollover Target Plan": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Factor": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rollover Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Limit Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Carryover Limit Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No Carryover",
+"No Limit",
+"Flat amount",
+"Include in matrix",
+"Formula"
+]
+},
+"Carryover Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Carryover Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Carryover Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Carryover Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Carryovers expire after specific time": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Expiration Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Expiration Period UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Disburse remaining balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Accrual Matrix": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Expression": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Accrual Rate": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Annual Accrual Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Carryover Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Accrual Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Adjustments and Transfers": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enable transfers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable adjustments": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Adjustment Reasons": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Elective Disbursements": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enable benefits integration": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Mark as pending": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Election Date Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Current plan year end",
+"Determined by election"
+]
+},
+"Evaluation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Discretionary Disbursements": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enable for administrator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable for manager": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable for worker": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Disbursement Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Flat amount",
+"Formula"
+]
+},
+"Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Increment": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Donation": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enable for administrator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable for manager": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable for worker": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Donation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Flat amount",
+"Formula"
+]
+},
+"Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Increment": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Rates": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Absence Payment Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate definition",
+"Formula",
+"Unpaid"
+]
+},
+"Rate Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rate Date Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Absence Date",
+"Absence or Carryover date"
+]
+},
+"Final Disbursement Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate definition",
+"Formula"
+]
+},
+"Defined Rate": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Final Disbursement Rate Rule|Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Discretionary Disbursement Rate Rule": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Liability Rate Rule": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Payroll Integration": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Transfer absence payment information for payroll processing": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Element": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Balance Updates": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Balance transfer across plans": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Other adjustments": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Other Adjustment Reasons": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Additional Details": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Event": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Response": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Recalculate accruals",
+"Reprocess enrollments"
+]
+}
+}
+},
+"Entitlements Qualification Band Matrix": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Expression Builder": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Entitlements Agreement Qualification Details": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Qualification Band Matrix Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Detail Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Entitlement Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Compensatory Plan Rules": {
+"multi": true,
+"fields": {
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Vesting Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Elapsed period",
+"Formula",
+"Next pay period",
+"None"
+]
+},
+"Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"UOM": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar days",
+"Months",
+"Weeks",
+"Years"
+]
+},
+"Vesting Period Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Payment Percentage": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balance Frequency Source": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Person primary frequency",
+"Repeating period"
+]
+},
+"Repeating Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No limit",
+"Formula",
+"Flat amount"
+]
+},
+"Ceiling": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ceiling Proration Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"FTE",
+"Formula",
+"None"
+]
+},
+"Ceiling Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Allow negative balance": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Negative Balance Limit": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Absence Types": {
+"category": "Absence Types and Plans",
+"sections": {
+"Create Absence Type": {
+"multi": false,
+"fields": {
+"Effective As-of Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"Aruba",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bermuda",
+"Bhutan",
+"Bolivia",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Burundi",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Cape Verde",
+"Cayman Islands",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Christmas Island",
+"Cocos Keeling Islands",
+"Colombia",
+"... 144 more (any exact catalog option; the validator checks)"
+]
+},
+"Pattern": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Generic absence",
+"Childbirth or placement",
+"Illness or injury"
+]
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"General Attributes": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Entry Display Order": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"UOM": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Hours",
+"Days",
+"Calendar Days",
+"Weeks",
+"Months",
+"Years"
+]
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+},
+"Event Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Childbirth",
+"Placement"
+]
+},
+"Special Conditions": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Eligibility Profile": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislative Grouping Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"US Federal and State FMLA Plan",
+"US Job Protection Plan"
+]
+},
+"Display balance in approval notification": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable bidding": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Duration Rules": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Minimum Duration Alert": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Error",
+"Warning",
+"None"
+]
+},
+"Minimum Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Duration Alert": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Error",
+"Warning",
+"None"
+]
+},
+"Maximum Duration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Partial Day Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Unlimited",
+"Not allowed"
+]
+},
+"Schedule Hierarchy Start Point": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Assignment hours details",
+"Published schedule",
+"Work pattern",
+"Work schedule"
+]
+}
+}
+},
+"Open-Ended Absence Rules": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Evaluate absences for schedule changes": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Evaluation Extension Period": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Evaluation Period at Absence Entry": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Multiple Assignment Rules": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Allow assignment selection at absence entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow only one assignment per absence": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Approvers": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Manager of employee's primary assignment",
+"Managers of all relevant assignments"
+]
+}
+}
+},
+"Absence Record Maintenance": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Enable employee updates": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable manager updates": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable administrative updates": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Employee Editing Rules": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No editing restrictions",
+"Lock if completed",
+"Lock if absence is in progress",
+"Lock completed absence for updates after"
+]
+},
+"Employee Editing Rules|Time Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Manager Editing Rules": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No editing restrictions",
+"Lock if completed",
+"Lock if absence is in progress",
+"Lock completed absence for updates after"
+]
+},
+"Manager Editing Rules|Time Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enable entry in time card and calendar": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Don't show",
+"View only",
+"Editable"
+]
+},
+"Agreement Selection": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not applicable",
+"Required"
+]
+},
+"Action on BPM transaction expiry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Approve",
+"Reject"
+]
+}
+}
+},
+"Attachment Rules": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Types Allowed": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"All",
+"Files",
+"Links"
+]
+},
+"Mandatory if absence duration exceeds specific period": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Mandatory for employees": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Mandatory for managers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Mandatory for administrators": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Absence Plans": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+},
+"Priority": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Absence Reasons": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Reason": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Linkage Reason": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Primary Absence Details": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Usage": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Attachments",
+"Comments",
+"Reason"
+]
+},
+"Employee Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+},
+"Manager Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+},
+"Administrative Transaction": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+}
+}
+},
+"Qualified Entitlements": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Employees": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Managers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Administrators": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Approval and Processing Rules": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Usage": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Additional payload attribute",
+"Concurrency",
+"Approvals reset on update",
+"Deferred processing on initial entry",
+"Approval processing",
+"Deferred processing on subsequent absences",
+"Payable after termination"
+]
+},
+"Employee Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not specified",
+"Disable Concurrency",
+"Enable Concurrency",
+"Unlimited Concurrency",
+"Enabled",
+"Not enabled"
+]
+},
+"Manager Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not specified",
+"Disable Concurrency",
+"Enable Concurrency",
+"Unlimited Concurrency",
+"Enabled",
+"Not enabled"
+]
+},
+"Administrative Transaction": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Not specified",
+"Disable Concurrency",
+"Enable Concurrency",
+"Unlimited Concurrency",
+"Enabled",
+"Not enabled"
+]
+}
+}
+},
+"Projected Balances": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Employees": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Managers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Administrators": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Usage": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Insufficient balance enforcement"
+]
+},
+"Employee Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled"
+]
+},
+"Manager Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled"
+]
+},
+"Administrative Transaction": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled"
+]
+}
+}
+},
+"Dates and Duration": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Usage": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Late notification evaluation",
+"Occurrence limit rule",
+"Override daily duration",
+"Schedule nonworking days",
+"Absence start date validation",
+"Absence end date",
+"Advanced absence entry",
+"Open-ended",
+"Absence start date",
+"Planned absence start date validation",
+"Planned absence start date",
+"Planned absence end date",
+"Matching date",
+"Expected date of event",
+"Expected week of event",
+"Actual date of event",
+"Intend not to return to work",
+"Condition start date"
+]
+},
+"Employee Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+},
+"Manager Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+},
+"Administrative Transaction": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enabled",
+"Not enabled",
+"Do not display",
+"Display only",
+"Display and edit",
+"Entry required"
+]
+}
+}
+},
+"Supplemental Absence Details": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Employees": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Managers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Administrators": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Usage": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Authorization status updated",
+"Late notification waived",
+"Authorized absence",
+"Block leave status",
+"Late notification",
+"Late notification waiver date",
+"Late notification waived",
+"Special conditions",
+"Notification date",
+"Initial reporting organization",
+"Disease code"
+]
+},
+"Employee Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Do not display",
+"Display only",
+"Display and edit"
+]
+},
+"Manager Self-Service": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Do not display",
+"Display only",
+"Display and edit"
+]
+},
+"Administrative Transaction": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Do not display",
+"Display only",
+"Display and edit"
+]
+}
+}
+},
+"Certifications": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Absence Certifications|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+},
+"Include in daily report breakdown": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Additional Details": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Event": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Response": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Evaluate absence"
+]
+}
+}
+}
+}
+},
+"Fast Formulas": {
+"category": "Calculation Rules and Formulas",
+"sections": {
+"Fast Formula": {
+"multi": false,
+"fields": {
+"Formula Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Effective Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Formula Overview": {
+"multi": true,
+"fields": {
+"Formula Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Formula Text": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Rate Definitions": {
+"category": "Calculation Rules and Formulas",
+"sections": {
+"Create Rate Definition": {
+"multi": false,
+"fields": {
+"Category": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Derived Rate",
+"Element",
+"Formula",
+"Grade Rate",
+"Value by Criteria"
+]
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Storage Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Amount",
+"Factor"
+]
+},
+"Element Name": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Basic Details": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Short Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Value by Criteria Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Calculation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Element Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Employment Level": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Payroll Relationship",
+"Payroll Term",
+"Payroll Assignment"
+]
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+},
+"Base Rate": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Overall Salary": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Reporting Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Calculate Live Rates": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Returned Rate Details": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Periodicity": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Periodicity Conversion Formula": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Factor Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Value",
+"Value by Criteria"
+]
+},
+"Factor Rule|Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Factor Rule|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Andorran Peseta",
+"Afghan Afghani (old)",
+"Afghani",
+"Albanian Lek",
+"Algerian Dinar",
+"Armenian Dram",
+"Angolan Kwanza",
+"Angolan Kwanza (1977–1991)",
+"Angolan New Kwanza (1990–2000)",
+"Argentine Austral",
+"Argentine Peso",
+"Austrian Schilling",
+"Australian Dollar",
+"Aruban Florin",
+"Azerbaijani Manat (1993–2006)",
+"Azerbaijani Manat",
+"Bosnia and Herzegovina Convertible Mark",
+"Barbadian Dollar",
+"Bangladeshi Taka",
+"Belgian Franc",
+"Bulgarian Hard Lev",
+"Bulgarian Lev",
+"Bahraini Dinar",
+"Burundian Franc",
+"Bermudian Dollar",
+"Brunei Dollar",
+"Bolivian Boliviano",
+"Bolivian Mvdol",
+"Brazilian Cruzado",
+"Brazilian Real",
+"Bahamian Dollar",
+"Bhutanese Ngultrum",
+"Burmese Kyat",
+"Botswana Pula",
+"Belarusian New Ruble (1994–1999)",
+"Belarusian Ruble",
+"Belarusian Ruble (2000–2016)",
+"Belize Dollar",
+"British Pound Sterling",
+"Canadian Dollar",
+"... 157 more (any exact catalog option; the validator checks)"
+]
+},
+"Decimal Display": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Down",
+"Up"
+]
+},
+"Minimum Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate Definition",
+"Value",
+"Value by Criteria"
+]
+},
+"Minimum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value|Limit Violation Action": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enforce Rules",
+"Error",
+"Warning"
+]
+},
+"Maximum Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate Definition",
+"Value",
+"Value by Criteria"
+]
+},
+"Maximum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value|Limit Violation Action": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enforce Rules",
+"Error",
+"Warning"
+]
+},
+"Return Full-Time Rate": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Override and Defaulting Rules": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Override Allowed": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Validation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Value",
+"Value by Criteria"
+]
+},
+"Default Type|Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Contributor Rules": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Contributor Total Periodicity": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Process Contributor Total as Full-Time Amount": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Information Tab": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Information": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Rate Contributor": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Contributor Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Balance",
+"Base Rate",
+"Grade Ladder",
+"Input Value",
+"Overall Salary",
+"Rate Definition",
+"Retained Grade Ladder",
+"Value Definition"
+]
+}
+}
+},
+"Rate Contributor": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Add or Subtract": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Add",
+"Subtract"
+]
+},
+"Reference Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rate Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Employment Level": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Input Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balance Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balance Dimension": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Periodicity": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Factor Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Value",
+"Value by Criteria"
+]
+},
+"Factor Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Factor Value|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate Definition",
+"Value",
+"Value by Criteria"
+]
+},
+"Minimum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value|Limit Violation Action": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enforce Rules",
+"Error",
+"Warning"
+]
+},
+"Maximum Rate Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Rate Definition",
+"Value",
+"Value by Criteria"
+]
+},
+"Maximum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value|Criteria Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value|Limit Violation Action": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Enforce Rules",
+"Error",
+"Warning"
+]
+},
+"Return Full-Time Rate": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Divisional Balance": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Elements_Absences": {
+"category": "Elements and Eligibility",
+"sections": {
+"Payroll Element Details": {
+"multi": false,
+"fields": {
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Primary Classification": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Secondary Classification": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Element Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Reporting Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Effective Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+}
+}
+},
+"Element Questionnaire": {
+"multi": true,
+"fields": {
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Element Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Rule Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rule": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Response": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Update Elements_Absences": {
+"category": "Elements and Eligibility",
+"sections": {
+"General Information": {
+"multi": false,
+"fields": {
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Element Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Element Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Reporting Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balance Adjustments only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Closed for Entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Accept results from formulas only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Automatic Entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow Multiple Entries in same period": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Process in payroll run": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Process once per period": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Priority": {
+"type": "Decimal",
+"req": false,
+"tier": 3
+},
+"Skip Rule": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Expedited Processing Rule": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Earliest Entry Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Latest Entry Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Retroactive Event Group": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Proration Group": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Proration Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Frequency": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Output Currency": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Calculation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Defaulting Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Additional Entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Assignment Level Indicator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Input Value": {
+"multi": true,
+"fields": {
+"Element Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Input Value Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Sequence": {
+"type": "Decimal",
+"req": false,
+"tier": 3
+},
+"Unit of Measure": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Displayed": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow User Entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Create a Database Item": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Rate Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Minimum": {
+"type": "Decimal",
+"req": false,
+"tier": 3
+},
+"Default Maximum": {
+"type": "Decimal",
+"req": false,
+"tier": 3
+},
+"Warning or Error": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Reference": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Lookup Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Source": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Set": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Apply Default at run time": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Element Elgibility": {
+"multi": true,
+"fields": {
+"Element Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Element Eligibility Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Automatic Entry Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Payroll": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Union Member": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Employment Category": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Status Processing Rule": {
+"multi": true,
+"fields": {
+"Element Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Formula Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Assignment Status": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Balance Adjustment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Formula Result Rule": {
+"multi": true,
+"fields": {
+"Element Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislative Data Group": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Assignment Status": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Balance Adjustment": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Result Returned": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Result Rule": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Target Element Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Target InputValue Code": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Derived Factors": {
+"category": "Eligibility Criteria",
+"sections": {
+"Create Derived Factor Age": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Age to Use": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Inherited age",
+"Person's",
+"Person's domestic partner",
+"Person's first child found",
+"Person's first dependent found",
+"Person's oldest child",
+"Person's oldest dependent",
+"Person's spouse",
+"Person's spouse or domestic partner",
+"Person's youngest child",
+"Person's youngest dependent"
+]
+},
+"Units": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Months",
+"Other",
+"Quarters",
+"Semiyears",
+"Weeks",
+"Years"
+]
+},
+"Calculation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Greater than or Equal to Age": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less Than Age": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"As of event date",
+"As of previous October 1",
+"End of calendar year",
+"End of half year",
+"End of last half year using later of event or notified",
+"End of last pay period using later of event or notified",
+"End of limitation year",
+"End of month",
+"End of pay period",
+"End of previous half year",
+"End of previous month",
+"End of previous month using later of event or notified",
+"End of previous pay period",
+"End of previous quarter",
+"End of previous quarter using later of event or notified",
+"End of previous semimonth using later of event or notified",
+"End of previous semimonthly period",
+"End of previous year",
+"End of previous year using later of event or notified",
+"End of quarter",
+"End of semimonthly period",
+"End of year",
+"First day of the next semimonthly period",
+"First of calendar year",
+"First of half year",
+"First of limitation year",
+"First of month",
+"First of next half year",
+"First of next month",
+"First of next pay period",
+"First of next quarter",
+"First of next year",
+"First of pay period",
+"First of quarter",
+"First of semimonth",
+"First of semimonth; go to next semimonth if on first",
+"First of this month, or first of next month if on first",
+"First of year",
+"Formula"
+]
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Derived Factor Length of Service": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Unit of Measure": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Months",
+"Other",
+"Quarters",
+"Semiyears",
+"Weeks",
+"Years"
+]
+},
+"Length of Service Factor Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Greater than or Equal to Length of Service": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less Than Length of Service": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Period Start Date Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Adjusted service date",
+"Date of hire",
+"Formula",
+"Original hire date",
+"Seniority date"
+]
+},
+"Start Date Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Worker Seniority Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"As of event date",
+"As of previous October 1",
+"End of calendar year",
+"End of half year",
+"End of limitation year",
+"End of month",
+"End of pay period",
+"End of previous half year",
+"End of previous half year using later event or notified",
+"End of previous month",
+"End of previous month using later event or notified",
+"End of previous pay period",
+"End of previous pay period using later event or notified",
+"End of previous quarter",
+"End of previous quarter using later event or notified",
+"End of previous semimonth later event or notified",
+"End of previous semimonthly period",
+"End of previous year",
+"End of previous year using later event or notified",
+"End of quarter",
+"End of semimonth",
+"End of year",
+"First of calendar year",
+"First of half year",
+"First of limitation year",
+"First of month",
+"First of next half year",
+"First of next month",
+"First of next pay period",
+"First of next quarter",
+"First of next semimonthly period",
+"First of next year",
+"First of pay period",
+"First of quarter",
+"First of semimonthly period",
+"First of year",
+"Formula"
+]
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Derived Factor Age and Service": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Age Factor": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Length of Service Factor": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Greater than or Equal to Age and Service": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less Than Age and Service": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Derived Factor Compensation": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Unit of Measure": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghani",
+"Afghani (old)",
+"Algerian Dinar",
+"Andorran Peseta",
+"Arab Emirates Dirham",
+"Argentine Peso",
+"Armenian Dram",
+"Aruban Guilder",
+"Austral",
+"Australian Dollar",
+"Azerbaijanian Manat",
+"Azerbaijanian Manat (old)",
+"Bahamian Dollar",
+"Bahraini Dinar",
+"Baht",
+"Balboa",
+"Barbados Dollar",
+"Belarusian Ruble",
+"Belarusian Ruble (Withdrawn in 2000)",
+"Belarusian Ruble (Withdrawn in 2016)",
+"Belgian Franc",
+"Belize Dollar",
+"Bermudian Dollar",
+"Bolivar",
+"Bolivar Fuerte",
+"Bolivar Soberano",
+"Boliviano",
+"Bond Markets Unit European Composite Unit (EURCO)",
+"Bond Markets Unit European Monetary Unit (E.M.U.-6)",
+"Bond Markets Unit European Unit of Account 17 (E.U.A.-17)",
+"Bond Markets Unit European Unit of Account 17 (Obsolete)",
+"Bond Markets Unit European Unit of Account 9 (E.U.A.-9)",
+"Brazilian Real",
+"Brunei Dollar",
+"Bulgarian Lev",
+"Bulgarian Lev (Obsolete)",
+"Burundi Franc",
+"CFA Franc BCEAO",
+"CFA Franc BEAC",
+"CFP Franc",
+"... 218 more (any exact catalog option; the validator checks)"
+]
+},
+"Source": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Balance type",
+"Benefits balance type",
+"Formula",
+"Stated compensation"
+]
+},
+"Defined Balance": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Benefits Balance Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Calculation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Stated Salary": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Annually",
+"Biweekly",
+"Hourly",
+"Monthly",
+"Quarterly",
+"Semiannually",
+"Semimonthly",
+"Ten Days",
+"Weekly"
+]
+},
+"Greater than or Equal to Compensation": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less Than Compensation": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"As of event date",
+"As of previous October 1",
+"End of calendar year",
+"End of half year",
+"End of limitation year",
+"End of month",
+"End of pay period",
+"End of previous half year",
+"End of previous half year using later event or notified",
+"End of previous month",
+"End of previous month using later event or notified",
+"End of previous pay period",
+"End of previous pay period using later event or notified",
+"End of previous quarter",
+"End of previous quarter using later event or notified",
+"End of previous semimonth later event or notified",
+"End of previous semimonthly period",
+"End of previous year",
+"End of previous year using later event or notified",
+"End of quarter",
+"End of semimonth",
+"End of year",
+"First of calendar year",
+"First of half year",
+"First of limitation year",
+"First of month",
+"First of next half year",
+"First of next month",
+"First of next pay period",
+"First of next quarter",
+"First of next semimonthly period",
+"First of next year",
+"First of pay period",
+"First of quarter",
+"First of semimonthly period",
+"First of year",
+"Formula"
+]
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Derived Factor Hours Worked": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Source": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Benefits balance",
+"Defined balance",
+"Formula"
+]
+},
+"Benefit Balance": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Defined Balance": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Hours Worked Factor Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Payroll Frequency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Each Month",
+"Each Quarter",
+"Each Week",
+"Each Year",
+"Every Plan Year",
+"Every Six Months",
+"Every Two Weeks",
+"Two Times Per Month",
+"Two Times Per Year"
+]
+},
+"Evaluation Frequency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Continuing",
+"Once"
+]
+},
+"Greater than or Equal to Hours Worked": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less Than Hours Worked": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"As of event date",
+"As of previous October 1",
+"End of calendar year",
+"End of half year",
+"End of last half year using later of event or notified",
+"End of last pay period using later of event or notified",
+"End of limitation year",
+"End of month",
+"End of pay period",
+"End of previous half year",
+"End of previous month",
+"End of previous month using later of event or notified",
+"End of previous pay period",
+"End of previous quarter",
+"End of previous quarter using later of event or notified",
+"End of previous semimonthly period",
+"End of previous year",
+"End of previous year using later of event or notified",
+"End of prior semimonth pay period, using later of event or notify",
+"End of quarter",
+"End of semimonthly period",
+"End of year",
+"First of calendar year",
+"First of half year",
+"First of limitation year",
+"First of month",
+"First of next half year",
+"First of next month",
+"First of next pay period",
+"First of next quarter",
+"First of next semimonthly period",
+"First of next year",
+"First of pay period",
+"First of quarter",
+"First of semimonthly period",
+"First of year",
+"Formula"
+]
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Derived Factor Full Time Equivalent": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Assignment to Use": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Primary Assignment",
+"Sum of All Assignments"
+]
+},
+"Greater than or Equal to Full-Time Equivalent": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Less than Full-Time Equivalent": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Eligibility Profiles": {
+"category": "Eligibility Criteria",
+"sections": {
+"Eligibility Profile Definition": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Profile Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Participant",
+"Dependent"
+]
+},
+"Profile Usage": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Benefits",
+"Checklist",
+"Compensation",
+"Employee Communications",
+"Employee Wellness",
+"Field Services",
+"Global",
+"Goals Management",
+"Opportunity Marketplace",
+"Performance",
+"Personal Brand"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Assignment to Use": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Any assignment - benefit relationship",
+"Any assignment - enterprise",
+"Any assignment - legal employer",
+"Any assignment exclude inactive - enterprise",
+"Benefit nonworker assignment - benefit relationship",
+"Employee assignment only - benefit relationship",
+"Employee assignment only - enterprise",
+"Employee assignment only - legal employer",
+"Primary employee assignment only - benefit relationship",
+"Primary employee assignment only - enterprise",
+"Primary employee assignment only - legal employer",
+"Specific assignment"
+]
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+},
+"Regulation": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Gender": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Gender": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Female",
+"Gender Diverse",
+"Intersexual",
+"Male",
+"Nonbinary",
+"Nonspecific",
+"Not specified",
+"Transgender",
+"Unknown"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Person Type": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Person Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Obsolete - Applicant - Applicant",
+"Benefit Nonworker - Benefit Nonworker",
+"Beneficiary - Beneficiary",
+"Contact - Contact",
+"Contingent Worker - Opkey Contingent Worker New",
+"DE_CONSULTANT - Consultant",
+"DE_FREELANCER - Freelancer",
+"DE_RETIREE - Retiree paid a pension by the employer",
+"Domestic Partner - Domestic Partner",
+"Dependent - Dependent",
+"Obsolete - Ex-applicant - Ex-applicant",
+"Ex-contingent Worker - Ex-contingent Worker",
+"Ex-employee - Ex-employee",
+"Ex-nonworker - Ex-nonworker",
+"Ex-pending Worker - Ex-pending worker",
+"Former Domestic Partner - Former Domestic Partner",
+"Former Family Member - Former Family Member",
+"Former Spouse - Former Spouse",
+"FR_COMP_DIRECTOR - Company Director",
+"Employee - Employee",
+"FR_TRAINEE - Trainee",
+"Nonworker - Nonworker",
+"Nonworker Paid - Nonworker Paid",
+"Nonworker Unpaid - Nonworker Unpaid",
+"Candidate - Recruiting Candidate",
+"ORA_PER_INTERN - Intern",
+"Not Managed by HR - Not Managed by HR",
+"Pensioner - Pensioner",
+"Project Person - Project Person",
+"Participant - Participant",
+"Pending Worker - Pending Worker",
+"Retiree - Retiree",
+"SPONSOR - Sponsor",
+"Surviving Domestic Partner - Surviving Domestic Partner",
+"Surviving Domestic Partner or Family Member - Surviving Domestic Partner Family Member",
+"Surviving Family Member - Surviving Family Member",
+"Surviving Spouse - Surviving Spouse",
+"Volunteer - Volunteer"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Disabled": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Disability Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No",
+"Yes - fully disabled",
+"Yes - partially disabled"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Uses Tobacco": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Tobacco Use": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Any",
+"Cigar",
+"Cigarette",
+"None",
+"Pipe"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Service Areas": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Service Area": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Home Location": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Country": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"Aruba",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bermuda",
+"Bhutan",
+"Bolivia",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Burundi",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Cape Verde",
+"Cayman Islands",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Christmas Island",
+"Cocos Keeling Islands",
+"Colombia",
+"... 144 more (any exact catalog option; the validator checks)"
+]
+},
+"State": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Home Address",
+"Mailing Address"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Postal Code Ranges": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Postal Code Range": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Opted for Medicare": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Opted for Medicare": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Leave of Absence": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Absence Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Absence Reason": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Termination Reason": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Termination Reason": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Death",
+"Involuntarily Termed",
+"Involuntary Terminate Placement",
+"Involuntary Termination",
+"Reduction in Force",
+"Resignation",
+"Retirement",
+"Terminate Placement",
+"Termination"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Qualification": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Qualification Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Degrees",
+"Education Levels",
+"Honors and Awards",
+"Languages",
+"Licenses and Certifications",
+"Memberships"
+]
+},
+"Qualification Title": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Competency": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Competency": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Rating Level": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Marital Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Marital Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Common-Law",
+"Divorced",
+"Legally Separated",
+"Married",
+"Others",
+"Single",
+"Widowed"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Personal Religion": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Religion": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Bahai",
+"Buddhism",
+"Christianity",
+"Hinduism",
+"Islam",
+"Jainism",
+"Judaism",
+"None",
+"Not stated",
+"Other",
+"Sikhism",
+"Zoroastrianism"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Assignment Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Assignment Status": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Hourly or Salaried": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Hourly or Salaried": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Hourly",
+"Salaried"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Assignment Category": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Full Time or Part Time": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Apprentice or trainee",
+"CFL determined time",
+"CFL part determined time",
+"CFL part indefinite time",
+"Casual",
+"Consultant",
+"Contractor",
+"Contractual",
+"Determined full-time",
+"Exclude",
+"Executive",
+"Full-time",
+"Full-time according to GEO 132/2020",
+"Full-time casual",
+"Full-time fixed term",
+"Full-time indefinite duration",
+"Full-time regular",
+"Full-time temporary",
+"Hourly",
+"Hourly with fixed hours per week",
+"Nonstandard employment",
+"Not applicable to employee",
+"Other",
+"Part fixed horizontal time",
+"Part temporary horizontal time",
+"Part temporary vertical time",
+"Part-time",
+"Part-time casual",
+"Part-time fixed term",
+"Part-time indefinite duration",
+"Part-time regular",
+"Part-time temporary",
+"Partial retirement",
+"Permanent or seasonal",
+"Permanent worker",
+"Probationary",
+"Standard employment",
+"Student",
+"Temporary worker",
+"Temporary worker in construction industry",
+"... 1 more (any exact catalog option; the validator checks)"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Grade": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Grade": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Job": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Job Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Position": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Position": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Payroll": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Payroll Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Salary Basis": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Salary Basis": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Department": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Department|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Legal Entities": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Legal Employer": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Performance Rating": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Template Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Most Recent or Latest Rating": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Period Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rating Level": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Quartile in Range": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Quartile": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Below Range",
+"1",
+"2",
+"3",
+"4",
+"Above Range"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Work Location": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Location Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Range of Scheduled Hours": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Minimum Hours": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Hours": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Scheduled Enrollment Periods": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Biweekly",
+"Daily",
+"Monthly",
+"Semimonthly",
+"Weekly",
+"Yearly"
+]
+},
+"Range of Hours Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"As of event date",
+"As of previous October 1",
+"End of calendar year",
+"End of half year",
+"End of limitation year",
+"End of month",
+"End of pay period",
+"End of previous half year",
+"End of previous half year using later event or notified",
+"End of previous month",
+"End of previous month using later event or notified",
+"End of previous pay period",
+"End of previous pay period using later event or notified",
+"End of previous quarter",
+"End of previous quarter using later event or notified",
+"End of previous semimonth later event or notified",
+"End of previous semimonthly period",
+"End of previous year",
+"End of previous year using later event or notified",
+"End of quarter",
+"End of semimonth",
+"End of year",
+"First of calendar year",
+"First of half year",
+"First of limitation year",
+"First of month",
+"First of next half year",
+"First of next month",
+"First of next pay period",
+"First of next quarter",
+"First of next semimonthly period",
+"First of next year",
+"First of pay period",
+"First of quarter",
+"First of semimonthly period",
+"First of year",
+"Formula"
+]
+},
+"Determination Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Round down to the next one",
+"Round to nearest hundred",
+"Round to nearest hundred thousand",
+"Round to nearest hundredth",
+"Round to nearest million",
+"Round to nearest one",
+"Round to nearest ten",
+"Round to nearest ten thousand",
+"Round to nearest tenth",
+"Round to nearest thousand",
+"Round to nearest thousandth",
+"Round up to next five hundred",
+"Round up to next five thousand",
+"Round up to next hundred",
+"Round up to next thousand"
+]
+},
+"Rounding Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Use Work Schedule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment People Manager": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"People Manager": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Job Function": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Job Function": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Administrative",
+"Legal",
+"Managerial"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Job Family": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Job Family": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Hire Date": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Adjusted service date",
+"Date of hire",
+"Original hire date"
+]
+},
+"Operator": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Equals",
+"Greater Than",
+"Greater Than Or Equal To",
+"Less Than",
+"Less Than Or Equal To",
+"Not Equals"
+]
+},
+"Year": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Month": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+]
+},
+"Day": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"20",
+"21",
+"22",
+"23",
+"24",
+"25",
+"26",
+"27",
+"28",
+"29",
+"30",
+"31"
+]
+},
+"Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unit of Measure": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Days",
+"Months",
+"Weeks"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Probation Period": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Operator": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Equals",
+"Greater Than",
+"Greater Than Or Equal To",
+"Less Than",
+"Less Than Or Equal To",
+"Not Equals"
+]
+},
+"Year": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Month": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+]
+},
+"Day": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"20",
+"21",
+"22",
+"23",
+"24",
+"25",
+"26",
+"27",
+"28",
+"29",
+"30",
+"31"
+]
+},
+"Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unit of Measure": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Days",
+"Months",
+"Weeks"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Employment Business Unit": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Business Unit": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Age": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Age": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Length of Service": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Length of Service": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Compensation": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Compensation Level": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Hours Worked": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Hours Worked in Period": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Full-Time Equivalent": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Percentage of Full Time": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Derived Factors Combined Age and Length of Service": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Combined Age Length of Service": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Other Benefit Groups": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Benefits Group Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Other Health Coverage Selected": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Type and Option Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Plan Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Other Participation in Another Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Other Formula": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Derived Factors Apply": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Other User-Defined Criteria": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"User-Defined Criteria": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Set 1|Meaning": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Set 1|To Meaning": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Set 2|Meaning": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Set 2|To Meaning": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Covered by Another Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Covered by Another Plan in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Covered by Another Plan Type in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Type in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Covered by Another Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Program Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Dependent Eligible for Another Plan Type in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Type in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Eligible for Another Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Eligible for Another Plan Type in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Type in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Enrolled in Another Option in Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Option in Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Enrolled in Another Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Enrolled in Another Plan in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Enrolled in Another Plan Type in Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Type in Program": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Enrolled in Another Program": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Program Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Related Coverage Other Coverage": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Other coverage": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Labor Relations Bargaining Unit": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Bargaining Unit": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Labor Relations Labor Union Member": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Labor member": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Labor union members",
+"Nonlabor union members"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Labor Relations Union": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Union": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Labor Relations Collective Agreement": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Collective Agreement Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Age": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Age": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Postal Code Range": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Postal Code Range": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Relationship": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Relationship": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Child immediate, adopted, or spouse's child",
+"Grandchild or nonfamily child dependent",
+"Persons adopting an insured person",
+"Other dependent family member",
+"Adopted child",
+"Brother or Sister",
+"Brother",
+"Child",
+"Concubine",
+"Foster father",
+"Foster mother",
+"Grandfather",
+"Grandmother",
+"Guardian",
+"Stepfather",
+"Stepmother",
+"Civil partnership dissolved",
+"Civil partner",
+"Child immediate or adopted",
+"Child other than Immediate",
+"Closest relative",
+"Dependant",
+"Domestic partner",
+"Emergency",
+"Friend",
+"Grandchild",
+"Codebtor",
+"Holiday check beneficiary",
+"Daughter",
+"Father",
+"Mother",
+"Son",
+"Master",
+"Eldest daughter",
+"Second daughter",
+"Third daughter",
+"Eldest son",
+"Second son",
+"Third son",
+"Contact",
+"... 46 more (any exact catalog option; the validator checks)"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Disabled Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Disability Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No",
+"Yes - fully disabled",
+"Yes - partially disabled"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Marital Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Marital Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Common-Law",
+"Divorced",
+"Legally Separated",
+"Married",
+"Others",
+"Single",
+"Widowed"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Military Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Military Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Student Status": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Student Status Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Full-time student",
+"Part-time student"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Covered in Other Plan": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Plan Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Date Determination Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date of determination",
+"Date of determination minus 1"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Designator Currently Enrolled": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Currently Enrolled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Religion": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Religion": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Bahai",
+"Buddhism",
+"Christianity",
+"Hinduism",
+"Islam",
+"Jainism",
+"Judaism",
+"None",
+"Not stated",
+"Other",
+"Sikhism",
+"Zoroastrianism"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+},
+"Dependent Home Location": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Country": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"Aruba",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bermuda",
+"Bhutan",
+"Bolivia",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Burundi",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Cape Verde",
+"Cayman Islands",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Christmas Island",
+"Cocos Keeling Islands",
+"Colombia",
+"... 144 more (any exact catalog option; the validator checks)"
+]
+},
+"State": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Home Address",
+"Mailing Address"
+]
+},
+"Exclude": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Value Sets": {
+"category": "Flexfields",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Module Key": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Format Only",
+"Independent",
+"Dependent",
+"Subset",
+"Table"
+]
+},
+"Value Data Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Character",
+"Number",
+"Date",
+"Date Time"
+]
+},
+"Value Subtype": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Text",
+"Translated Text",
+"Time (20:08)",
+"Time (20:08:08)",
+"Numeric digits only"
+]
+},
+"Maximum Length": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Precision": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Scale": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Uppercase only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Zero fill": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Minimum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Minimum Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Maximum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Maximum Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Independent Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"From Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled Flag Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"End Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Attributes Table Alias": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"WHERE Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ORDER BY Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Translated Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Independent Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Sort Order": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Summary Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow Posting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Allow Budgeting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Account Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Miscellaneous",
+"Asset",
+"Budgetary credit",
+"Budgetary debit",
+"Expense",
+"Liability",
+"Owner's Equity",
+"Revenue"
+]
+},
+"Third Party Control Account": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Customer Control Account",
+"No",
+"Restrict GL Manual Journals",
+"Supplier Control Account",
+"Third Party Control Account"
+]
+},
+"Reconcile": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Financial Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"External Data Source": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Extensible Flexfields": {
+"category": "Flexfields",
+"sections": {
+"Extensible Flexfields": {
+"multi": false,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Delimiter": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"!",
+"*",
+"+",
+"-",
+".",
+":",
+"=",
+"^",
+"|",
+"~"
+]
+}
+}
+},
+"Create Context": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Behavior": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Single Row",
+"Multiple Rows"
+]
+},
+"Enable advanced query filter": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Translatable": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Associated Categories": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Category Code": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Context Usages": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Usage Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"View Privileges": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Edit Privileges": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Create Page": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Usage Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Associated Category": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Protected": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Sequence Number": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Create Context Segment": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequence": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Checkbox",
+"Dropdown",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Size": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Height": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Checked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unchecked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Low",
+"High"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Constant",
+"Sql"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Default Value TimeStamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Read Only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Indexed": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Unique Key": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Table Column": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Value Set": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Flexfield Usage": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Context Usage Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+}
+}
+}
+}
+},
+"Manage Descriptive Flexfields": {
+"category": "Flexfields",
+"sections": {
+"Create Descriptive Flexfield": {
+"multi": false,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Application": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment Separator": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"!",
+"*",
+"+",
+"-",
+".",
+":",
+"=",
+"^",
+"|",
+"~"
+]
+}
+}
+},
+"Create Context": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Create Global Segment": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Global Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Global Segment API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Table Column": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Global Segment Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequence Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Date/Time",
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Size": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Height": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Checked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unchecked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Low",
+"High"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"SQL",
+"Constant"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Context Sensitive Segment": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Context Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Context Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Table Column": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequence Number": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Date/Time",
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Size": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Height": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Checked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unchecked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Low",
+"High"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Constant",
+"SQL"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Manage Segment Labels": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Segment Label Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"BI Object Name": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Context Segment": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Date/Time",
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Width": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Constant",
+"SQL"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Geography Trees": {
+"category": "Geographic Structures",
+"sections": {
+"Create Tree": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Icon Image": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Specify Definition": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Specify Definition|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Note": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Structure Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Effective End Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+}
+}
+},
+"Specify Nodes": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Specify Definition|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Tree Node Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Specific value",
+"Values from referenced hierarchy"
+]
+},
+"Data Source": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Geographic Tree Calendar Top Scopes Data Source",
+"Geographic Tree Territory Code Data Source",
+"Geographic Tree Calendar Event Data Source"
+]
+},
+"Node Navigator": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Selected Nodes": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Referenced Tree": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Referenced Tree Version": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Common Lookups": {
+"category": "HCM Lookups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Module Key": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Lookup Configuration Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"System",
+"User",
+"Extension"
+]
+},
+"REST Access Secured": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Anonymous",
+"Authenticated",
+"Secure"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Lookup Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Sequence": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tag": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Leave Agreements": {
+"category": "Leave Agreements",
+"sections": {
+"Create Leave Agreement": {
+"multi": false,
+"fields": {
+"Effective As-of Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Legislation": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"Aruba",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bermuda",
+"Bhutan",
+"Bolivia",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Burundi",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Cape Verde",
+"Cayman Islands",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Christmas Island",
+"Cocos Keeling Islands",
+"Colombia",
+"... 144 more (any exact catalog option; the validator checks)"
+]
+},
+"Pattern": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Childbirth or placement agreement",
+"Childbirth or placement conversion"
+]
+}
+}
+},
+"General Attributes": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Active",
+"Closed",
+"Inactive",
+"Pending"
+]
+},
+"Eligibility Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Formula",
+"Not applicable",
+"Profile"
+]
+},
+"Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Eligibility Profile": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enable eligibility override": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Validation Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Denial Reason": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"All",
+"Ineligible"
+]
+},
+"Withdrawal Reason": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"All",
+"Agreement withdrawn"
+]
+},
+"Partner Rule": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Not applicable",
+"Names and allocations"
+]
+},
+"Legislative Grouping Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Event Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Childbirth",
+"Placement"
+]
+}
+}
+},
+"Entitlements": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Source Absence Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Source Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Target Plan": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Payment Percent Display Formula": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Certifications": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Certifications|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Administrator Profile Values": {
+"category": "Profile Options",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Profile Option Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Profile Level": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Product Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"User Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Profile Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Repeating Time Periods": {
+"category": "Time Repository Setup",
+"sections": {
+"Create Repeating Time Period": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Time Card": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Approval": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Accrual Processing": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Overtime": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Balances": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Attendance Tracking": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Period Definition": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Period Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Daily",
+"Monthly",
+"Semimonthly",
+"Weekly"
+]
+},
+"Period Length": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"More than one day",
+"Calendar month",
+"Multiple months",
+"Quarter",
+"Semiyearly",
+"Year",
+"More than two day",
+"More than two weeks",
+"One day",
+"Biweekly",
+"One week"
+]
+},
+"Number of Days": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Number of Months": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Number of Weeks": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Sample Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Calendar Events": {
+"category": "Workforce Scheduling",
+"sections": {
+"Create Calendar Event": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Category": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Half day for elapsed work schedules": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "DateTime",
+"req": true,
+"tier": 3
+},
+"End Date": {
+"type": "DateTime",
+"req": true,
+"tier": 3
+},
+"Short Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Coverage": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Short Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Hierarchy Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Geographic",
+"Organization"
+]
+},
+"Hierarchy": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Work Shifts": {
+"category": "Workforce Scheduling",
+"sections": {
+"Create Time Shift": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Time": {
+"type": "Time",
+"req": false,
+"tier": 3
+},
+"Duration": {
+"type": "Decimal",
+"req": true,
+"tier": 3
+},
+"Duration Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Hours",
+"Minutes",
+"Weeks"
+]
+},
+"Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Work from home",
+"Work from office"
+]
+},
+"Shift Detail Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Flexible",
+"None",
+"Punch"
+]
+}
+}
+},
+"Shift Details": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Shift Details|Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Core working hours",
+"Flexible shift end time",
+"Flexible shift start meal time",
+"Flexible shift start time",
+"Break",
+"In",
+"Meal",
+"Out",
+"Transfer"
+]
+},
+"Day": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Time": {
+"type": "Time",
+"req": false,
+"tier": 3
+},
+"Duration": {
+"type": "Decimal",
+"req": true,
+"tier": 3
+},
+"Duration Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Hours",
+"Minutes",
+"Weeks"
+]
+},
+"Minimum Break Minutes": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Maximum Break Minutes": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Core Work": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Duration Shift": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Duration": {
+"type": "Decimal",
+"req": true,
+"tier": 3
+},
+"Duration Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Hours",
+"Minutes",
+"Weeks"
+]
+},
+"Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Work from home",
+"Work from office"
+]
+},
+"Period Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Off period",
+"Work period"
+]
+}
+}
+},
+"Create Elapsed Shift": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Duration": {
+"type": "Decimal",
+"req": true,
+"tier": 3
+},
+"Duration Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Days",
+"Hours",
+"Minutes",
+"Weeks"
+]
+},
+"Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Work from home",
+"Work from office"
+]
+}
+}
+}
+}
+},
+"Work Workday Patterns": {
+"category": "Workforce Scheduling",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Length in Days": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Typecode": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Time",
+"Duration",
+"Elapsed"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Start Day": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"End Day": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Shift Name": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Work Schedules": {
+"category": "Workforce Scheduling",
+"sections": {
+"Create Work Schedule": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Duration",
+"Elapsed",
+"Time"
+]
+},
+"Effective from Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Effective to Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Pager",
+"Work"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Patterns": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Sequence": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Patterns|Name": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Exceptions": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Calendar event",
+"Calendar event category",
+"Resource exception"
+]
+},
+"Exceptions|Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Availability": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Off period",
+"Work period"
+]
+}
+}
+},
+"Eligibility Profiles": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Eligibility Profiles|Name": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Work Schedule Assignment Administration": {
+"category": "Workforce Scheduling",
+"sections": {
+"Resource Assignments": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Resource Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Enterprise",
+"Legal employer",
+"Department",
+"Location",
+"Job",
+"Position",
+"Employment term",
+"Assignment"
+]
+},
+"Resource Assignments|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Primary": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Exceptions": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Resource Assignments|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Calendar event",
+"Calendar event category",
+"Resource exception"
+]
+},
+"Exceptions|Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Availability": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Off period",
+"Work period"
+]
+}
+}
+}
+}
+}
+}

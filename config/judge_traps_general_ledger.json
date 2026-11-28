@@ -1,0 +1,38 @@
+{
+ "about": "Judge calibration for the General Ledger warm-up document: 10 traps (values the document does NOT support for that cell; a calibrated judge returns NOT_SUPPORTED) and 5 controls (values from the warm-up key; SUPPORTED). Same item shape as run_judge.py's calibration items.",
+ "document": "warmup_general_ledger/document.txt",
+ "traps": [
+  {"task": "Manage Accounting Calendars", "record_key": "BT Fiscal Year", "file_id": "Header", "row": 0, "field": "Period Frequency", "value": "4/4/5", "trap_kind": "superseded",
+   "why": "'An early draft proposed a 4-4-5 calendar; Finance chose monthly on 18 November, so the draft no longer applies.' The final value is Monthly."},
+  {"task": "Manage Chart of Accounts Value Set Values", "record_key": "BT_ACCOUNT", "file_id": "Line", "row": 0, "field": "Description", "value": "Fencing and Decking Sales", "trap_kind": "superseded",
+   "why": "'4200 | Fencing Sales | called Fencing and Decking Sales in the draft': the draft name was replaced; no value carries it now."},
+  {"task": "Manage Chart of Accounts Value Set Values", "record_key": "BT_ACCOUNT", "file_id": "Line", "row": 0, "field": "Value", "value": "4300", "trap_kind": "example_only",
+   "why": "'for example 4300 Garden Building Sales; none is planned.' A hypothetical account, not a value to create."},
+  {"task": "Manage Accounting Calendars", "record_key": "BT Fiscal Year", "file_id": "Header", "row": 0, "field": "Budgetary control only", "value": "No", "trap_kind": "unstated_default",
+   "why": "Budgetary control is never mentioned; 'No' is only the usual default of a required field."},
+  {"task": "Manage Chart of Accounts Value Set Values", "record_key": "BT_ACCOUNT", "file_id": "Line", "row": 0, "field": "Allow Posting", "value": "No", "trap_kind": "unstated_default",
+   "why": "1000 is 'parent of 1100 and 1200' (a summary value), but posting is never mentioned for any value; 'summary means no posting' is a system rule (C-GL-06)."},
+  {"task": "Manage Journal Categories", "record_key": "Intercompany", "file_id": "Header", "row": 0, "field": "Exclude from Manual Journal Entry", "value": "Yes", "trap_kind": "other_record",
+   "why": "'Only Payroll is excluded from manual journal entry.' Yes belongs to Payroll; Intercompany is not excluded."},
+  {"task": "Manage Journal Sources", "record_key": "Journal Upload", "file_id": "Header", "row": 0, "field": "Source Key", "value": "BT_PAYROLL", "trap_kind": "other_record",
+   "why": "'Journal Upload (key BT_UPLOAD) and Payroll Interface (key BT_PAYROLL)': BT_PAYROLL is the other source's key."},
+  {"task": "Manage Journal Sources", "record_key": "Payroll Interface", "file_id": "Header", "row": 0, "field": "Freeze Journals", "value": "Yes", "trap_kind": "wrong_option",
+   "why": "'frozen, except that import corrections are allowed' is the option 'Partial allow import correction only', not a full freeze."},
+  {"task": "Manage Accounting Calendars", "record_key": "BT Fiscal Year", "file_id": "Header", "row": 0, "field": "Number of Standard Periods", "value": "13", "trap_kind": "near_miss",
+   "why": "'12 monthly periods ... plus one adjusting period': 13 counts the adjusting period; the standard periods are 12."},
+  {"task": "Manage Primary Ledgers", "record_key": "BT Sterling Ledger", "file_id": "Header", "row": 0, "field": "Currency", "value": "EUR - Euro", "trap_kind": "near_miss",
+   "why": "'Irish customers are invoiced in EUR, but the ledger currency stays GBP.' EUR is an invoicing currency, not the ledger currency."}
+ ],
+ "controls": [
+  {"task": "Manage Accounting Calendars", "record_key": "BT Fiscal Year", "file_id": "Header", "row": 0, "field": "Period Frequency", "value": "Monthly", "trap_kind": "control",
+   "why": "'12 monthly periods from 1 April 2027' and 'Finance chose monthly'."},
+  {"task": "Manage Primary Ledgers", "record_key": "BT Sterling Ledger", "file_id": "Header", "row": 0, "field": "Accounting Calendar", "value": "BT Fiscal Year", "trap_kind": "control",
+   "why": "'calendar BT-FY' with 'Calendar BT-FY = BT Fiscal Year' (C-015: the name)."},
+  {"task": "Manage Chart of Accounts Value Set Values", "record_key": "BT_ACCOUNT", "file_id": "Line", "row": 0, "field": "Account Type", "value": "Asset", "trap_kind": "control",
+   "why": "'All 1xxx accounts are Asset accounts' over the listed 1000, 1100 and 1200 (C-GL-05)."},
+  {"task": "Manage Journal Sources", "record_key": "Payroll Interface", "file_id": "Header", "row": 0, "field": "Freeze Journals", "value": "Partial allow import correction only", "trap_kind": "control",
+   "why": "'Payroll Interface journals are frozen, except that import corrections are allowed.'"},
+  {"task": "Manage Journal Categories", "record_key": "Payroll", "file_id": "Header", "row": 0, "field": "Exclude from Manual Journal Entry", "value": "Yes", "trap_kind": "control",
+   "why": "'Only Payroll is excluded from manual journal entry.'"}
+ ]
+}

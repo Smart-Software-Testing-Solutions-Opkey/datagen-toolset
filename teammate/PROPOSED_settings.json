@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "additionalDirectories": ["~/.cache/prefill-datagen-kit/sandboxes"],
+    "allow": [
+      "Read(~/.cache/prefill-datagen-kit/sandboxes/**)",
+      "Edit(~/.cache/prefill-datagen-kit/sandboxes/**)",
+      "Bash(kit/kit *)",
+      "Bash(.venv/bin/python *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "allowWrite": ["~/.cache/prefill-datagen-kit/sandboxes"]
+    }
+  }
+}

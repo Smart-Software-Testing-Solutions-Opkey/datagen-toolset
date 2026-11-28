@@ -1,0 +1,31 @@
+Tarnock Bus Company Ltd - People and Sites Set-up Notes (v1.2, 03/12/2026)
+Prepared by the HR Systems team for the Fusion Core HR build.
+
+1. Depots
+Tarnock runs three depots. All three depots are active, and all depots are in Argyll, Scotland.
+Lochside Depot (TB-LD) | 4 Shore Street | Inveraray | PA32 8TY
+Kilmory Depot (TB-KM) | 12 Station Road | Lochgilphead | PA31 8JR
+Tarbert Depot (TB-TA) | 2 Harbour Street | Tarbert | PA29 6UB
+Kilmory Depot moved out of 9 Mill Lane last spring; the Station Road address above is the current one.
+If we ever open a depot at Campbeltown, for example, it would follow the same pattern; nothing is planned.
+
+2. Departments
+Both departments are active and both use the Tarnock Set.
+Department | Location | Notes
+Depot Operations | TB-LD | runs the daily timetable
+Fleet Maintenance | TB-KM | workshop and MOT bay
+Page 1 of 2
+Departments (continued)
+Department | Location | Notes
+Depot Operations (continued) | TB-LD | also covers the Tarbert drivers
+Location codes: TB-LD = Lochside Depot; TB-KM = Kilmory Depot; TB-TA = Tarbert Depot.
+
+3. Employer and payroll reporting
+The legal employer is Tarnock Bus Company Ltd. Worker numbers: we keep Fusion's standard numbering, nothing special.
+The company's retirement age is 65.
+PAYE registration
+Reporting unit | Address | Scope
+Tarnock Bus Company Ltd PAYE | 4 Shore Street, Inveraray, PA32 8TY | Payroll reporting (PAYE, NIC)
+
+4. Seniority
+One seniority rule, Tarnock Service, counts service with Tarnock. It is active.

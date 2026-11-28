@@ -1,0 +1,139 @@
+{
+ "about": "client-name stems in use (salted sha256)",
+ "salt": "da227ff342e592df2f49ff92b8a6c798",
+ "stems": {
+  "3bdc600727281d247a859d87": [
+   "claude-opus-2026-11-i:001"
+  ],
+  "3ac877bc5ee74a6db1f01bfa": [
+   "claude-opus-2026-11-i:002"
+  ],
+  "0b62c1088b2dd864bdd7ef9d": [
+   "claude-opus-2026-11-i:003"
+  ],
+  "dbe3a9597cc61ab5787dca6a": [
+   "claude-opus-2026-11-i:004",
+   "claude-opus-2026-11-i:022"
+  ],
+  "591fbba5caf0db08e690499e": [
+   "claude-opus-2026-11-i:005"
+  ],
+  "553155ba8b21690d4c38585d": [
+   "claude-opus-2026-11-i:006"
+  ],
+  "2bc77dfd07a5d2e81a0e9a7d": [
+   "claude-opus-2026-11-i:007"
+  ],
+  "ad8b3331d76b6dd22f3c95e6": [
+   "claude-opus-2026-11-i:008"
+  ],
+  "850ec6460ae168e0aeb47f36": [
+   "claude-opus-2026-11-i:009"
+  ],
+  "19e16f6404734d7435ac53cd": [
+   "claude-opus-2026-11-i:010"
+  ],
+  "547019c1a3591114a571591a": [
+   "claude-opus-2026-11-i:011"
+  ],
+  "b2a0b0a3d55153c1370af7fb": [
+   "claude-opus-2026-11-i:012"
+  ],
+  "3fac03eade5ef8672ad9b22b": [
+   "claude-opus-2026-11-i:013"
+  ],
+  "d25ca15f0da284c601f00ab2": [
+   "claude-opus-2026-11-i:014"
+  ],
+  "fd1a65f2f4c7fd1a3b38ecaf": [
+   "claude-opus-2026-11-i:015"
+  ],
+  "016e1e36883986c0837d5f06": [
+   "claude-opus-2026-11-i:016"
+  ],
+  "06468f3a6e17c0802987161c": [
+   "claude-opus-2026-11-i:017"
+  ],
+  "a4885bbe0c56abfccdbfe4e1": [
+   "claude-opus-2026-11-i:018"
+  ],
+  "b3f08c8a63701a8b305546ef": [
+   "claude-opus-2026-11-i:019"
+  ],
+  "f2ded6367175c218fce73bc4": [
+   "claude-opus-2026-11-i:020"
+  ],
+  "7a0687da2c360bf2ad807362": [
+   "claude-opus-2026-11-i:021"
+  ],
+  "986d5e14c76882da8118c052": [
+   "claude-opus-2026-11-i:023"
+  ],
+  "c24e390b7678d43154fde82c": [
+   "claude-opus-2026-11-i:024"
+  ],
+  "db3b3e7dd3c1b3e461693485": [
+   "claude-opus-2026-11-i:025"
+  ],
+  "5fe6ddb583b95c1cae6584c0": [
+   "teamgen-b2-s1:101"
+  ],
+  "0e6c5f2d7130755ea7e1ee1f": [
+   "teamgen-b2-s1:102"
+  ],
+  "aa246aa41fcc7bdcfc0c5857": [
+   "teamgen-b2-s1:103"
+  ],
+  "27b1f3188e4dcd27a07dd075": [
+   "teamgen-b2-s1:104"
+  ],
+  "649ceab524304817eb77b503": [
+   "teamgen-b2-s1:105"
+  ],
+  "8ba9d26161f972c15808e777": [
+   "teamgen-b2-s1:106"
+  ],
+  "12557992b6395655c1d3149b": [
+   "teamgen-b2-s1:107"
+  ],
+  "7043ab71ee0d33b154c5b575": [
+   "teamgen-b2-s1:108"
+  ],
+  "791988eba605c78ec5460d52": [
+   "teamgen-b2-s1:109"
+  ],
+  "495cade13d7a2bb9f5999993": [
+   "teamgen-b2-s1:110"
+  ],
+  "2d2a266ec809b1522f6cf05a": [
+   "teamgen-b2-s1:111"
+  ],
+  "0a770cf555159083fae665a4": [
+   "teamgen-b2-s1:112"
+  ],
+  "7c5661cf74a1f927724dad7d": [
+   "teamgen-b2-s1:113"
+  ],
+  "ece63dd2eec82310fac3e84d": [
+   "teamgen-b2-s1:114"
+  ],
+  "18ac72444ccfe259ebe62c85": [
+   "teamgen-b2-s1:116"
+  ],
+  "fe274f7ba6102267c75a2465": [
+   "teamgen-b2-s1:117"
+  ],
+  "35aa36175f8277217cb51bd5": [
+   "teamgen-b2-s1:118"
+  ],
+  "e497c0328fc09de5c1940715": [
+   "teamgen-b2-s1:119"
+  ],
+  "d3068fe07ef5179ec3630e52": [
+   "teamgen-b2-s1:120"
+  ],
+  "d8967a5e6ae885272b3ad374": [
+   "teamgen-b2-s1:121"
+  ]
+ }
+}

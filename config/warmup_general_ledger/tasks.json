@@ -1,0 +1,11 @@
+{
+ "tasks": [
+  "Manage Accounting Calendars",
+  "Manage Primary Ledgers",
+  "Manage Chart of Accounts Value Set Values",
+  "Manage Journal Sources",
+  "Manage Journal Categories",
+  "Manage Secondary Ledgers"
+ ],
+ "about": "the General Ledger warm-up catalog slice (task names); the sandbox catalog is the full General_Ledger.json filtered to these tasks. The warm-up KEY is hub-only."
+}

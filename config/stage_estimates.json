@@ -1,0 +1,17 @@
+{
+ "about": "Claude total_tokens per AGENT stage, measured on batch 1 (ledger/tokens.jsonl, Agent-notification total_tokens). estimate = p90; the spend stop fires when a measured stage exceeds estimate x 1.2 (reviewer cost rule). Hub stages: audit_80 measured on the doubled audits (audit2_A/B).",
+ "source": "Adapter_CoreHR_claude-opus-2026-11-i ledger/tokens.jsonl, 26 Nov 2026",
+ "stages": {
+  "plan":         {"n": 25, "median": 171372, "estimate": 234896},
+  "write":        {"n": 16, "median": 118242, "estimate": 153003},
+  "complete":     {"n": 21, "median": 102275, "estimate": 123114},
+  "pass2":        {"n": 25, "median": 145783, "estimate": 176480},
+  "review":       {"n": 25, "median": 79304,  "estimate": 87824},
+  "sweep":        {"n": 25, "median": 77773,  "estimate": 95479},
+  "judge_review": {"n": 22, "median": 64487,  "estimate": 78177},
+  "audit_40":     {"n": 19, "median": 95120,  "estimate": 110454},
+  "audit_80":     {"n": 2,  "median": 229600, "estimate": 238219},
+  "coverage":     {"n": 20, "median": 85281,  "estimate": 94309}
+ },
+ "over_factor": 1.2
+}

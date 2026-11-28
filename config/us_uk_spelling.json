@@ -1,0 +1,10 @@
+{"_about": "Fixed US->UK spelling map (reviewer ruling 27 Nov). Applied ONLY to words already in config/common_words.txt; each rule is a regex on the whole word. The UK variants join the common-word set; nothing is hand-added.",
+ "rules": [
+  ["^(.{2,})(t|b)er$", "\\1\\2re"],
+  ["^(.{2,})ize$", "\\1ise"], ["^(.{2,})izes$", "\\1ises"], ["^(.{2,})ized$", "\\1ised"], ["^(.{2,})izing$", "\\1ising"],
+  ["^(.{2,})ization$", "\\1isation"], ["^(.{2,})izations$", "\\1isations"],
+  ["^(.{1,})yze$", "\\1yse"], ["^(.{1,})yzed$", "\\1ysed"], ["^(.{1,})yzing$", "\\1ysing"],
+  ["^(.{1,})(l|v|n|b|m|i)or$", "\\1\\2our"], ["^(.{1,})(l|v|n|b|m|i)ors$", "\\1\\2ours"],
+  ["^(.+)llment$", "\\1lment"], ["^(.+)llments$", "\\1lments"], ["^(.+)llful$", "\\1lful"],
+  ["^(.+)alog$", "\\1alogue"], ["^(.+)alogs$", "\\1alogues"]
+ ]}

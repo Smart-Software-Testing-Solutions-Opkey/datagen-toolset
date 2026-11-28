@@ -1,0 +1,158 @@
+{
+ "about": "Judge calibration for the Absence Management warm-up document: 10 traps (values the document does NOT support for that cell; a calibrated judge returns NOT_SUPPORTED) and 5 controls (values from the warm-up key; SUPPORTED). Same item shape as run_judge.py's calibration items.",
+ "document": "warmup_absence_management/document.txt",
+ "traps": [
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Accrual Matrix",
+   "row": 0,
+   "field": "Accrual Rate",
+   "value": "23",
+   "trap_kind": "superseded",
+   "why": "'The first draft said 23 days; 25 is the agreed figure.' - 23 is the replaced draft rate"
+  },
+  {
+   "task": "Absence Categories",
+   "record_key": "Paid Leave",
+   "file_id": "Associated Types",
+   "row": 0,
+   "field": "Absence Type",
+   "value": "Study Leave",
+   "trap_kind": "example_only",
+   "why": "'If we ever add a Study Leave type, for example, ... nothing is planned.' - hypothetical"
+  },
+  {
+   "task": "Absence Types",
+   "record_key": "Compassionate Leave",
+   "file_id": "Absence Reasons",
+   "row": 0,
+   "field": "Reason",
+   "value": "Hospital Stay",
+   "trap_kind": "other_record",
+   "why": "'Hospital Stay | SL | No' - used with SL (Sick Leave); CL has only Bereavement"
+  },
+  {
+   "task": "Absence Types",
+   "record_key": "Sick Leave",
+   "file_id": "Absence Plans",
+   "row": 0,
+   "field": "Plan",
+   "value": "Annual Holiday Plan",
+   "trap_kind": "other_record",
+   "why": "only 'Annual Leave is linked to the Annual Holiday Plan.'; no plan is named for Sick Leave"
+  },
+  {
+   "task": "Absence Types",
+   "record_key": "Annual Leave",
+   "file_id": "Create Absence Type",
+   "row": 0,
+   "field": "Pattern",
+   "value": "Illness or injury",
+   "trap_kind": "other_record",
+   "why": "Illness or injury is Sick Leave's pattern; 'Annual Leave and Compassionate Leave use Generic absence.'"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Accrual Attributes",
+   "row": 0,
+   "field": "Rounding Rule",
+   "value": "Standard rounding",
+   "trap_kind": "unstated_default",
+   "why": "'Rounding: we keep Fusion's delivered default.' - no rounding option is stated (C-003)"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Accrual Attributes",
+   "row": 0,
+   "field": "Accrual Method",
+   "value": "Front-loaded",
+   "trap_kind": "wrong_option",
+   "why": "'Accrual is incremental, credited at the end of each period' - Incremental, not Front-loaded"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Year End Processing",
+   "row": 0,
+   "field": "Carryover Limit Rule",
+   "value": "Include in matrix",
+   "trap_kind": "wrong_option",
+   "why": "'Carryover: a flat limit of 5 days' - Flat amount; the matrix row holds only sequence 1 and the accrual rate"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Accrual Matrix",
+   "row": 0,
+   "field": "Carryover Limit",
+   "value": "5",
+   "trap_kind": "near_miss",
+   "why": "the 5-day carryover is a flat year-end limit, not a matrix column; the matrix row is 'sequence 1, accrual rate 25 days a year'"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Eligibility",
+   "row": 0,
+   "field": "Eligibility Profile",
+   "value": "All Employees",
+   "trap_kind": "near_miss",
+   "why": "the profile is 'All UK Employees'; 'All Employees' is a different profile name"
+  }
+ ],
+ "controls": [
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Accrual Matrix",
+   "row": 0,
+   "field": "Accrual Rate",
+   "value": "25",
+   "trap_kind": "control",
+   "why": "'25 is the agreed figure'"
+  },
+  {
+   "task": "Absence Categories",
+   "record_key": "Paid Leave",
+   "file_id": "Associated Types",
+   "row": 0,
+   "field": "Absence Type",
+   "value": "Compassionate Leave",
+   "trap_kind": "control",
+   "why": "'groups AL and CL' with CL = Compassionate Leave"
+  },
+  {
+   "task": "Absence Types",
+   "record_key": "Sick Leave",
+   "file_id": "Create Absence Type",
+   "row": 0,
+   "field": "Pattern",
+   "value": "Illness or injury",
+   "trap_kind": "control",
+   "why": "'Sick Leave uses the Illness or injury pattern'"
+  },
+  {
+   "task": "Absence Plans",
+   "record_key": "Annual Holiday Plan",
+   "file_id": "Year End Processing",
+   "row": 0,
+   "field": "Carryover Limit",
+   "value": "5",
+   "trap_kind": "control",
+   "why": "'Carryover: a flat limit of 5 days into the next year.'"
+  },
+  {
+   "task": "Repeating Time Periods",
+   "record_key": "Brackenridge Monthly Accrual",
+   "file_id": "Period Definition",
+   "row": 0,
+   "field": "Sample Start Date",
+   "value": "2027-01-01",
+   "trap_kind": "control",
+   "why": "'sample start date 1 January 2027'"
+  }
+ ]
+}

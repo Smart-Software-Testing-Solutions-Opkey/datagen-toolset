@@ -1,0 +1,11 @@
+{
+ "tasks": [
+  "Manage Locations",
+  "Manage Departments",
+  "Manage Legal Entity HCM Information",
+  "Manage Legal Reporting Unit",
+  "Configure Seniority Dates",
+  "Manage Reference Data Sets"
+ ],
+ "about": "the warm-up catalog slice (task names); the sandbox catalog is the full Core_HR.json filtered to these tasks. The warm-up KEY is hub-only."
+}

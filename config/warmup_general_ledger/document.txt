@@ -1,0 +1,30 @@
+Brackenfield Timber Ltd - General Ledger Set-up Notes (v1.3, 2 December 2026)
+Prepared by the Finance Systems team for the Fusion GL build.
+
+1. Accounting calendar
+Calendar BT-FY = BT Fiscal Year: 12 monthly periods from 1 April 2027, plus one adjusting period at year end.
+An early draft proposed a 4-4-5 calendar; Finance chose monthly on 18 November, so the draft no longer applies.
+
+2. Ledger
+Primary ledger BT Sterling Ledger: currency GBP, BT Chart of Accounts, calendar BT-FY, accounting method Standard Accrual.
+Irish customers are invoiced in EUR, but the ledger currency stays GBP.
+We considered a secondary ledger for group reporting and decided against it; there will be no secondary ledger.
+
+3. Natural account values (value set BT_ACCOUNT)
+All 1xxx accounts are Asset accounts and all 4xxx accounts are Revenue accounts. Every value below is enabled.
+Value | Description | Notes
+1000 | Total Assets | parent of 1100 and 1200
+1100 | Cash at Bank |
+1200 | Trade Debtors |
+Page 1 of 2
+Natural account values (continued)
+Value | Description | Notes
+4100 | Sawn Timber Sales |
+4200 | Fencing Sales | called Fencing and Decking Sales in the draft
+5100 | Log Purchases | Expense
+A new product line would get its own account, for example 4300 Garden Building Sales; none is planned.
+
+4. Journal sources and categories
+Sources: Journal Upload (key BT_UPLOAD) and Payroll Interface (key BT_PAYROLL). Both sources require journal approval.
+Payroll Interface journals are frozen, except that import corrections are allowed. Journal Upload journals are not frozen.
+Categories: Accruals, Intercompany and Payroll. Only Payroll is excluded from manual journal entry.

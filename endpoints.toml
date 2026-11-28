@@ -1,0 +1,7 @@
+[endpoint]
+# plain-27B chat-completions URL (no key here: the key comes from $PREFILL_27B_KEY)
+url = ""
+model = ""
+max_in_flight_per_person = 2
+# all contributors together (perf is shared with prefill); persons x per-person cap must stay <= this
+max_in_flight_total = 12

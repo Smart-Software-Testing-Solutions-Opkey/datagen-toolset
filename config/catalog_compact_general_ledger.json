@@ -1,0 +1,8826 @@
+{
+"Manage Account Combinations": {
+"category": "Account Combinations",
+"sections": {
+"GL_BULK_COMBINATIONS_INT": {
+"multi": false,
+"fields": {
+"Chart of Accounts Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Segment1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment6": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment7": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment8": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment9": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment10": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment11": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment12": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment13": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment14": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment15": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment16": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment17": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment18": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment19": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment20": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment21": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment22": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment23": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment24": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment25": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment26": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment27": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment28": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment29": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment30": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Allow Posting": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"From Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"To Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Preserve Attributes": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Alternate Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Import Group Identifier": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"ATTRIBUTE_CATEGORY": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE6": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE7": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE8": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE9": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ATTRIBUTE10": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute Date 1": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Attribute Date 2": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Attribute Date 3": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Attribute Date 4": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Attribute Date 5": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Attribute Number 1": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Attribute Number 2": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Attribute Number 3": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Attribute Number 4": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Attribute Number 5": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Disabled By Feature": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"CVC"
+]
+},
+"Cross-Validation Combination End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Define Budget Scenarios": {
+"category": "Budget",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Accounting Scenario"
+]
+},
+"API Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Module": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Security enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Data Security Resource Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Length": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Minimum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Maximum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Uppercase only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Zero fill": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"Accounting Scenario"
+]
+},
+"Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Summary": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow Posting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow Budgeting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Account Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Third Party Control Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Reconcile": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Financial Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sort Order": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"External DataSource": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Business Unit": {
+"category": "Business Units",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Active": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Location": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Manager": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Default Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Assign Business Unit Business Function": {
+"category": "Business Units",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Business Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Below legal entity": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Legal Entity": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Business Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Payables Invoicing",
+"Payables Payment",
+"Billing and Revenue Management",
+"Customer Payments",
+"Service Request Management",
+"Collections Management",
+"Materials Management",
+"Customer Contract Management",
+"Project Accounting",
+"Procurement",
+"Requisitioning",
+"Receiving",
+"Expense Management",
+"Sales",
+"Procurement Contract Management",
+"Incentive Compensation",
+"Revenue Compliance and Accounting",
+"Lease Accounting"
+]
+},
+"Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Business Unit Set Assignment": {
+"category": "Business Units",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Business Unit": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Reference Data Object": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Reference Data Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Reference Data Set Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Accounting Calendars": {
+"category": "Calendars",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Period Frequency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Monthly",
+"Quarterly",
+"Weekly",
+"Yearly",
+"Other",
+"4/4/5",
+"4/5/4",
+"5/5/4",
+"4 Week"
+]
+},
+"Budgetary control only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Adjusting Period Frequency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Once at beginning of year and once at end of the year",
+"Once midyear and once at year end",
+"Once midyear and twice at year end",
+"Once at year end",
+"Twice at year end",
+"None",
+"Other",
+"Quarterly"
+]
+},
+"Number of Standard Periods": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Number of Adjusting Periods": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Number of Periods": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Format": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"MMMYY calendar year",
+"MMMYY fiscal year",
+"MMMYYYY calendar year",
+"MMMYYYY fiscal year",
+"MMYY calendar year",
+"MMYY fiscal year",
+"MMYYYY calendar year",
+"MMYYYY fiscal year",
+"Period numberYY calendar year",
+"Period numberYY fiscal year",
+"Period numberYYYY calendar year",
+"Period numberYYYY fiscal year",
+"YYMM calendar year",
+"YYMM fiscal year",
+"YYMMM calendar year",
+"YYMMM fiscal year",
+"YYYYMM calendar year",
+"YYYYMM fiscal year",
+"YYYYMMM calendar year",
+"YYYYMMM fiscal year"
+]
+},
+"Separator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"-",
+"/",
+"None"
+]
+},
+"User-Defined Prefix": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Period Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Year": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Period Number": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Quarter Number": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Adjusting Period": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Transaction Calendars": {
+"category": "Calendars",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Monday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Tuesday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Wednesday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Thursday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Friday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Saturday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Sunday Business Day Defaults": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Date": {
+"type": "date",
+"req": true,
+"tier": 3
+},
+"Day Of Week": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+]
+},
+"Business Day": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Account Hierarchies": {
+"category": "Chart of Account Hierarchies",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Summary Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Enabled Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Account Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"A",
+"E",
+"R",
+"O",
+"L",
+"C",
+"D"
+]
+},
+"Allow Posting Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Allow Budgeting Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Third Party Control Account": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N",
+"R",
+"SUPPLIER",
+"CUSTOMER"
+]
+},
+"Reconcile Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Financial Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description US": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description AR": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description CS": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description D": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description DK": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description E": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description EL": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description ESA": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description F": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description FRC": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description HR": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description HU": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description I": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description IS": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description IW": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description JA": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description KO": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description NL": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description LT": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description PL": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description PT": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description PTB": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description N": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description RO": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description RU": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description S": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description SF": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description SK": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description SL": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description TH": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description TR": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description ZHS": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description ZHT": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute6": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute7": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute8": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute9": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute10": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute11": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute12": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute13": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute14": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute15": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute16": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute17": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute18": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute19": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute20": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute21": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute22": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute23": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute24": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute25": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute26": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute27": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute28": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute29": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute30": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute31": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute32": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute33": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute34": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute35": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute36": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute37": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute38": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute39": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute40": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute41": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute42": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute43": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute44": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute45": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute46": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute47": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute48": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute49": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Attribute50": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Data Source": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description UK": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description ET": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description LV": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description VN": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Is Validated": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Tree Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Tree Version Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Tree Version Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Tree Version End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Parent30": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent29": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent28": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent27": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent26": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent25": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent24": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent23": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent22": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent21": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent20": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent19": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent18": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent17": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent16": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent15": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent14": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent13": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent12": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent11": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent10": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent9": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent8": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent7": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent6": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Parent1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Label Short Name": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Publish Account Hierarchies": {
+"category": "Chart of Account Hierarchies",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Chart of Accounts": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Hierarchy": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Hierarchy Version": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Publish": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Mappings": {
+"category": "Chart of Account Mappings",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Source Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Target Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Target Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Mapping Method": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Target Segment Value": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Source Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Target Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Target Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Condition": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Between",
+"Equal to",
+"Is a Last Descendant of"
+]
+},
+"From Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"To Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Version Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Node": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line2": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Target Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment1|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment1|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment1|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment2|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment2|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment2|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment3|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment3|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment3|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment4|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment4|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment4|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment5|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment5|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment5|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment6|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment6|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment6|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment7|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment7|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment7|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment8|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment8|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment8|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment9|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment9|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment9|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment10|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment10|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment10|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment11|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment11|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment11|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment12|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment12|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment12|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment13|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment13|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment13|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment14|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment14|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment14|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment15|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Source Account Filter|Segment15|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Source Account Filter|Segment15|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line3": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Target Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"First Source Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Second Source Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line4": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Target Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"First Source Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Second Source Segment": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Target Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"First Source Segment Condition": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Equal to"
+]
+},
+"First Source Segment From Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"First Source Segment To Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Second Source Segment Condition": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Equal to"
+]
+},
+"Second Source Segment From Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Second Source Segment To Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Value Sets": {
+"category": "Chart of Accounts",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Format Only",
+"Independent",
+"Dependent",
+"Subset",
+"Table"
+]
+},
+"Value Data Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Character",
+"Number",
+"Date",
+"Date Time"
+]
+},
+"Value Subtype": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Text",
+"Time (20:08)",
+"Time (20:08:08)",
+"Numeric digits only"
+]
+},
+"Maximum Length": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Precision": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Uppercase only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"YES",
+"NO"
+]
+},
+"Zero fill": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"YES",
+"NO"
+]
+},
+"Security enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"YES",
+"NO"
+]
+},
+"Minimum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Maximum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Independent Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"From Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled Flag Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"End Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Attributes Table Alias": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"WHERE Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ORDER BY Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Structures": {
+"category": "Chart of Accounts",
+"sections": {
+"Key Flexfields": {
+"multi": false,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"General Ledger"
+]
+}
+}
+},
+"Create Key Flexfield Structure": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Structure Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Delimiter": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"!",
+"*",
+"+",
+"-",
+".",
+":",
+"=",
+"^",
+"|",
+"~"
+]
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Create Key Flexfield Structure Segment": {
+"multi": true,
+"fields": {
+"Key Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Structure Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Sequence Number": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Short Prompt": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Width": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Blank",
+"Low",
+"High"
+]
+},
+"Column Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"SEGMENT1",
+"SEGMENT2",
+"SEGMENT3",
+"SEGMENT4",
+"SEGMENT5",
+"SEGMENT6",
+"SEGMENT7",
+"SEGMENT8",
+"SEGMENT9",
+"SEGMENT10",
+"SEGMENT11",
+"SEGMENT12",
+"SEGMENT13",
+"SEGMENT14",
+"SEGMENT15",
+"SEGMENT16",
+"SEGMENT17",
+"SEGMENT18",
+"SEGMENT19",
+"SEGMENT20"
+]
+},
+"Default Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Create Structure Segment Labels": {
+"multi": true,
+"fields": {
+"Key Flexfield Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Structure Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Segment Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Segment Label": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Manage Segment Labels": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Segment Label Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"BI Object Name": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Structure Instances": {
+"category": "Chart of Accounts",
+"sections": {
+"Key Flexfields": {
+"multi": false,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"General Ledger"
+]
+}
+}
+},
+"Create Structure Instance": {
+"multi": true,
+"fields": {
+"Key Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Structure Instance Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Dynamic combination creation allowed": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Shorthand alias enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Structure Code": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Segment Instances": {
+"multi": true,
+"fields": {
+"Key Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Structure Instance Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"SQL",
+"Constant"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Value Number": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Query Required": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Optional",
+"Selectively Required"
+]
+},
+"Tree Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Value Set Values": {
+"category": "Chart of Accounts",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Independent Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Summary Flag": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Allow Posting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Allow Budgeting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Account Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Miscellaneous",
+"Asset",
+"Budgetary credit",
+"Budgetary debit",
+"Expense",
+"Liability",
+"Owner's Equity",
+"Revenue"
+]
+},
+"Third Party Control Account": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Customer Control Account",
+"No",
+"Restrict GL Manual Journals",
+"Supplier Control Account",
+"Third Party Control Account"
+]
+},
+"Reconcile": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Financial Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Sort Order": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"External Data Source": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Close Monitor Setup": {
+"category": "Close Monitor",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Ledger or Ledger Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Manager": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Cross-Validation Rules": {
+"category": "Cross-Validation",
+"sections": {
+"GL_CROSS_VALIDATION_RULES_INT": {
+"multi": false,
+"fields": {
+"Chart of Accounts Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Action": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"INSERT",
+"DELETE"
+]
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"From Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"To Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Rule Error Message": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Condition Filter Segment Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Condition Filter Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Greater than",
+"Less than or equal to",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank",
+"Is a child of",
+"Is a descendant of",
+"Is a last descendant of",
+"Is a parent of",
+"Is an ancestor of",
+"Is a first ancestor of",
+"Is a sibling of"
+]
+},
+"Condition Filter Values": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Filter Segment Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Filter Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Greater than",
+"Less than or equal to",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank",
+"Is a child of",
+"Is a descendant of",
+"Is a last descendant of",
+"Is a parent of",
+"Is an ancestor of",
+"Is a first ancestor of",
+"Is a sibling of"
+]
+},
+"Validation Filter Values": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Reporting Currencies": {
+"category": "Currencies",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Currency Conversion Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Balance",
+"Journal",
+"Subledger"
+]
+},
+"Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Period Average Rate Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Period End Rate Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Revenue and Expense Translation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Period To Date - PTD",
+"Year To Date - YTD"
+]
+},
+"Owner's Equity Translation Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Period To Date - PTD",
+"Year To Date - YTD"
+]
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"First Opened Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Revaluation Basis": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Entered currency",
+"Primary ledger currency"
+]
+},
+"Enable journal approval": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line2": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Default Conversion Rate Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Retain Transaction Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Missing Conversion Rate": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Use last rate",
+"Report error"
+]
+},
+"Number of Days to Find Last Rate": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line3": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Retain Journal Creator from Source Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Journal Source": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Journal Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Convert Journals to This Reporting Currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line4": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Conversion Rate Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequencing By": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"",
+"No sequencing"
+]
+},
+"Enforce Document Sequencing|None": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Document Sequencing|Payables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Document Sequencing|Receivables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Data Access Sets": {
+"category": "Data Access",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Access Set Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Primary Balancing Segment Value",
+"Full Ledger"
+]
+},
+"Accounting Calendar": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Chart Of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"All Values": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Privilege": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Read Only",
+"Read and Write"
+]
+},
+"Segment Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Ledger or Ledger Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Tree Version Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Specific Value": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Single Value",
+"Parent Value"
+]
+}
+}
+}
+}
+},
+"Open First Period": {
+"category": "Data Access",
+"sections": {
+"Basic Options": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Data Access Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Ledger or Ledger Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Accounting Period": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage General Ledger Descriptive Flexfields": {
+"category": "General Ledger Additional Information",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Application": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"General Ledger"
+]
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment Separator": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"!",
+"*",
+"+",
+"-",
+".",
+":",
+"=",
+"^",
+"|",
+"~"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Context": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Global Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Global Segment API Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Table Column": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Global Segment Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequence Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Size": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Height": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Checked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unchecked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Low",
+"High"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"SQL",
+"Constant"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line2": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Context Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Context Segment Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"API Context Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Table Column": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Prompt": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequence Number": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Display Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Size": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Height": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Checked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unchecked Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Range Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Low",
+"High"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Constant",
+"SQL"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line3": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Segment Label Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"BI Object Name": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line4": {
+"multi": true,
+"fields": {
+"Flexfield Code": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Application Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"General Ledger"
+]
+},
+"Definition Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Instruction Help Text": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Check Box",
+"Drop-down List",
+"Hidden",
+"Inline Search",
+"List of Values",
+"Pop-up List of Values",
+"Radio Button Group",
+"Static URL",
+"Text Area",
+"Text Box"
+]
+},
+"Display Width": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Required": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Constant",
+"SQL"
+]
+},
+"Default Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Read-only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"BI Enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Administrator Profile Values": {
+"category": "General Ledger Profiles",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Profile Option Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Profile Level": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Product Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"User Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Profile Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Value Sets": {
+"category": "GL Common Value Sets",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Module Key": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Validation Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Format Only",
+"Independent",
+"Dependent",
+"Subset",
+"Table"
+]
+},
+"Value Data Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Character",
+"Number",
+"Date",
+"Date Time"
+]
+},
+"Value Subtype": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Text",
+"Translated Text",
+"Time (20:08)",
+"Time (20:08:08)",
+"Numeric digits only"
+]
+},
+"Maximum Length": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Precision": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Scale": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Uppercase only": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Zero fill": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Minimum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Minimum Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Minimum Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Maximum Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Maximum Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Maximum Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Independent Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"From Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled Flag Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"End Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Attributes Table Alias": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"WHERE Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ORDER BY Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Translated Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Independent Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Independent Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Value Number": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Value Timestamp": {
+"type": "DateTime",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Sort Order": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Summary Flag": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow Posting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Allow Budgeting": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Account Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Miscellaneous",
+"Asset",
+"Budgetary credit",
+"Budgetary debit",
+"Expense",
+"Liability",
+"Owner's Equity",
+"Revenue"
+]
+},
+"Third Party Control Account": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Customer Control Account",
+"No",
+"Restrict GL Manual Journals",
+"Supplier Control Account",
+"Third Party Control Account"
+]
+},
+"Reconcile": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"",
+"Yes",
+"No"
+]
+},
+"Financial Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"External Data Source": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Create Implementation Users": {
+"category": "ImplementationUsers",
+"sections": {
+"User Information": {
+"multi": false,
+"fields": {
+"User Category": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"First Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Last Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Email": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"User Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Password": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Active": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Roles": {
+"multi": true,
+"fields": {
+"User Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Role": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Role Code": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Journal Categories": {
+"category": "Journal Categories and Reversal Setups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Category Key": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Exclude from Manual Journal Entry": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage Journal Reversal Criteria Sets": {
+"category": "Journal Categories and Reversal Setups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Category": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Reversal Method": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Switch Debit Or Credit",
+"Change Sign"
+]
+},
+"Reversal Period": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"No Default",
+"Next Period",
+"Same Period",
+"Same Day",
+"Next Nonadjusting Period",
+"Next Day"
+]
+},
+"Reversal Date": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"First Day",
+"Last Day",
+"Next Day",
+"Blank"
+]
+},
+"Automatic Reversal Option": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"None",
+"Reverse and Post Automatically",
+"Reverse Automatically"
+]
+}
+}
+}
+}
+},
+"Manage Journal Sources": {
+"category": "Journal Sources and Autopost Setups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Freeze Journals": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Partial allow import correction only",
+"Yes",
+"No"
+]
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Source Key": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Import Journal References": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Require Journal Approval": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Import Using Key": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Accounting Date Rule": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Roll Date",
+"Leave Alone",
+"Fail"
+]
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit Journal to Single Currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Manage AutoPost Criteria Sets": {
+"category": "Journal Sources and Autopost Setups",
+"sections": {
+"Autopost Set Name": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Use Batch Creator as Approval Submitter": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Process All Criteria": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Number of Criteria to Process": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Number of Days Before Submission Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Number of Days After Submission Date": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Autopost Criteria Set Details": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Priority": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Ledger or Ledger Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Source": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Category": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Accounting Period": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Balance Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Actual",
+"Encumbrance",
+"All"
+]
+}
+}
+}
+}
+},
+"Manage General Ledger Profile Options": {
+"category": "Ledger Profiles",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Profile Option Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Profile Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Product Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"User Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Profile Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Chart of Accounts Synchronization with DRM": {
+"category": "Ledger Profiles",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Profile Option Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Profile Level": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Product Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"User Name": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Profile Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Primary Ledgers": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Accounting Calendar": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"LAK - Kip",
+"LBP - Lebanese Pound",
+"OMR - Rial Omani",
+"PAB - Balboa",
+"PEI - Inti",
+"PEN - Nuevo Sol",
+"PGK - Kina",
+"PHP - Philippine Peso",
+"PKR - Pakistan Rupee",
+"PLN - Zloty",
+"PTE - Portuguese Escudo",
+"PYG - Guarani",
+"QAR - Qatari Rial",
+"ROL - Leu",
+"RON - New Romanian Leu",
+"RSD - Serbian Dinar",
+"RUB - Russian Ruble",
+"RUR - Russian Ruble (old)",
+"RWF - Rwanda Franc",
+"SAR - Saudi Riyal",
+"SBD - Solomon Islands Dollar",
+"SCR - Seychelles Rupee",
+"SDD - Sudanese Dinar",
+"SDG - Sudanese Pound",
+"SDP - Sudanese Pound (old)",
+"SEK - Swedish Krona",
+"SGD - Singapore Dollar",
+"SHP - Saint Helena Pound",
+"SIT - Tolar",
+"SKK - Slovak Koruna",
+"SLL - Leone",
+"SOS - Somali Shilling",
+"SRD - Suriname Dollar",
+"SRG - Suriname Guilder",
+"GEK - Georgian Coupon",
+"GEL - Lari",
+"GHC - Ghana Cedi (old)",
+"GHS - Ghana Cedi",
+"GIP - Gibraltar Pound",
+"GMD - Dalasi",
+"... 219 more (any exact catalog option; the validator checks)"
+]
+},
+"Accounting Method": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Specify Ledger Options": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"First Opened Period": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Number of Future Enterable Periods": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Accounting Method": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Journal Language": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Albanian",
+"American English",
+"Arabic",
+"Brazilian Portugese",
+"British English",
+"Bulgarian",
+"Canadian French",
+"Catalan",
+"Croatian",
+"Czech",
+"Danish",
+"Dutch",
+"Egyptian",
+"Finnish",
+"French",
+"German",
+"Greek",
+"Hebrew",
+"Hungarian",
+"Icelandic",
+"Italian",
+"Japanese",
+"Korean",
+"Latin American Spanish",
+"Lithuanian",
+"Norwegian",
+"Polish",
+"Portugese",
+"Romanian",
+"Russian",
+"Simplified Chinese",
+"Slovak",
+"Slovanian",
+"Spanish",
+"Swedish",
+"Thai",
+"Traditional Chinese",
+"Turkish",
+"Vietnamese"
+]
+},
+"Retained Earnings Account": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Cumulative Translation Adjustment Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Net Closing Balance Journal": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Period End Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Default Period Average Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Track Revaluation Gain or Loss by Multiple Segments": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Prevent General Ledger Period Closure When Open Subledger Periods Exist": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable Suspense|General Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable Suspense|Subledger Accounting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Suspense Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Entered Currency Balancing Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balancing Threshold Percent": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Balancing Threshold Amount": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Require manually entered journals balance by currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable journal and manual subledger entry approval": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Notify when prior period journal is entered": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow mixed statistical and monetary journals": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Validate reference date": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Limit a journal to a single currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Separate journals by accounting date during journal import": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable Reconciliation": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable intercompany accounting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Journal Reversal Criteria Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Run AutoReverse after open period": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Synchronize Reversals Between Primary and Secondary Ledgers": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable average balances": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Include income statement accounts": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Net Income Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Transaction Calendar": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Limit posting to journals with dates on or before cutoff": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Cutoff Accounting Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Time Zone": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"",
+"(UTC-11:00) Pago Pago - Samoa Time (ST)",
+"(UTC-10:00) Honolulu - Hawaii Time (HT)",
+"(UTC-09:00) Alaska Time (AKT)",
+"(UTC-08:00) Los Angeles - Pacific Time (PT)",
+"(UTC-07:00) Phoenix - Mountain Time (MT)",
+"(UTC-07:00) Denver - Mountain Time (MT)",
+"(UTC-06:00) Regina - Central Time (CT)",
+"(UTC-06:00) Chicago - Central Time (CT)",
+"(UTC-05:00) Indianapolis, Indiana - Eastern Time (ET)",
+"(UTC-05:00) New York - Eastern Time (ET)",
+"(UTC-04:00) Canada Atlantic Time (AT)",
+"(UTC-04:00) Santiago - Chile Time (CLT)",
+"(UTC-03:30) St Johns - Newfoundland Time (NT)",
+"(UTC-03:00) Godthab - Western Greenland Time (WGT)",
+"(UTC-03:00) Sao Paulo - Brasilia Time (BRT)",
+"(UTC-02:00) Noronha - Fernando de Noronha Time (FNT)",
+"(UTC+00:00) London - Greenwich Mean Time (GMT)",
+"(UTC+00:00) Coordinated Universal Time (UTC)",
+"(UTC+01:00) Belgrade - Central European Time (CET)",
+"(UTC+01:00) Rome - Central European Time (CET)",
+"(UTC+01:00) Tunis - Central European Time (CET)",
+"(UTC+01:00) Warsaw - Central European Time (CET)",
+"(UTC+02:00) Amman - Eastern European Time (EET)",
+"(UTC+02:00) Beirut - Eastern European Time (EET)",
+"(UTC+02:00) Cairo - Egypt Time (ET)",
+"(UTC+02:00) Damascus - Eastern European Time (EET)",
+"(UTC+03:00) Istanbul - Turkey (TRT)",
+"(UTC+02:00) Jerusalem - Israel Time (IT)",
+"(UTC+02:00) Tripoli - Eastern European Time (EET)",
+"(UTC+03:00) Baghdad - Arabia Time (AT)",
+"(UTC+03:00) Nairobi - Eastern African Time (EAT)",
+"(UTC+03:00) Riyadh - Arabia Time (AT)",
+"(UTC+03:30) Tehran - Iran Time (IRT)",
+"(UTC+04:00) Dubai - Gulf Time (GT)",
+"(UTC+03:00) Moscow - Moscow Time (MSK)",
+"(UTC+05:30) Kolkata - India Time (IT)",
+"(UTC+05:45) Kathmandu - Nepal Time (NPT)",
+"(UTC+06:00) Almaty - Alma-Ata Time (ALMT)",
+"(UTC+06:00) Dhaka - Bangladesh Time (BDT)",
+"... 16 more (any exact catalog option; the validator checks)"
+]
+},
+"Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Sequencing By|Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Sequencing By|Legal Entity": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"No sequencing": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Document Sequencing|Payables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Document Sequencing|Receivables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Chronological Order on Document Accounting Date|Payables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enforce Chronological Order on Document Accounting Date|Receivables": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Assign Legal Entities": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Legal Entity": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Assign Balancing Segment Values to Legal Entities": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Legal Entity": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Company Value": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Assign Balancing Segment Values to Ledger": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Primary Balancing Segment": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Review and Submit Accounting Configuration": {
+"category": "Ledgers",
+"sections": {
+"Scope": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Ledger Sets": {
+"category": "Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Accounting Calendar": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Default Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Ledger or Ledger Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Legal Addresses": {
+"category": "Legal Entities",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Country": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Antigua and Barbuda",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"American Samoa",
+"Netherlands Antilles",
+"Aruba",
+"Ecuador",
+"Aland Islands",
+"Viet Nam",
+"Bosnia and Herzegovina",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Saint Barthelemy",
+"Bermuda",
+"Bhutan",
+"Saint Helena, Ascension and Tristan da Cunha",
+"Bolivia",
+"New Caledonia",
+"Bouvet Island",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Bulgaria",
+"Burundi",
+"... 235 more (any exact catalog option; the validator checks)"
+]
+},
+"Address line 1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Address line 2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Address line 3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Address line 4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Postal code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"City": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"County": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"State": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Province": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Additional address attribute 2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Additional address attribute 3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Phonetic address": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Building": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Floor": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Additional address attribute 1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Time Zone": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Legal Jurisdictions": {
+"category": "Legal Entities",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Territory": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Aland Islands",
+"Faroe Islands",
+"France",
+"Metropolitan France",
+"Gabon",
+"Great Britain",
+"Grenada",
+"Georgia",
+"French Guiana",
+"Ghana",
+"Korea, Democratic People's Republic of",
+"Lao People's Democratic Republic",
+"North Macedonia",
+"Macao",
+"Korea, Republic of",
+"Belarus",
+"Cocos (Keeling) Islands",
+"Cote d'Ivoire",
+"Colombia",
+"Denmark",
+"Falkland Islands (Malvinas)",
+"Micronesia, Federated States of",
+"South Georgia and the South Sandwich Islands",
+"Heard Island and McDonald Islands",
+"Croatia",
+"Iran, Islamic Republic of",
+"Tanzania, United Republic of",
+"United States Minor Outlying Islands",
+"Virgin Islands, British",
+"Wallis and Futuna",
+"Congo, The Democratic Republic of the",
+"Timor-Leste",
+"Guernsey",
+"Isle of Man",
+"Saint Barthelemy",
+"Montenegro",
+"Serbia",
+"New Zealand",
+"Saint Pierre and Miquelon",
+"Svalbard and Jan Mayen",
+"... 251 more (any exact catalog option; the validator checks)"
+]
+},
+"Legislative Category": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Commercial law",
+"Company law",
+"Federal tax",
+"Foreign trade",
+"Payroll Tax",
+"AHV-AVS",
+"BUR",
+"BVG-LPP",
+"FAK-CAF",
+"KTG-AMC",
+"QST-IS",
+"ST-I",
+"UID-BFS",
+"UID-EHRA",
+"UVGZ-LAAC",
+"UVG-LAA",
+"Enterprise annuity",
+"Public housing fund",
+"Supplementary public housing fund",
+"Company Registration",
+"Disability insurance",
+"Employment insurance",
+"HMRC",
+"Provincial medical",
+"Revenue - Tax and PRSI",
+"Employee State Insurance",
+"Labour Welfare Fund",
+"Professional Tax",
+"Local tax",
+"Provident Fund",
+"Provincial tax",
+"Social insurance",
+"Unemployment insurance",
+"Wage Tax",
+"Workers compensation",
+"Income tax",
+"National Pension Scheme",
+"Statistical",
+"Transaction tax"
+]
+},
+"Identifying": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Legal Entity Registration Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"BIN",
+"Legal Entity Registration Number",
+"IU Registration Number",
+"CEGSZAM",
+"CH-NUMBER",
+"CNPJ",
+"Company Number",
+"Corporate Business Number",
+"Corporate Identification Number",
+"EG Company Registration Number",
+"IT Company Registration Number",
+"PT Company Registration Number",
+"SE Company Registration Number",
+"ZA Company Registration Number",
+"CRR",
+"CUIT",
+"CVR Number",
+"EIN or TIN",
+"Employer Number",
+"Fiscal Code",
+"Firmenbuchnummer",
+"FN",
+"GOSI Number",
+"AHV-AVS Customer ID",
+"BUR Number",
+"BVG-LPP Customer ID",
+"FAK-CAF Customer ID",
+"KTG-AMC Customer ID",
+"ST-QST-I-IS Customer ID",
+"UID-BFS Number",
+"UID-EHRA Number",
+"UVGZ-LAAC Customer ID",
+"UVG-LAA Customer ID",
+"CBR Number",
+"Tax District Reference",
+"Civil Identifier",
+"Social Insurance Number",
+"IE",
+"Importer Exporter Code or Export Inspection Council",
+"IM",
+"... 30 more (any exact catalog option; the validator checks)"
+]
+},
+"Legal Reporting Unit Registration Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"CNPJ",
+"Legal Reporting Unit Registration Number",
+"CRR",
+"CUIT",
+"ABN",
+"Client Reference Number",
+"BUR Number",
+"Standard Company Number",
+"EIN or TIN",
+"PAYE Scheme",
+"Employer Tax File Number",
+"Employer PAYE Reference",
+"ESI Employer Number",
+"LWF Employer Number",
+"PF Establishment Number",
+"PT Registration Number",
+"TAN Number",
+"Social Security Employer Identifier",
+"Tax Registration Number",
+"CPF Submission Number",
+"Tax Reference Number",
+"IE",
+"IM",
+"CO NIT",
+"VE NIT",
+"NPS Registration Number",
+"National Registry of Legal Entities",
+"Superintendence of the Manaus Free Zone",
+"Commercial company register ID for Brazil",
+"Employer Account Number",
+"Quebec Identification Number",
+"RFC",
+"RIF",
+"RUC",
+"RUT",
+"SIRET"
+]
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Territory": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"Faroe Islands",
+"France",
+"Metropolitan France",
+"Gabon",
+"Great Britain",
+"Grenada",
+"Georgia",
+"French Guiana",
+"Ghana",
+"Korea, Democratic People's Republic of",
+"Lao People's Democratic Republic",
+"North Macedonia",
+"Macao",
+"Korea, Republic of",
+"Belarus",
+"Cocos (Keeling) Islands",
+"Cote d'Ivoire",
+"Colombia",
+"Denmark",
+"Falkland Islands (Malvinas)",
+"Micronesia, Federated States of",
+"South Georgia and the South Sandwich Islands",
+"Heard Island and McDonald Islands",
+"Croatia",
+"Iran, Islamic Republic of",
+"Tanzania, United Republic of",
+"United States Minor Outlying Islands",
+"Virgin Islands, British",
+"Wallis and Futuna",
+"Congo, The Democratic Republic of the",
+"Timor-Leste",
+"Guernsey",
+"Isle of Man",
+"Saint Barthelemy",
+"Montenegro",
+"Serbia",
+"New Zealand",
+"Saint Pierre and Miquelon",
+"Svalbard and Jan Mayen",
+"Sao Tome and Principe",
+"... 250 more (any exact catalog option; the validator checks)"
+]
+},
+"Legislative Category": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true,
+"options": [
+"Commercial law",
+"Company law",
+"Federal tax",
+"Foreign trade",
+"Payroll Tax",
+"AHV-AVS",
+"BUR",
+"BVG-LPP",
+"FAK-CAF",
+"KTG-AMC",
+"QST-IS",
+"ST-I",
+"UID-BFS",
+"UID-EHRA",
+"UVGZ-LAAC",
+"UVG-LAA",
+"Enterprise annuity",
+"Public housing fund",
+"Supplementary public housing fund",
+"Company Registration",
+"Disability insurance",
+"Employment insurance",
+"HMRC",
+"Provincial medical",
+"Revenue - Tax and PRSI",
+"Employee State Insurance",
+"Labour Welfare Fund",
+"Professional Tax",
+"Local tax",
+"Provident Fund",
+"Provincial tax",
+"Social insurance",
+"Unemployment insurance",
+"Wage Tax",
+"Workers compensation",
+"Income tax",
+"National Pension Scheme",
+"Statistical",
+"Transaction tax"
+]
+},
+"Legal Function": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Salary Annual Declaration",
+"Generate Intercompany Invoice",
+"Incoming Tax Control",
+"State Incoming Tax Control"
+]
+}
+}
+}
+}
+},
+"Manage Legal Entity": {
+"category": "Legal Entities",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Country": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Afghanistan",
+"Antigua and Barbuda",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Anguilla",
+"Antarctica",
+"Argentina",
+"Armenia",
+"American Samoa",
+"Netherlands Antilles",
+"Aruba",
+"Ecuador",
+"Aland Islands",
+"Viet Nam",
+"Bosnia and Herzegovina",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Saint Barthelemy",
+"Bermuda",
+"Bhutan",
+"Saint Helena, Ascension and Tristan da Cunha",
+"Bolivia",
+"New Caledonia",
+"Bouvet Island",
+"Botswana",
+"Brazil",
+"British Indian Ocean Territory",
+"British Virgin Islands",
+"Burkina Faso",
+"Bulgaria",
+"Burundi",
+"... 235 more (any exact catalog option; the validator checks)"
+]
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Legal Entity Identifier": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Legal Address": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Place of Registration": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Payroll statutory unit": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Legal employer": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Payroll Statutory Units": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Legal Entity Registration Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Legal Reporting Unit Registration Code": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Locations": {
+"category": "Locations",
+"sections": {
+"Location Details": {
+"multi": false,
+"fields": {
+"Location Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Status": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+},
+"Country": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Postal Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Address Line 1": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Address Line 2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"City": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"State": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"County": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Location Extra Information": {
+"multi": true,
+"fields": {
+"Effective Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Location Set": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Code": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+}
+}
+}
+}
+},
+"Manage Standard Lookups": {
+"category": "Lookups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Module Key": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Lookup Configuration Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"System",
+"User",
+"Extension"
+]
+},
+"REST Access Secured": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Anonymous",
+"Authenticated",
+"Secure"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Lookup Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Sequence": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tag": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Common Lookups": {
+"category": "Lookups",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Module Key": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Lookup Configuration Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"System",
+"User",
+"Extension"
+]
+},
+"REST Access Secured": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Anonymous",
+"Authenticated",
+"Secure"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Lookup Type": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Lookup Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Display Sequence": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Start Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Meaning": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tag": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Conversion Rate Types": {
+"category": "Rates",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Cross Rate Pivot Currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Belarusian Ruble",
+"Belize Dollar",
+"Canadian Dollar",
+"Franc Congolais",
+"WIR Euro",
+"Swiss Franc",
+"WIR Franc",
+"Unidad de Fomento",
+"Chilean Peso",
+"Yuan Renminbi",
+"Colombian Peso",
+"Unidad de Valor Real",
+"Costa Rican Colon",
+"Koruna",
+"Cuban Peso",
+"Cape Verde Escudo",
+"Cyprus Pound",
+"Czech Koruna",
+"Deutsche Mark",
+"Djibouti Franc",
+"Danish Krone",
+"Dominican Peso",
+"Algerian Dinar",
+"Sucre",
+"Unidad de Valor Constante (UVC)",
+"Kroon",
+"Egyptian Pound",
+"Nakfa",
+"Convertible Peseta Accounts",
+"Spanish Peseta",
+"Ethiopian Birr",
+"Euro",
+"Markka",
+"Fiji Dollar",
+"Falkland Islands Pound",
+"French Franc",
+"Pound Sterling",
+"Georgian Coupon",
+"Lari",
+"Ghana Cedi (old)",
+"... 216 more (any exact catalog option; the validator checks)"
+]
+},
+"Enforce Inverse Relationship": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Allow Cross Rates Override": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+},
+"Enable Cross Rates": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Y",
+"N"
+]
+}
+}
+}
+}
+},
+"Manage Daily Rates": {
+"category": "Rates",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"From Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"To Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"From Conversion Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"To Conversion Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Conversion Rate": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Conversion Rate Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Historical Rates": {
+"category": "Rates",
+"sections": {
+"GL_HISTORICAL_RATES_INT": {
+"multi": false,
+"fields": {
+"Ledger": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Action": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"INSERT",
+"DELETE"
+]
+},
+"Segment 1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 6": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 7": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 8": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 9": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 10": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 11": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 12": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 13": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 14": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 15": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 16": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 17": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 18": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 19": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 20": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 21": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 22": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 23": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 24": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 25": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 26": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 27": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 28": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 29": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Segment 30": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Accounting Period": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Target Currency": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Value Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"AMOUNT",
+"RATE"
+]
+},
+"Credit Amount or Rate": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Roll Forward": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"YES",
+"NO"
+]
+},
+"Descriptive Flexfield Category": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Descriptive Flexfield Segment 1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Descriptive Flexfield Segment 2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Descriptive Flexfield Segment 3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Descriptive Flexfield Segment 4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Descriptive Flexfield Segment 5": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Reference Data Sets": {
+"category": "Reference Data Sets",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Set Code": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Set Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Set Assignments for Set Determinant Type": {
+"category": "Reference Data Sets",
+"sections": {
+"HEADER": {
+"multi": false,
+"fields": {
+"Determinant Value": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Reference Group Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Set Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Revaluations": {
+"category": "Revaluations",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Conversion Rate Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Days to Roll Forward": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Unrealized Gain Account": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Unrealized Loss Account": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Income Statement Accounts Basis": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"PTD",
+"YTD"
+]
+},
+"Post automatically": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Account Filters|Segment1|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment1|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment1|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment2|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment2|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment2|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment3|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment3|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment3|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment4|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment4|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment4|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment5|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment5|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment5|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment6|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment6|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment6|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment7|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment7|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment7|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment8|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment8|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment8|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment9|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment9|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment9|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment10|Operator": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Starts with",
+"Ends with",
+"Equals",
+"Does not equal",
+"Less than",
+"Less than or equal to",
+"Greater than",
+"Greater than or equal to",
+"Between",
+"Not between",
+"Contains",
+"Does not contain",
+"Is blank",
+"Is not blank"
+]
+},
+"Account Filters|Segment10|Value1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Account Filters|Segment10|Value2": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Secondary Ledgers": {
+"category": "Secondary Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Chart of Accounts": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Accounting Calendar": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Currency": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Accounting Method": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Data Conversion Level": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Adjustment Only",
+"Balance",
+"Journal",
+"Subledger"
+]
+}
+}
+}
+}
+},
+"Specify Ledger Options for Secondary Ledgers": {
+"category": "Secondary Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Secondary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"First Opened Period": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Number of Future Enterable Periods": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Accounting Method": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Journal Language": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Retained Earnings Account": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Cumulative Translation Adjustment Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Net Closing Balance Journal": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Period End Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Default Period Average Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Enable Suspense|General Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable Suspense|Subledger Accounting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Default Suspense Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Rounding Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Entered Currency Balancing Account": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Balancing Threshold Percent": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Balancing Threshold Amount": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Require manually entered journals balance by currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable journal and manual subledger entry approval": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Notify when prior period journal is entered": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Allow mixed statistical and monetary journals": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Validate reference date": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Limit a journal to a single currency": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Separate journals by accounting date during journal import": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable Reconciliation": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Enable intercompany accounting": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Journal Reversal Criteria Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Run AutoReverse after open period": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Period": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Date": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Conversion Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Sequencing By|Ledger": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Sequencing By|Legal Entity": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"No sequencing": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+}
+}
+},
+"Complete Primary to Secondary Ledger Mapping": {
+"category": "Secondary Ledgers",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Secondary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Secondary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Source Representation": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Default Conversion Rate Type": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Retain Transaction Rate Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Missing Conversion Rate": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Number of Days to Find Last Rate": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Post Journals Automatically from Source Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Retain Journal Creator from Source Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line1": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Secondary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Journal Source": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Journal Category": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Transfer Journals to This Secondary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+}
+}
+},
+"Line2": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Secondary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Replicate journals by primary balancing segment values": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Tree Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Tree Version": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+},
+"Line3": {
+"multi": true,
+"fields": {
+"Primary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Secondary Ledger": {
+"type": "String",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Value Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"All values",
+"Parent Value",
+"Single Value"
+]
+},
+"Primary Balancing Segment Value": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Review and Submit Accounting Configuration for Secondary Ledgers": {
+"category": "Secondary Ledgers",
+"sections": {
+"Scope": {
+"multi": false,
+"fields": {
+"Primary Ledger": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Segment Value Security Rules": {
+"category": "Segment Value Security",
+"sections": {
+"Create Value Set": {
+"multi": false,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Module": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Validation Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Format Only",
+"Independent",
+"Dependent",
+"Subset",
+"Table"
+]
+},
+"Value Data Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Character",
+"Number",
+"Date",
+"Date Time"
+]
+},
+"Security enabled": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No",
+"Yes"
+]
+},
+"Data Security Resource Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Subtype": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Text",
+"Numeric digits only",
+"Time (20:08)",
+"Time (20:08:08)",
+"Translated text"
+]
+},
+"Maximum Length": {
+"type": "Integer",
+"req": true,
+"tier": 3
+},
+"Precision": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Scale": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Minimum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Maximum Value": {
+"type": "Integer",
+"req": false,
+"tier": 3
+},
+"Date Minimum Value": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Date Maximum Value": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Date Time Minimum Value": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Date Time Maximum Value": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Uppercase only": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No",
+"Yes"
+]
+},
+"Zero fill": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No",
+"Yes"
+]
+},
+"Independent Value Set|Value Set Code": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"FROM Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Attributes Table Alias": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value Column Length": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description Column Length": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Type": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ID Column Length": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Enabled Flag Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"End Date Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"WHERE Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"ORDER BY Clause": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Create Database Resource Condition": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Display Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Condition Type": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Filter",
+"SQL predicate"
+]
+},
+"Sql Predicate": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Match": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"All",
+"Any"
+]
+}
+}
+},
+"Conditions": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Column Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Operators": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"No",
+"Yes"
+]
+},
+"Operator": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Value": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Select Tree Node": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Column Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Operator": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Tree Structure": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Active Tree Version": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Tree Node": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Specify primary keys",
+"Select from hierarchy"
+]
+},
+"Primary Key1": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Primary Key2": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Primary Key3": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Primary Key4": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Primary Key5": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Node": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Data Source": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"General Information": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"link": true
+},
+"Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Role Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Start Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"End Date": {
+"type": "Date",
+"req": false,
+"tier": 3
+},
+"Module": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Role": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Role Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Application": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+},
+"Rule": {
+"multi": true,
+"fields": {
+"Value Set Code": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Role Name": {
+"type": "String",
+"req": false,
+"tier": 3,
+"link": true
+},
+"Row Set": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Single Value",
+"Multiple Values",
+"All Values"
+]
+},
+"Row": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Condition": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Statistical Units of Measure": {
+"category": "Statistical Units of Measure",
+"sections": {
+"Create Statistical Unit of Measure": {
+"multi": false,
+"fields": {
+"Chart of Accounts": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Account": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Description": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Unit Of Measure": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Users": {
+"category": "Users and Data Access",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"Last Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"First Name": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Middle Names": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Title": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Doctor",
+"Miss",
+"Mr.",
+"Mrs.",
+"Ms."
+]
+},
+"Email": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Hire Date": {
+"type": "Date",
+"req": true,
+"tier": 3
+},
+"Phone": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Work Mobile Phone": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Work Fax": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"User Name": {
+"type": "String",
+"req": true,
+"tier": 3
+},
+"Active": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Active",
+"Inactive"
+]
+},
+"Link user account": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Send user name and password": {
+"type": "Dropdown",
+"req": false,
+"tier": 3,
+"options": [
+"Yes",
+"No"
+]
+},
+"Person Type": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Legal Employer": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Business Unit": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Job": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Grade": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Department": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Location": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Mail Stop": {
+"type": "String",
+"req": false,
+"tier": 3
+},
+"Manager": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Resource Role": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Reporting Manager": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+},
+"Organization": {
+"type": "Dropdown",
+"req": false,
+"tier": 3
+}
+}
+}
+}
+},
+"Manage Data Access for Users": {
+"category": "Users and Data Access",
+"sections": {
+"Header": {
+"multi": false,
+"fields": {
+"User Name": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Role": {
+"type": "Dropdown",
+"req": true,
+"tier": 3
+},
+"Security Context": {
+"type": "Dropdown",
+"req": true,
+"tier": 3,
+"options": [
+"Academic Organization",
+"Academic Organization by Campus",
+"Asset book",
+"Award Organization Hierarchy",
+"Business unit",
+"Campus",
+"Control budget",
+"Cost organization",
+"Data access set",
+"Intercompany organization",
+"Ledger",
+"Legal entity",
+"Manufacturing plant",
+"Project organization classification",
+"Reference data set",
+"Inventory organization"
+]
+},
+"Security Context Value": {
+"type": "String",
+"req": true,
+"tier": 3
+}
+}
+}
+}
+}
+}
