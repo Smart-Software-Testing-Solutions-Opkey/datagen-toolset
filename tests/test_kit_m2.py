@@ -322,3 +322,16 @@ def test_reopen_archives_stale_downstream_state_and_failed_collect_keeps_sandbox
     assert not os.path.exists(os.path.join(KP.WORK, "reconcile", "101"))
     arch = os.path.join(KP.WORK, "_superseded", "validate_101_v1")
     assert os.path.exists(os.path.join(arch, "reconcile", "judge_queue.json")) and os.path.exists(os.path.join(arch, "checks", "judge.json"))
+
+
+def test_hub_clear_with_fix_seeds_a_fix_attempt_on_the_existing_plan(env):
+    """Reviewer ruling 29 Nov (file 422): `clear --reopen plan --fix "<order>"` re-opens the planner as a FIX of its own plan (the FIX note
+    names the hub's order and keeps everything else), not a fresh plan; --fix without a planner reopen is refused."""
+    _, tr = env
+    M, wp = machine()
+    assert do_plan(M, wp, tr)["kind"] == "DONE"; M.run("101", "validate")
+    with pytest.raises(ST.Refused):
+        M.clear("101", "hub", reopen="validate", fix="x")
+    M.clear("101", "hub", reopen="plan", fix="the persona location 'Oldtown' in sections[3].persona: replace it everywhere it occurs")
+    r = M.next("101"); txt = open(r["agents"][0]["task_file"]).read()
+    assert r["step"] == "plan" and "FIX ATTEMPT 2" in txt and "hub ruling: the persona location 'Oldtown'" in txt and "keep every other" in txt

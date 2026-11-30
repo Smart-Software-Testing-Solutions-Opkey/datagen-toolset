@@ -376,8 +376,9 @@ def s10_dups_drops(d, key, rep):
                 for sec, rows in (r.get("files") or {}).items():
                     keep = []
                     for i, row in enumerate(rows):
-                        if row and any(all(kr.get(f) in (None, v) for f, v in row.items()) for kr in keep):   # 27 Nov (403): a fully
-                            # masked row ({}: its cells are in _masked.csv) is a placeholder, not a partial copy of another row
+                        if row and any(kr and all(kr.get(f) in (None, v) for f, v in row.items()) for kr in keep):   # 27 Nov (403): a fully
+                            # masked row ({}: its cells are in _masked.csv) is a placeholder, not a partial copy of another row - neither as the
+                            # candidate nor as the kept row it is compared with (reviewer 28 Nov, 413: all() over {} was vacuously true)
                             dups.append((t.get("TaskName"), r["record_key"], sec, i))
                         keep.append(row)
     if dups:
@@ -430,8 +431,20 @@ def s11_heldout(d, doc, text, rep):
         import banned_hash as BH                              # the same common-word rule as the kit (27 Nov)
         fail = sorted({n for n in b["earlier_banned"] if len(n) > 3 and not (" " not in n and BH.is_common(n)) and n not in BH.generic_codes()
                        and re.search(r"\b" + re.escape(n) + r"\b", text)})
+        exc11 = reviewer_exceptions(d, 11)                    # 29 Nov ruling (d): a logged reviewer exception lifts an earlier-corpus name
+        if exc11 and fail:
+            rep.facts["reviewer_exceptions_11_earlier"] = sorted(n for n in fail if n in exc11)
+            fail = [n for n in fail if n not in exc11]
         if fail:
             rep.add(11, "REJECT", f"earlier-corpus names in the document: {fail}")
+        try:                                                  # held-out tokens anywhere in the plan: FLAG only (ruling c, 29 Nov)
+            import planner as _PLN
+            _hf = _PLN.heldout_plan_flags(plan)
+            if _hf:
+                rep.facts["heldout_plan_flags"] = _hf
+                rep.add(11, "FLAG", f"held-out tokens in the plan (person/place/name uses; not a FAIL): {_hf[:12]}")
+        except (ImportError, OSError, ValueError):
+            pass
         try:                                                  # client name stem repeated across the corpus (ruling j, 27 Nov)
             _pl = json.load(open(os.path.join(d, "plan.json")))
             _st = BH.client_stem((_pl.get("client") or {}).get("name"))
@@ -483,7 +496,10 @@ def s12_cross(d, rep, person):
     if not os.path.exists(led):
         return
     plan = json.load(open(os.path.join(d, "plan.json"))); cl = plan.get("client") or {}
+    nnn = os.path.basename(os.path.normpath(d))
     for e in json.load(open(led)):
+        if e.get("person") == person and str(e.get("file")) == nnn:
+            continue                                          # reviewer 28 Nov: a re-entry never matches its own earlier (REJECT) entry
         if fold(e.get("client")) == fold(cl.get("name")):
             rep.add(12, "HOLD", f"client name reused (accepted file {e.get('file')} by {e.get('person')})")
         if fold(e.get("industry")) == fold(cl.get("industry")) and e.get("person") != person:

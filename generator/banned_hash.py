@@ -81,7 +81,7 @@ def compound_in_text(text: str) -> List[tuple]:
     ('Kestrelline', 'kestrelkop' in an e-mail domain) - the whole-word screens miss it. Each alphabetic run of 7+ characters (camelCase
     parts too) is split once at every point; a part of 4+ characters that is an earlier-corpus or held-out name token, not a common English
     word and not a generic code, is a hit; a word that is itself a common English word never is. Held-out tokens count only from 6 characters and when no common word contains them. Returns sorted (word, stem, 'earlier' | 'heldout')."""
-    d = load(); out = set(); com = _common(); gen = generic_codes()
+    d = load(); out = set(); com = _common(); gen = generic_codes(); places = real_places()
     words = set()
     # reviewer ruling 27 Nov (h): only NAME uses count - Titlecase, CamelCase or ALL-CAPS tokens, and any token inside an e-mail address,
     # domain or URL ('kestrelline.example'); a stem inside an ordinary lowercase word ('reformatting') is not a name use
@@ -97,8 +97,8 @@ def compound_in_text(text: str) -> List[tuple]:
             continue
         for i in range(4, len(w) - 2):
             for part in (w[:i], w[i:]):
-                if len(part) < 4 or part.lower() in com or part.upper() in gen:
-                    continue
+                if len(part) < 4 or part.lower() in com or part.upper() in gen or part.lower() in places:
+                    continue                               # a catalog real place glued by the extract to the next word is a place (29 Nov)
                 f = fold(part)
                 kind = "earlier" if h(d["salt"], f) in d["earlier"] else None
                 # held-out tokens too (reviewer ruling 27 Nov), skipping a token under 6 characters or one that occurs inside a
@@ -107,6 +107,35 @@ def compound_in_text(text: str) -> List[tuple]:
                     kind = "heldout"
                 if kind and fold(w) != f:
                     out.add((w, part[:1].upper() + part[1:].lower(), kind))
+    return sorted(out)
+
+
+@lru_cache(maxsize=1)
+def real_places() -> frozenset:
+    """Reviewer ruling 29 Nov (R1 withdrawn, 324): words of the catalog's Country options are real places, never banned stems - the same
+    exemption plan validate uses (planner._real_places). Empty where no catalog is reachable, which keeps the screen strict there."""
+    try:
+        import planner as _PL
+        return frozenset(_PL._real_places())
+    except (ImportError, OSError, KeyError, RuntimeError, ValueError):
+        return frozenset()
+
+
+def heldout_tokens_in_text(text: str) -> List[str]:
+    """Reviewer ruling 29 Nov (c): held-out name tokens used as names (Titlecase / CamelCase / ALL-CAPS word, whole or after a
+    case-boundary split) anywhere in a text. Real places, common English words and generic codes are exempt. A FLAG for the hub report,
+    never a FAIL: the held-out list holds many ordinary words, so a human reads the flags."""
+    d = load(); com = _common(); gen = generic_codes(); places = real_places(); out = set()
+    for m in re.finditer(r"[A-Za-z][A-Za-z'-]*", text or ""):
+        w = m.group(0).strip("'-")
+        if not w[:1].isupper():
+            continue
+        for p in {w} | set(re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", w)) | set(w.split("-")):
+            f = fold(p)
+            if len(p) < 4 or f in com or f in places or p.upper() in gen:
+                continue
+            if h(d["salt"], f) in d["names"]:
+                out.add(p[:1].upper() + p[1:].lower())
     return sorted(out)
 
 

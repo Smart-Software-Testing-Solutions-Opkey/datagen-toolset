@@ -145,7 +145,11 @@ def blocks_to_md(doc, plan):
 
 
 # ------------------------------------------------------------------------------------------------ helpers
-def final_reply(transcript):
+def final_reply(transcript, agent_id=None):
+    """The agent's last reply. 29 Nov: the transcript path recorded at collect can vanish (a temp tasks/ folder wiped overnight); the
+    same transcript is then found again by agent id under the transcript roots."""
+    if (not transcript or not os.path.exists(transcript)) and agent_id:
+        transcript = KP.find_transcript(agent_id) or transcript
     last = ""
     for line in open(transcript, errors="replace"):
         try:
@@ -261,7 +265,7 @@ def submit(n, out_root=None, machine=None, warm_machine=None):
         seen = os.path.join(rec.get("sandbox") or "", "_generator", "prompts", kprompt)   # the prompt the agent read, when its sandbox had one
         shutil.copy(seen if rec.get("sandbox") and os.path.exists(seen) else stamped_prompt(rec, pname, kprompt), os.path.join(b, pname))
         shutil.copy(rec["task_path"], os.path.join(b, "task.txt"))
-        open(os.path.join(b, "report.md"), "w").write(final_reply(rec["transcript"]) + "\n")
+        open(os.path.join(b, "report.md"), "w").write(final_reply(rec.get("transcript"), rec.get("agent_id")) + "\n")
     wl = w("written", n, "writer.log")                         # an argus-written file: the writer's call log is its blind write record (27 Nov)
     if str(plan.get("writer") or KP.spec(n).get("writer") or "").startswith("argus") and os.path.exists(wl):
         b = os.path.join(d, "blind", "write"); os.makedirs(b, exist_ok=True); shutil.copy(wl, os.path.join(b, "writer.log"))
@@ -356,7 +360,7 @@ def submit(n, out_root=None, machine=None, warm_machine=None):
         shutil.copy(os.path.join(KP.WORK, "warmup", "pass2_values.csv"), os.path.join(b, "pass2_values.csv"))
         shutil.copy(os.path.join(KP.PROMPTS, "P_pass2.md"), os.path.join(b, "pass2.md"))
         shutil.copy(wst["task_path"], os.path.join(b, "task.txt"))
-        open(os.path.join(b, "report.md"), "w").write(final_reply(wst["transcript"]) + "\n")
+        open(os.path.join(b, "report.md"), "w").write(final_reply(wst.get("transcript"), wst.get("agent_id")) + "\n")
     M.log(st, "submitted", to=d, version=version()); M.save(n, st)
     return d
 

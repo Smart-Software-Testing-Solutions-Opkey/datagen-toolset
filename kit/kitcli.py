@@ -218,7 +218,7 @@ def cmd_step(a):
         elif a.cmd == "halt":
             r = M.halt(a.nnn, a.reason)
         elif a.cmd == "clear":
-            M.clear(a.nnn, a.by, a.reopen or "", a.authorised_by); r = {"kind": "CLEARED"}
+            M.clear(a.nnn, a.by, a.reopen or "", a.authorised_by, getattr(a, "fix", None) or ""); r = {"kind": "CLEARED"}
         elif a.cmd == "raise-budget":
             M.raise_budget(a.nnn, a.by, a.authorised_by); r = {"kind": "BUDGET_RAISED"}
         else:
@@ -244,7 +244,7 @@ def main(argv=None):
     x.add_argument("--agent-id", required=True); x.add_argument("--tokens", type=int, required=True)
     x.add_argument("--stopped", help="the agent stopped (classifier / refusal / partial): its reason; HALTs the file"); x.set_defaults(fn=cmd_step)
     x = sp.add_parser("halt", help="stop this file (classifier stop or anything the hub must see)"); x.add_argument("nnn"); x.add_argument("--reason", required=True); x.set_defaults(fn=cmd_step)
-    x = sp.add_parser("clear", help="HUB ONLY: clear a HALT (run only the exact command the hub sends)"); x.add_argument("nnn"); x.add_argument("--by", required=True); x.add_argument("--reopen")
+    x = sp.add_parser("clear", help="HUB ONLY: clear a HALT (run only the exact command the hub sends)"); x.add_argument("nnn"); x.add_argument("--by", required=True); x.add_argument("--reopen"); x.add_argument("--fix", help="with --reopen plan/plan_intent: the hub's FIX order for the existing plan (29 Nov)")
     x.add_argument("--authorised-by", default="hub", help="logged in the file's state (reviewer ruling 27 Nov)"); x.set_defaults(fn=cmd_step)
     x = sp.add_parser("raise-budget", help="HUB ONLY: lift a spend stop (run only the exact command the hub sends)"); x.add_argument("nnn"); x.add_argument("--by", required=True)
     x.add_argument("--authorised-by", default="hub", help="logged in the file's state (reviewer ruling 27 Nov)"); x.set_defaults(fn=cmd_step)

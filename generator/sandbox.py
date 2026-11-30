@@ -60,7 +60,7 @@ def make_plan_intent(nnn: str) -> str:
     prev = os.path.join(ROOT, "plans", f"{nnn}.plan.json")
     if os.path.exists(prev):                              # a FIX attempt repairs its own plan (27 Nov: the intent sandbox had none)
         shutil.copy(prev, os.path.join(sb, "plans"))
-    for f in ("intent_check.py", "forms.py", "banned_hash.py") + (("intent.py", "planner.py", "lib.py") if view == "mix" else ()):
+    for f in ("intent_check.py", "forms.py", "banned_hash.py", "pii.py") + (("intent.py", "planner.py", "lib.py") if view == "mix" else ()):
         shutil.copy(os.path.join(HERE, f), os.path.join(sb, "_generator"))
     open(os.path.join(sb, "_generator", "kitpaths.py"), "w").write(sandbox_kitpaths())
     os.symlink(_KP.VENV, os.path.join(sb, "_generator", ".venv"))

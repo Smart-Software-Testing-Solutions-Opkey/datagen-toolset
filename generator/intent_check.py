@@ -210,8 +210,8 @@ def check(plan: Dict[str, Any], view: str, task_names: List[str], places: set, m
     mix = {t.strip() for t in (mix_tasks or [])}
     tn = {t.strip() for t in task_names}
     errs = identity_errors(plan, places)
-    import planner as _PLN0
-    errs += _PLN0.personal_data_errors(plan)                     # reviewer protection rule 27 Nov
+    import pii as _PII
+    errs += _PII.personal_data_errors(plan)                     # reviewer protection rule 27 Nov
     df = (plan.get("file") or {}).get("dayfirst", True)
     secs = {s["id"] for s in plan.get("sections") or []}
     recs = {r["rid"]: r for r in plan.get("records") or []}

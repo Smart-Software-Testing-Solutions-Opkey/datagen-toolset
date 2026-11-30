@@ -385,16 +385,20 @@ class Machine:
         st["status"] = "HALT"; st["halt"] = reason; self.log(st, "HALT", reason=reason); self.save(n, st)
         return {"kind": "HALT", "reason": reason}
 
-    def clear(self, n, by, reopen: str = "", authorised_by: str = "hub"):
+    def clear(self, n, by, reopen: str = "", authorised_by: str = "hub", fix: str = ""):
         st = self.load(n)
         if not by:
             raise Refused("clear needs --by <reviewer>")
-        st["status"] = "active"; self.log(st, "cleared", by=by, authorised_by=authorised_by, was=st["halt"], reopen=reopen); st["halt"] = ""
+        if fix and reopen not in ("plan", "plan_intent"):
+            raise Refused("--fix needs --reopen plan or plan_intent (it seeds the planner's FIX attempt)")
+        st["status"] = "active"; self.log(st, "cleared", by=by, authorised_by=authorised_by, was=st["halt"], reopen=reopen, fix=fix); st["halt"] = ""
         if reopen:
             self._archive_downstream(n, reopen, st)
             names = [x.name for x in self.steps]
             for x in names[names.index(reopen):]:
                 st["steps"].pop(x, None)
+            if fix:                                       # reviewer ruling 29 Nov (422): a hub-ordered FIX of the existing plan, not a fresh plan -
+                st["steps"][reopen] = {"attempts": 1, "last_errors": [f"hub ruling: {fix}"]}   # the planner gets the FIX note (plan_fix_note)
         self.snapshot(n, st); self.save(n, st)
 
     def raise_budget(self, n, by, authorised_by: str = "hub"):
@@ -558,6 +562,12 @@ def default_steps() -> List[Step]:
             os.makedirs(os.path.join(KP.WORK, "checks", n), exist_ok=True)
             json.dump(screen, open(os.path.join(KP.WORK, "checks", n, "field_screen.json"), "w"), indent=1, ensure_ascii=False)
             out["field_screen"] = {"fail": len(screen["fail"]), "flag": len(screen["flag"])}
+        import planner as _PLN                            # held-out tokens anywhere in the plan: a FLAG for the hub report (29 Nov)
+        hf = _PLN.heldout_plan_flags(PL.load_plan(n))
+        if hf:
+            os.makedirs(os.path.join(KP.WORK, "checks", n), exist_ok=True)
+            json.dump({"heldout_tokens": hf}, open(os.path.join(KP.WORK, "checks", n, "heldout_flags.json"), "w"), indent=1)
+            out["heldout_flags"] = hf[:20]
         return out
 
     def pass2a_schema(n):

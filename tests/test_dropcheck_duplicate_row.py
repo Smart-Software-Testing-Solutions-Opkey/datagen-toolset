@@ -30,7 +30,7 @@ def test_duplicate_drop_fails_without_key_rows():
 def test_accept_c018_ignores_fully_masked_rows():
     """27 Nov (403): rows emptied by masks ({}) are placeholders and never count as C-018 duplicate partial rows."""
     src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hub", "accept.py")).read()
-    assert "if row and any(all(kr.get(f) in (None, v) for f, v in row.items()) for kr in keep)" in src
+    assert "if row and any(kr and all(kr.get(f) in (None, v) for f, v in row.items()) for kr in keep)" in src   # 28 Nov: {} kept rows skipped too
 
 
 def test_duplicate_row_key_cell_passes_when_record_section_keeps_a_row():

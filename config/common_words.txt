@@ -1,4 +1,4 @@
-# common English words: top-20k by frequency (google-10000-english 20k.txt, sha256 4ed6e533...) that are also lower-case entries of /usr/share/dict/words (Webster 2nd). Fixed list; banned-token rule 27 Nov. 28 Nov: one held-out client name removed.
+# common English words: top-20k by frequency (google-10000-english 20k.txt, sha256 4ed6e533...) that are also lower-case entries of /usr/share/dict/words (Webster 2nd). Fixed list; banned-token rule 27 Nov. 28 Nov: one held-out client name removed. 29 Nov: 'coordinator' added (reviewer ruling c, file 422).
 a
 aa
 aba
@@ -2198,6 +2198,7 @@ cooling
 coop
 cooper
 cooperate
+coordinator
 cop
 cope
 copied

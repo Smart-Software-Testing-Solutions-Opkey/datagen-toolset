@@ -24,14 +24,13 @@ This README is the **entry point and the handover document**. It has every comma
 
 - **Pooled audited precision:** about 99.7% (bar 99%).
 - **Catalog-view mix across audited files:** names-only ~50%, full ~34%, mix ~16%. The target is 60:20:20, so new assignments lean to names-only and mix (`hub/assign.py` draws by deficit).
+- **Teammates:** when one person generates two modules, give them one person id per module (e.g. `tm-anna-gl`, `tm-anna-ab`) and one kit folder per module. W00 metadata is stored per person, so one id across two modules collides.
 - **Upload folders** waiting for the RAG upload sit in each module hub's `upload/` folder (`batch_NN_<date>_<module>/`).
-- **Kit versions:** this repo is at **kit-3973ba86a0a5**. The hubs generate with later cuts that hold defect fixes:
+- **Kit version:** this repo is at **kit-2a0f118f46c8**, the same cut the hubs generate with. It includes:
   - `generator/pii.py` for names-only planners;
   - transcript lookup by agent id;
   - a real-place exemption in the glued-word name check;
   - plan-wide held-out flags.
-
-  Publish the current cut (§8) before teammates start new work.
 
 ---
 
@@ -246,7 +245,7 @@ KIT_TOML=<hub>/kit.toml .venv/bin/python hub/upload_batch.py …   # build an up
 
 ## 7. Suggestions for the next owner
 
-1. **Publish the current generation cut** to this repo (§8) before handing out new assignments.
+1. **Keep this repo on the generation cut.** Publish every new cut (§8) before handing out assignments made with it.
 2. **Script the orchestration.** A small driver that launches agents with the task text byte-verbatim, collects them and advances `kit next` would recover most of the orchestrator overhead, with no quality risk. Highest value, lowest risk.
 3. **Onboard 2-4 teammates** for GL and Absence (about 160 files remain). Plan the audit capacity on the owner's side, or let a second trusted person run audits.
 4. **Test batched readings before adopting them.** One reader labelling ~5 documents would cut reading cost by an estimated 30-40% (10-15% of the total), but risks cross-document contamination. A/B on 5 documents; adopt only if audit precision and coverage hold.
