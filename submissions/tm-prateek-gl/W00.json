@@ -1,0 +1,22 @@
+{
+ "schema": "prefill-datagen-handin-meta/1",
+ "person": "tm-prateek-gl",
+ "nnn": "W00",
+ "batch": "tm-prateek-gl-20261130",
+ "assignment_id": "teamgen-tm-prateek-gl-20261130-tm-prateek-gl",
+ "assignment_sha256": "fe46190c2e46fe55d24da6d46eb59c9567ad86a463c29d7ab87653674f8931a0",
+ "module": "General Ledger",
+ "catalog_view": "full",
+ "kit_version": "kit-2a0f118f46c8",
+ "submitted_utc": "2026-12-01T05:12:07Z",
+ "spend_tokens": 77162,
+ "steps_passed": 3,
+ "steps_skipped": 0,
+ "warmup": "submitted for the hub's score",
+ "zip": "tm-prateek-gl_W00.zip",
+ "zip_sha256": "245147cd24812345ad2429c132da01dafdaeab8f6e7c533a1e159960ba4ca748",
+ "root": "warmup/",
+ "files": {
+  "blind/pass2/pass2_values.csv": "6e14f28e5fcdcdb200441b22dd9142c59c6a624f0d4b1ddb279f4d2542650637"
+ }
+}
