@@ -1,0 +1,22 @@
+{
+ "schema": "prefill-datagen-handin-meta/1",
+ "person": "tm-kunal-gl",
+ "nnn": "W00",
+ "batch": "tm-kunal-gl-20261201",
+ "assignment_id": "teamgen-tm-kunal-gl-20261201-tm-kunal-gl",
+ "assignment_sha256": "9884256a49ba0cc90ad02064617f33e5082ba9512ba461eac9832512bfafc4ef",
+ "module": "General Ledger",
+ "catalog_view": "full",
+ "kit_version": "kit-2a0f118f46c8",
+ "submitted_utc": "2026-12-01T07:21:09Z",
+ "spend_tokens": 71431,
+ "steps_passed": 3,
+ "steps_skipped": 0,
+ "warmup": "submitted for the hub's score",
+ "zip": "tm-kunal-gl_W00.zip",
+ "zip_sha256": "245147cd24812345ad2429c132da01dafdaeab8f6e7c533a1e159960ba4ca748",
+ "root": "warmup/",
+ "files": {
+  "blind/pass2/pass2_values.csv": "6e14f28e5fcdcdb200441b22dd9142c59c6a624f0d4b1ddb279f4d2542650637"
+ }
+}
